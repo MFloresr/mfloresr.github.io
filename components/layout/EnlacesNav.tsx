@@ -10,7 +10,6 @@ const ENLACES = [
   { href: "/about", clave: "about" },
   { href: "/technologies", clave: "technologies" },
   { href: "/blog", clave: "blog" },
-  { href: "/ask", clave: "ask" },
   { href: "/ai", clave: "ai" },
   { href: "/contact", clave: "contact" },
 ] as const;

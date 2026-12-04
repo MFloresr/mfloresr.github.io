@@ -22,7 +22,7 @@ Portfolio profesional de Mario Flores, desarrollador full-stack en Barcelona.
 - [next-intl](https://next-intl.dev): rutas con prefijo de idioma (`/es`, `/en`).
   El idioma se lee con `next/root-params`, y `proxy.ts` (el antiguo *middleware*) redirige `/` según el navegador.
 - Tailwind CSS 4, con modo claro y oscuro sin dependencias extra.
-- Página «Pregunta a la IA» (`/ask`): compara una oferta de empleo con el perfil o responde preguntas,
+- Página «IA» (`/ai`), con el uso de IA en el desarrollo y, además,: compara una oferta de empleo con el perfil o responde preguntas,
   usando la API de Gemini y solo el contenido publicado en el portfolio.
 - Vercel para el despliegue.
 

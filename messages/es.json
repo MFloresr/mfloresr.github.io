@@ -24,17 +24,13 @@
       "title": "Contacto",
       "description": "Cómo contactar con Mario Flores: email y perfiles profesionales."
     },
-    "ask": {
-      "title": "Pregunta a la IA",
-      "description": "Comprueba con IA si Mario Flores encaja en tu oferta de empleo o pregunta lo que quieras sobre su perfil. Las respuestas salen solo del contenido de este portfolio."
-    },
     "examples": {
       "title": "Webs de ejemplo",
       "description": "Once webs de ejemplo para negocios (motor, tienda, salud, hostelería, belleza...) hechas por Mario Flores: cada una con su diseño, funciones propias y código público."
     },
     "ai": {
-      "title": "IA aplicada al desarrollo",
-      "description": "Cómo utiliza Mario Flores la IA generativa en el desarrollo: Claude Code, Gemini, GitHub Copilot, integración de APIs de LLM y automatización de tareas."
+      "title": "IA: desarrollo asistido y asistente del portfolio",
+      "description": "Cómo usa Mario Flores la IA generativa en el desarrollo (Claude Code, Gemini, GitHub Copilot, APIs de LLM) y un asistente para comprobar con IA si encaja en tu oferta o responder a tus preguntas sobre su perfil."
     }
   },
   "nav": {
@@ -44,13 +40,12 @@
     "about": "Sobre mí",
     "technologies": "Tecnologías",
     "blog": "Blog",
-    "ask": "Asistente IA",
     "contact": "Contacto",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "skipToContent": "Saltar al contenido",
     "examples": "Ejemplos",
-    "ai": "IA en desarrollo"
+    "ai": "IA"
   },
   "language": {
     "label": "Idioma",
@@ -510,6 +505,7 @@
     "case1Text": "Interpretación de lenguaje natural para generar registros laborales estructurados.",
     "case1Link": "Ver el proyecto",
     "case2Title": "Desarrollo diario",
-    "case2Text": "Uso de Claude Code, Gemini y GitHub Copilot para acelerar el desarrollo, la refactorización y la resolución de problemas complejos."
+    "case2Text": "Uso de Claude Code, Gemini y GitHub Copilot para acelerar el desarrollo, la refactorización y la resolución de problemas complejos.",
+    "assistantTitle": "Asistente del portfolio"
   }
 }

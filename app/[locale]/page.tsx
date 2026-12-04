@@ -81,7 +81,7 @@ export default async function Inicio() {
                   <EnlaceCV />
                 </div>
               </div>
-              <Link href="/ask" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-medium text-acento">
+              <Link href="/ai" className="inline-flex min-h-11 items-center gap-1.5 self-start text-[15px] font-medium text-acento">
                 {t("ctaAsk")}
                 <Flecha />
               </Link>

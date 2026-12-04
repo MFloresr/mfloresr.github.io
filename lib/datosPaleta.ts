@@ -13,7 +13,6 @@ const PAGINAS = [
   ["/about", "about"],
   ["/technologies", "technologies"],
   ["/blog", "blog"],
-  ["/ask", "ask"],
   ["/ai", "ai"],
   ["/contact", "contact"],
 ] as const;

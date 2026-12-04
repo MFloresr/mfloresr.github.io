@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // Solo afecta a ese host; las vistas previas (otros hosts de vercel.app) siguen funcionando.
   async redirects() {
     return [
+      // La página «Pregunta a la IA» se unió con «IA en desarrollo»
+      { source: "/:locale(es|en)/ask", destination: "/:locale/ai", permanent: true },
       // Idiomas retirados (catalán y francés): las URL antiguas ya indexadas pasan a castellano e inglés
       { source: "/ca/:path*", destination: "/es/:path*", permanent: true },
       { source: "/fr/:path*", destination: "/en/:path*", permanent: true },
