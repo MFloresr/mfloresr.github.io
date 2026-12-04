@@ -24,17 +24,13 @@
       "title": "Contact",
       "description": "How to contact Mario Flores: email and professional profiles."
     },
-    "ask": {
-      "title": "Ask the AI",
-      "description": "Use AI to check whether Mario Flores fits your job offer, or ask anything about his profile. Answers come only from this portfolio's content."
-    },
     "examples": {
       "title": "Example websites",
       "description": "Eleven example websites for small businesses (motor, shop, health, hospitality, beauty...) built by Mario Flores: each with its own design, its own features and public code."
     },
     "ai": {
-      "title": "AI applied to development",
-      "description": "How Mario Flores uses generative AI in development: Claude Code, Gemini, GitHub Copilot, LLM API integration and task automation."
+      "title": "AI: assisted development and portfolio assistant",
+      "description": "How Mario Flores uses generative AI in development (Claude Code, Gemini, GitHub Copilot, LLM APIs) and an assistant that checks whether he fits your job offer or answers questions about his profile."
     }
   },
   "nav": {
@@ -44,13 +40,12 @@
     "about": "About",
     "technologies": "Technologies",
     "blog": "Blog",
-    "ask": "AI assistant",
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
     "examples": "Examples",
-    "ai": "AI in development"
+    "ai": "AI"
   },
   "language": {
     "label": "Language",
@@ -510,6 +505,7 @@
     "case1Text": "Natural-language interpretation to generate structured work-hour records.",
     "case1Link": "See the project",
     "case2Title": "Everyday development",
-    "case2Text": "Using Claude Code, Gemini and GitHub Copilot to speed up development, refactoring and solving complex problems."
+    "case2Text": "Using Claude Code, Gemini and GitHub Copilot to speed up development, refactoring and solving complex problems.",
+    "assistantTitle": "Portfolio assistant"
   }
 }

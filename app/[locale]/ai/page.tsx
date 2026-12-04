@@ -1,15 +1,24 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Chips, ListaGuion } from "@/components/ui/Basicos";
+import Encaje from "@/components/ia/Encaje";
+import Pregunta from "@/components/ia/Pregunta";
+import { Chips, Etiqueta, ListaGuion } from "@/components/ui/Basicos";
 import { Flecha } from "@/components/ui/Iconos";
 import { Link } from "@/i18n/navigation";
+import type { IdiomaContenido } from "@/lib/contenido/esquemas";
+import { listarProyectos, obtenerPerfil } from "@/lib/contenido/leer";
 import { metadatosPagina } from "@/lib/metadatos";
 
 export const generateMetadata = () => metadatosPagina("ai", "/ai");
 
-/** Página «IA aplicada al desarrollo»: herramientas, experiencia y casos de uso reales. */
-export default async function PaginaIAAplicada() {
-  await getLocale();
+/** Una sola página de IA: cómo se usa en el desarrollo y las dos funciones de IA del portfolio. */
+export default async function PaginaIA() {
+  const idioma = (await getLocale()) as IdiomaContenido;
   const t = await getTranslations("devai");
+  const ta = await getTranslations("ai");
+  const perfil = obtenerPerfil();
+
+  // Título de cada proyecto en el idioma de la página, para los enlaces de las respuestas
+  const titulos = Object.fromEntries(listarProyectos().map((p) => [p.slug, (p.textos[idioma] ?? p.textos.es)!.datos.titulo]));
 
   return (
     <div className="contenedor flex flex-col gap-14 py-14 md:gap-18 md:py-18">
@@ -50,6 +59,41 @@ export default async function PaginaIAAplicada() {
             <p className="leading-relaxed text-tenue">{t("case2Text")}</p>
           </article>
         </div>
+      </section>
+
+      <section aria-labelledby="t-asistente" className="flex flex-col gap-3 border-t border-linea pt-12">
+        <h2 id="t-asistente" className="text-[28px] font-semibold tracking-tight sm:text-4xl">
+          {t("assistantTitle")}
+        </h2>
+        <p className="max-w-3xl text-lg leading-relaxed text-tenue">{ta("intro")}</p>
+        <p className="max-w-3xl text-sm leading-relaxed text-tenue">
+          {ta("privacy")}{" "}
+          <Link href="/privacy" className="underline underline-offset-4 hover:text-texto">
+            {ta("privacyLink")}
+          </Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="t-encaje" className="grid gap-8 lg:grid-cols-[4fr_7fr] lg:gap-16">
+        <div className="flex flex-col gap-3">
+          <Etiqueta>{ta("fit.section")}</Etiqueta>
+          <h2 id="t-encaje" className="text-[28px] font-semibold tracking-tight sm:text-4xl">
+            {ta("fit.title")}
+          </h2>
+          <p className="leading-relaxed text-tenue">{ta("fit.text")}</p>
+        </div>
+        <Encaje titulos={titulos} email={perfil.contacto.email} />
+      </section>
+
+      <section aria-labelledby="t-pregunta" className="grid gap-8 border-t border-linea pt-14 md:pt-18 lg:grid-cols-[4fr_7fr] lg:gap-16">
+        <div className="flex flex-col gap-3">
+          <Etiqueta>{ta("ask.section")}</Etiqueta>
+          <h2 id="t-pregunta" className="text-[28px] font-semibold tracking-tight sm:text-4xl">
+            {ta("ask.title")}
+          </h2>
+          <p className="leading-relaxed text-tenue">{ta("ask.text")}</p>
+        </div>
+        <Pregunta titulos={titulos} />
       </section>
     </div>
   );
