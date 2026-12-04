@@ -27,8 +27,6 @@ export default async function SobreMi() {
   const perfil = obtenerPerfil();
   const pendiente = <Pendiente>{tp("field")}</Pendiente>;
 
-  const mensaje = enIdioma(perfil.mensaje, idioma);
-  const resumen = enIdioma(perfil.resumen, idioma);
   const certificaciones = enIdioma(perfil.certificaciones, idioma);
   const idiomas = enIdioma(perfil.idiomas, idioma);
   const competencias = enIdioma(perfil.competencias, idioma);
@@ -58,8 +56,11 @@ export default async function SobreMi() {
       <div className="flex flex-col gap-12">
         <header className="flex flex-col gap-4.5">
           <h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-6xl">{t("intro")}</h1>
-          {mensaje ? <p className="text-lg leading-normal sm:text-[22px]">{mensaje}</p> : pendiente}
-          {resumen && <p className="text-[17px] leading-relaxed text-tenue">{resumen}</p>}
+          {(t.raw("bio") as string[]).map((parrafo, i) => (
+            <p key={i} className={i === 0 ? "text-lg leading-normal sm:text-[22px]" : "text-[17px] leading-relaxed text-tenue"}>
+              {parrafo}
+            </p>
+          ))}
         </header>
 
         <Seccion titulo={t("lookingFor")}>{busca ? <ListaGuion items={busca} className="text-[17px]" /> : pendiente}</Seccion>

@@ -1,8 +1,8 @@
 {
   "meta": {
     "home": {
-      "title": "Mario Flores · Full-Stack Developer",
-      "description": "Portfolio of Mario Flores, a full-stack developer in Barcelona with complementary experience in systems, networking and technical support."
+      "title": "Mario Flores | Full Stack Developer Python Django JavaScript",
+      "description": "Full Stack developer specialised in Python, Django, JavaScript and generative AI integration. Experience building complete web applications, REST APIs and solutions deployed to production."
     },
     "projects": {
       "title": "Projects",
@@ -31,6 +31,10 @@
     "examples": {
       "title": "Example websites",
       "description": "Eleven example websites for small businesses (motor, shop, health, hospitality, beauty...) built by Mario Flores: each with its own design, its own features and public code."
+    },
+    "ai": {
+      "title": "AI applied to development",
+      "description": "How Mario Flores uses generative AI in development: Claude Code, Gemini, GitHub Copilot, LLM API integration and task automation."
     }
   },
   "nav": {
@@ -40,12 +44,13 @@
     "about": "About",
     "technologies": "Technologies",
     "blog": "Blog",
-    "ask": "Ask the AI",
+    "ask": "AI assistant",
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
-    "examples": "Examples"
+    "examples": "Examples",
+    "ai": "AI in development"
   },
   "language": {
     "label": "Language",
@@ -64,7 +69,22 @@
     "links": "Professional links",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "openTitle": "Available for new opportunities",
+    "openLooking": "Looking for opportunities as:",
+    "openRoles": [
+      "Full Stack Developer",
+      "Python Developer",
+      "Django Developer",
+      "Backend Developer"
+    ],
+    "openModeTitle": "Work mode:",
+    "openModes": [
+      "Remote",
+      "Hybrid",
+      "Barcelona",
+      "European Union"
+    ]
   },
   "legal": {
     "back": "Back to home",
@@ -179,7 +199,9 @@
       "state": "Current status",
       "challenges": "Technical challenges",
       "improvements": "Future improvements",
-      "links": "Links"
+      "links": "Links",
+      "solution": "Solution",
+      "result": "Result"
     },
     "code": "View code",
     "demo": "View demo",
@@ -188,7 +210,8 @@
     "draft": "Draft pending Mario's review: the text may change.",
     "translationPending": "This project page has not been translated into this language yet.",
     "readInSpanish": "Read in Spanish",
-    "back": "All projects"
+    "back": "All projects",
+    "main": "Main project"
   },
   "notFound": {
     "title": "Page not found",
@@ -208,6 +231,24 @@
     "title": "From the cable to the browser.",
     "heroLine1": "From the cable",
     "heroLine2": "to the browser.",
+    "subtitle": "Full Stack developer specialised in Python, Django and JavaScript.",
+    "subtitleDetail": "I build complete web applications, REST APIs and generative AI integrations, from the database to production deployment.",
+    "subtitleExperience": "My experience combines software development, systems, networking and technical support, which lets me build complete solutions from the infrastructure to the user experience.",
+    "specLabel": "Specialisation",
+    "specTitle": "What I specialise in.",
+    "specBackend": "Backend",
+    "specFrontend": "Frontend",
+    "specData": "Databases",
+    "specInfra": "Infrastructure",
+    "specAI": "Generative AI",
+    "specNetworks": "Networking",
+    "specSystems": "Systems",
+    "expLabel": "Experience",
+    "expTitle": "Professional experience.",
+    "expLink": "See the full background",
+    "prodLabel": "Production",
+    "prodTitle": "Applications in production.",
+    "prodText": "Every published project includes full-stack development, deployment and maintenance.",
     "panelTitle": "What each project uses",
     "panelHint": "Pick a project, or hover a technology to see who uses it. Click a technology to filter the projects.",
     "panelRegion": "Technologies each project uses",
@@ -275,7 +316,12 @@
     "examplesLabel": "Example websites",
     "examplesTitle": "Eleven websites for businesses, each with its own design and a useful feature.",
     "examplesText": "Dealership, shop, clinic, restaurant, hair salon, gym... Demos with fictional data and public code.",
-    "examplesCta": "See the 11 example sites"
+    "examplesCta": "See the 11 example sites",
+    "specApis": "REST APIs",
+    "specVue": "Vue 3",
+    "specWinServer": "Windows Server",
+    "specAD": "Active Directory",
+    "specLlm": "LLM APIs"
   },
   "ui": {
     "screenshotPending": "Screenshot pending · will be taken with demo data",
@@ -297,7 +343,13 @@
     "experience": "Experience",
     "certifications": "Certifications",
     "skills": "How I work",
-    "languages": "Languages"
+    "languages": "Languages",
+    "bio": [
+      "I am a Full Stack developer specialised in Python, Django and JavaScript.",
+      "My career started in systems, technical support and networking, and later moved towards building complete web applications.",
+      "My ASIR and DAW training lets me understand both the infrastructure and the software, working comfortably from servers and databases to APIs and the frontend.",
+      "I currently focus on modern web application development and on integrating generative AI to improve products and automate processes."
+    ]
   },
   "technologies": {
     "mapTitle": "Map of projects and technologies",
@@ -435,5 +487,29 @@
     },
     "teaser": "Looking for website examples for businesses?",
     "teaserLink": "See the 11 example sites"
+  },
+  "devai": {
+    "title": "AI applied to development",
+    "intro": "I use generative AI tools to speed up development, automate processes and build more useful experiences for users.",
+    "toolsTitle": "Tools",
+    "tools": [
+      "Claude Code",
+      "Gemini",
+      "GitHub Copilot"
+    ],
+    "expTitle": "Experience",
+    "exp": [
+      "LLM API integration",
+      "Prompt engineering",
+      "Task automation",
+      "Converting natural language into structured data",
+      "AI-assisted development"
+    ],
+    "casesTitle": "Use cases",
+    "case1Title": "Mi Jornada",
+    "case1Text": "Natural-language interpretation to generate structured work-hour records.",
+    "case1Link": "See the project",
+    "case2Title": "Everyday development",
+    "case2Text": "Using Claude Code, Gemini and GitHub Copilot to speed up development, refactoring and solving complex problems."
   }
 }

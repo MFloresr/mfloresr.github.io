@@ -2,9 +2,18 @@
 revisado: true
 titulo: Sudokus
 resumen: Juego de sudoku web con cuentas de usuario, partidas guardadas, estadísticas y un motor propio que genera y califica todos los sudokus.
-contexto: null
+contexto: "Desarrollo de algoritmos propios para la generación y la evaluación de tableros."
 objetivo: Ofrecer un sudoku web completo en el que cada jugador guarda sus partidas y sigue su evolución.
-problema: Muchos sudokus online no guardan el progreso, tienen dificultades poco calibradas o permiten hacer trampa. Aquí cada partida se guarda en la cuenta, la dificultad se calcula resolviendo el sudoku como lo haría una persona y cada jugada se valida en el servidor.
+problema: Muchos sudokus online no guardan el progreso, tienen dificultades poco calibradas o permiten hacer trampa. Aquí cada partida se guarda en la cuenta, la dificultad se calcula resolviendo el sudoku como lo haría una persona y cada jugada se valida en el servidor.
+solucion: "Un motor propio en Django genera, resuelve y califica los tableros; cada jugada se valida en el servidor y la partida se guarda en la cuenta del jugador."
+resultado: "424 sudokus generados por el propio motor (237 fáciles, 127 medios y 60 difíciles) y partidas que se guardan y se pueden continuar desde cualquier dispositivo."
+destacados:
+  titulo: "Algoritmos"
+  items:
+    - "Generación automática de sudokus."
+    - "Validación matemática de cada tablero."
+    - "Clasificación de la dificultad."
+    - "Persistencia de partidas."
 usuario: Cualquier persona que quiera jugar al sudoku en el móvil o en el ordenador y seguir su progreso.
 estadoTexto: Publicado en septiembre de 2026 con 424 sudokus (237 fáciles, 127 medios y 60 difíciles), todos generados por su propio motor, y 27 pruebas automáticas.
 funcionalidades:

@@ -4,7 +4,9 @@ titulo: Mi Jornada
 resumen: Web app to log working days and always know how many hours have been worked and how much money has been earned.
 contexto: null
 objetivo: Log working days and automatically calculate the time worked and the amount earned for each entry.
-problema: Tracking hours and pay by hand (paper, notes or spreadsheets) is slow and error-prone, especially with split shifts, lunch breaks or several workplaces.
+problema: Tracking hours and pay by hand (paper, notes or spreadsheets) is slow and error-prone, especially with split shifts, lunch breaks or several workplaces.
+solucion: "SaaS application to record work shifts, with automatic calculation of hours and pay and AI-assisted interpretation."
+resultado: "Partial automation of working-time tracking: the user clocks in or dictates what they worked and gets hours and pay without doing the sums by hand."
 usuario: Hourly workers who want to keep track of the jobs they do, how much they earn and where they work.
 estadoTexto: In production. In September 2026 it was migrated from PythonAnywhere to Vercel and Supabase. The backend has 22 automated tests. There is no public sign-up, but it can be tried with a demo account with fictional data that resets itself.
 funcionalidades:
@@ -22,6 +24,8 @@ funcionalidades:
   - Admin panel with each user's hourly wage.
   - Public demo account with fictional data that regenerates itself.
 retos:
+  - titulo: From natural language to records
+    texto: The assistant turns sentences like “yesterday from 8 to 2 and 4 to 7 at the site” into structured records; the output is validated on the server and nothing is saved until the user confirms.
   - titulo: Django and Vue on Vercel
     texto: The frontend is built and Django serves it as static files inside a Vercel Function.
   - titulo: Exhausted connections in production
@@ -37,10 +41,12 @@ arquitectura:
   nodos:
     - titulo: Browser
       detalle: Vue 3 + Vite · single-page app
-    - titulo: Django + DRF
-      detalle: REST API · AI assistant with Gemini
+    - titulo: Django REST Framework
+      detalle: REST API
       destacado: true
     - titulo: PostgreSQL
       detalle: Supabase · dedicated schema and role
+    - titulo: Gemini API
+      detalle: natural-language interpretation
   nota: Django also serves the built frontend and is deployed on Vercel.
 ---

@@ -2,9 +2,18 @@
 revisado: true
 titulo: Nimbo
 resumen: Weather app for anywhere in the world, whose colours change with the weather.
-contexto: Personal project to learn SvelteKit and Bootstrap, from sketch to launch.
+contexto: Web application deployed to production with SvelteKit and Bootstrap, using real weather data, from sketch to launch.
 objetivo: Check the current weather, the next few hours and the next 7 days for any place at a glance, on a phone or a computer.
-problema: Many weather sites are full of ads and data and are slow on mobile. Nimbo shows only what matters, loads fast and changes colour so you can tell the weather before reading anything.
+problema: Many weather sites are full of ads and data and are slow on mobile. Nimbo shows only what matters, loads fast and changes colour so you can tell the weather before reading anything.
+solucion: "A SvelteKit application queries Open-Meteo on the server, caches the response for 10 minutes on the CDN and changes its colours with the weather."
+resultado: "A quick look at the weather anywhere in the world, with no ads and no sign-up."
+destacados:
+  titulo: "Technical aspects"
+  items:
+    - "Open-Meteo API consumption."
+    - "SvelteKit with server-side rendering."
+    - "Automated tests with Vitest."
+    - "Responsive design for phone and desktop."
 usuario: Anyone who wants to check the weather in their city or for a trip without signing up.
 estadoTexto: Released in September 2026, with real data from Open-Meteo and 15 automated tests.
 funcionalidades:
