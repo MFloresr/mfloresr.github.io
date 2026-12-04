@@ -133,6 +133,9 @@ export default async function PaginaProyecto({ params }: PageProps<"/[locale]/pr
           ← {t("back")}
         </Link>
         <span className="font-mono text-[13px] text-tenue">
+          {datos.principal && (
+            <strong className="mr-2 rounded-full bg-cable-relleno px-2.5 py-0.5 font-sans text-xs font-semibold text-sobre-cable">{t("main")}</strong>
+          )}
           {t(`status.${datos.estado}`)} · {datos.anio}
         </span>
         <h1 className="text-[44px] leading-none font-semibold tracking-[-0.03em] sm:text-6xl lg:text-[72px]">{d.titulo}</h1>
@@ -159,7 +162,7 @@ export default async function PaginaProyecto({ params }: PageProps<"/[locale]/pr
         {galeria.length > 0 ? (
           <GaleriaCapturas
             capturas={galeria}
-            textos={{ open: tg("open"), close: tg("close"), prev: tg("prev"), next: tg("next"), counter: tg.raw("counter") as string, title: tg("title") }}
+            textos={{ open: tg.raw("open") as string, close: tg("close"), prev: tg("prev"), next: tg("next"), counter: tg.raw("counter") as string, title: tg("title") }}
           />
         ) : (
           <Captura slug={slug} captura={principal} className="mt-4 aspect-[16/10]" sizes="(min-width: 1280px) 1200px, 100vw" prioridad />
@@ -170,6 +173,7 @@ export default async function PaginaProyecto({ params }: PageProps<"/[locale]/pr
         <div className="flex flex-col gap-12">
           <Seccion titulo={t("sections.goal")}>{parrafo(d.objetivo)}</Seccion>
           <Seccion titulo={t("sections.problem")}>{parrafo(d.problema)}</Seccion>
+          {d.solucion && <Seccion titulo={t("sections.solution")}>{parrafo(d.solucion)}</Seccion>}
           {d.arquitectura && (
             <Seccion titulo={tui("diagramLabel")}>
               <Arquitectura datos={d.arquitectura} />
@@ -178,6 +182,11 @@ export default async function PaginaProyecto({ params }: PageProps<"/[locale]/pr
           <Seccion titulo={t("sections.features")}>
             {d.funcionalidades ? <ListaGuion items={d.funcionalidades} className="text-base" /> : pendiente}
           </Seccion>
+          {d.destacados && (
+            <Seccion titulo={d.destacados.titulo}>
+              <ListaGuion items={d.destacados.items} className="text-base" />
+            </Seccion>
+          )}
           <Seccion titulo={t("sections.challenges")}>
             {d.retos ? (
               <ol className="grid gap-3.5 md:grid-cols-2">
@@ -193,6 +202,7 @@ export default async function PaginaProyecto({ params }: PageProps<"/[locale]/pr
               pendiente
             )}
           </Seccion>
+          {d.resultado && <Seccion titulo={t("sections.result")}>{parrafo(d.resultado)}</Seccion>}
           <Seccion titulo={t("sections.state")}>{parrafo(d.estadoTexto)}</Seccion>
           <Seccion titulo={t("sections.improvements")}>{d.mejoras ? <ListaGuion items={d.mejoras} /> : pendiente}</Seccion>
           {texto.cuerpo && (

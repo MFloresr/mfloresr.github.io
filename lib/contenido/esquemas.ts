@@ -103,6 +103,8 @@ export const esquemaDatosProyecto = z
   .object({
     orden: z.number().int().positive(),
     destacado: z.boolean(),
+    /** Proyecto principal del portfolio: se marca en su ficha. */
+    principal: z.boolean().optional(),
     estado: z.enum(ESTADOS),
     anio: z.number().int().min(2000).max(2100),
     tecnologias: z.array(slug).min(1),
@@ -130,6 +132,12 @@ export const esquemaTextoProyecto = z
     contexto: texto.nullable(),
     objetivo: texto.nullable(),
     problema: texto.nullable(),
+    /** Cómo resuelve el problema (opcional). */
+    solucion: texto.nullable().optional(),
+    /** Qué aporta al usuario (opcional). */
+    resultado: texto.nullable().optional(),
+    /** Bloque técnico propio del proyecto (algoritmos, integraciones...), opcional. */
+    destacados: z.object({ titulo: texto, items: z.array(texto).min(1) }).strict().nullable().optional(),
     usuario: texto.nullable(),
     estadoTexto: texto.nullable(),
     funcionalidades: z.array(texto).min(1).nullable(),

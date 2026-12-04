@@ -2,9 +2,19 @@
 revisado: true
 titulo: Presupuestador
 resumen: 'Calculadora de presupuestos de páginas web: se elige un pack, se ve página a página qué incluye y el precio se calcula al momento.'
-contexto: Proyecto personal con Laravel y Angular, con los packs y los precios de Mario, de la idea a la publicación.
+contexto: "Herramienta para automatizar la elaboración de presupuestos web y mejorar el proceso comercial."
 objetivo: Que quien quiere una web vea qué va a recibir y cuánto cuesta sin registrarse ni pedir cita, y pueda llevarse el presupuesto en PDF o pedirlo por correo.
-problema: Un presupuesto de una web suele llegar días después y sin detalle. Aquí el cliente ve al momento las páginas de cada pack, ajusta idiomas y extras y ve el desglose con IVA, y el precio lo calcula siempre el servidor para que no se pueda manipular desde el navegador.
+problema: Un presupuesto de una web suele llegar días después y sin detalle. Aquí el cliente ve al momento las páginas de cada pack, ajusta idiomas y extras y ve el desglose con IVA, y el precio lo calcula siempre el servidor para que no se pueda manipular desde el navegador.
+solucion: "Una API en Laravel calcula el precio de cada pack y una web en Angular lo muestra al momento, con descarga del presupuesto en PDF y petición por correo."
+resultado: "El cliente ve qué recibe y cuánto cuesta sin pedir cita, y se lleva el presupuesto en PDF o lo pide por correo."
+destacados:
+  titulo: "Aspectos técnicos"
+  items:
+    - "Laravel: API que recalcula el total en cada petición."
+    - "Angular: web con el cálculo al momento."
+    - "PDF generado en el navegador."
+    - "Envío por correo con consentimiento y protección antiabuso."
+    - "Automatización del presupuesto, de la elección del pack a la petición."
 usuario: Autónomos y negocios que necesitan una web y quieren saber el precio antes de hablar.
 estadoTexto: Publicado en octubre de 2026, con 39 pruebas automáticas (23 de la API y 16 de la web).
 funcionalidades:

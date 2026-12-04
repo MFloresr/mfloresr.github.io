@@ -2,9 +2,18 @@
 revisado: true
 titulo: Nimbo
 resumen: Aplicación del tiempo para cualquier lugar del mundo, cuyos colores cambian según el tiempo que hace.
-contexto: Proyecto personal para aprender SvelteKit y Bootstrap, del boceto a la publicación.
+contexto: Aplicación web desplegada en producción con SvelteKit y Bootstrap, con datos meteorológicos reales, del boceto a la publicación.
 objetivo: Consultar de un vistazo el tiempo actual, las próximas horas y los próximos 7 días de cualquier lugar, en el móvil o en el ordenador.
-problema: Muchas webs del tiempo están llenas de anuncios y datos y son lentas en el móvil. Nimbo muestra solo lo importante, carga rápido y cambia de colores para que se sepa qué tiempo hace antes de leer nada.
+problema: Muchas webs del tiempo están llenas de anuncios y datos y son lentas en el móvil. Nimbo muestra solo lo importante, carga rápido y cambia de colores para que se sepa qué tiempo hace antes de leer nada.
+solucion: "Una aplicación SvelteKit consulta Open-Meteo en el servidor, guarda la respuesta 10 minutos en la CDN y cambia los colores según el tiempo que hace."
+resultado: "Un vistazo rápido al tiempo de cualquier lugar del mundo, sin anuncios ni registro."
+destacados:
+  titulo: "Aspectos técnicos"
+  items:
+    - "Consumo de la API de Open-Meteo."
+    - "SvelteKit con renderizado en servidor."
+    - "Pruebas automáticas con Vitest."
+    - "Diseño responsive para móvil y escritorio."
 usuario: Cualquier persona que quiera mirar el tiempo de su ciudad o de un viaje sin registrarse.
 estadoTexto: Publicado en septiembre de 2026, con datos reales de Open-Meteo y 15 pruebas automáticas.
 funcionalidades:

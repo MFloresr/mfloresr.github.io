@@ -25,6 +25,16 @@ resumen:
 
 # Experiencia profesional (del CV de Mario)
 experiencia:
+  - puesto: { es: Desarrollador Full Stack independiente, en: Independent Full Stack developer}
+    empresa: Freelance
+    fechas: { es: 2017 – actualidad, en: 2017 – present}
+    tareas:
+      es:
+        - Diseño, desarrollo, despliegue y mantenimiento de aplicaciones web completas con Python, Django, JavaScript y PostgreSQL.
+        - Desarrollo de APIs REST, integración de IA generativa, administración de bases de datos y despliegue de soluciones en producción.
+      en:
+        - Design, development, deployment and maintenance of complete web applications with Python, Django, JavaScript and PostgreSQL.
+        - REST API development, generative AI integration, database administration and deployment of solutions to production.
   - puesto: { es: Programador web, en: Web developer}
     empresa: ICON SL
     fechas: { es: Enero 2016 – Junio 2016, en: January 2016 – June 2016}

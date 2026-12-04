@@ -4,7 +4,9 @@ titulo: Mi Jornada
 resumen: Aplicación web para registrar jornadas laborales y saber en todo momento cuántas horas se han trabajado y cuánto dinero se ha generado.
 contexto: null
 objetivo: Registrar jornadas laborales y calcular automáticamente la duración trabajada y el importe de cada registro.
-problema: Llevar la cuenta de horas y sueldo a mano (papel, notas u hojas de cálculo) es lento y propenso a errores, sobre todo con horarios partidos, pausas para comer o varios lugares de trabajo.
+problema: Llevar la cuenta de horas y sueldo a mano (papel, notas u hojas de cálculo) es lento y propenso a errores, sobre todo con horarios partidos, pausas para comer o varios lugares de trabajo.
+solucion: "Aplicación SaaS para el registro de jornadas laborales, con cálculo automático de horas e importes e interpretación asistida mediante IA."
+resultado: "Automatización parcial del control de la jornada laboral: el usuario ficha o dicta lo que ha trabajado y obtiene sus horas e importes sin hacer cuentas a mano."
 usuario: Trabajadores por horas que quieren llevar el control de los trabajos que hacen, cuánto cobran y dónde trabajan.
 estadoTexto: En producción. En septiembre de 2026 se migró de PythonAnywhere a Vercel y Supabase. El backend cuenta con 22 pruebas automáticas. No tiene registro público, pero se puede probar con una cuenta de demostración con datos ficticios que se reinicia sola.
 funcionalidades:
@@ -22,6 +24,8 @@ funcionalidades:
   - Panel de administración con el sueldo por hora de cada usuario.
   - Cuenta de demostración pública con datos ficticios que se regeneran solos.
 retos:
+  - titulo: De lenguaje natural a registros
+    texto: El asistente convierte frases como «ayer de 8 a 14 y de 16 a 19 en la obra» en registros estructurados; la salida se valida en el servidor y no se guarda nada hasta que el usuario confirma.
   - titulo: Django y Vue en Vercel
     texto: El frontend se compila y Django lo sirve como archivos estáticos dentro de una Vercel Function.
   - titulo: Conexiones agotadas en producción
@@ -37,10 +41,12 @@ arquitectura:
   nodos:
     - titulo: Navegador
       detalle: Vue 3 + Vite · aplicación de una página
-    - titulo: Django + DRF
-      detalle: API REST · asistente de IA con Gemini
+    - titulo: Django REST Framework
+      detalle: API REST
       destacado: true
     - titulo: PostgreSQL
       detalle: Supabase · esquema y rol propios
+    - titulo: Gemini API
+      detalle: interpretación del lenguaje natural
   nota: Django sirve también el frontend compilado y se despliega en Vercel.
 ---

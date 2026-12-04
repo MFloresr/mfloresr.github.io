@@ -1,6 +1,7 @@
 # Datos comunes a todos los idiomas
 orden: 1
-destacado: true # pendiente de confirmar qué proyecto va primero
+destacado: true
+principal: true
 estado: produccion
 anio: 2026
 tecnologias: [python, django, drf, apis-rest, vue, javascript, axios, vite, tailwind, daisyui, postgresql, supabase, sqlite, gemini, vercel]

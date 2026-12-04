@@ -3,18 +3,21 @@ import { getLocale, getTranslations } from "next-intl/server";
 import TarjetaArticulo from "@/components/blog/TarjetaArticulo";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import Entrada from "@/components/inicio/Entrada";
+import Especializacion from "@/components/inicio/Especializacion";
+import ExperienciaInicio from "@/components/inicio/ExperienciaInicio";
+import ProduccionInicio from "@/components/inicio/ProduccionInicio";
 import FondoRed from "@/components/inicio/FondoRed";
 import DiagramaPerfil from "@/components/inicio/DiagramaPerfil";
 import EnlaceCV from "@/components/EnlaceCV";
 import Pendiente from "@/components/Pendiente";
 import { Consola, ListaProyectos, PanelConexiones, ProveedorExplorar } from "@/components/inicio/Explorar";
 import Boton from "@/components/ui/Boton";
-import { Chips, Etiqueta, ListaGuion } from "@/components/ui/Basicos";
+import { Etiqueta, ListaGuion } from "@/components/ui/Basicos";
 import { Externo, Flecha } from "@/components/ui/Iconos";
 import { Link } from "@/i18n/navigation";
-import { GRUPOS, type IdiomaContenido } from "@/lib/contenido/esquemas";
-import { enIdioma, nombreTecnologia } from "@/lib/contenido/idioma";
-import { listarArticulos, obtenerPerfil, obtenerTecnologias } from "@/lib/contenido/leer";
+import { type IdiomaContenido } from "@/lib/contenido/esquemas";
+import { enIdioma } from "@/lib/contenido/idioma";
+import { listarArticulos, listarProyectos, obtenerPerfil } from "@/lib/contenido/leer";
 import { metadatosPagina } from "@/lib/metadatos";
 import { construirDatosInicio } from "@/lib/datosInicio";
 
@@ -24,26 +27,23 @@ export default async function Inicio() {
   const idioma = (await getLocale()) as IdiomaContenido;
   const t = await getTranslations("home");
   const tp = await getTranslations("pending");
-  const tg = await getTranslations("groups");
   const perfil = obtenerPerfil();
   const articulos = listarArticulos().slice(0, 2);
   const ciudad = perfil.ubicacion.split(",")[0];
 
-  const mensaje = enIdioma(perfil.mensaje, idioma);
   const busca = enIdioma(perfil.busca, idioma);
   const desarrollo = enIdioma(perfil.desarrollo, idioma);
   const complementario = enIdioma(perfil.complementario, idioma);
   const { email, github } = perfil.contacto;
 
-  // Tecnologías declaradas por Mario, agrupadas por uso
-  const destacadas = obtenerTecnologias().filter((tec) => tec.destacada);
-  const grupos = GRUPOS.map((g) => ({ grupo: g, nombres: destacadas.filter((tec) => tec.grupo === g).map((tec) => nombreTecnologia(tec, idioma)) })).filter(
-    (g) => g.nombres.length,
-  );
-
   const tproy = await getTranslations("projects");
   const datosInicio = await construirDatosInicio(idioma);
   const seccion = "border-t border-linea";
+  const actual = perfil.experiencia[0];
+  const PRODUCCION = ["mi-jornada", "sudokus", "nimbo", "recetario", "presupuestador"];
+  const enProduccion = listarProyectos()
+    .filter((p) => PRODUCCION.includes(p.slug) && p.datos.estado === "produccion")
+    .map((p) => ({ slug: p.slug, titulo: p.textos[idioma]?.datos.titulo ?? p.textos.es!.datos.titulo }));
 
   return (
     <>
@@ -59,7 +59,11 @@ export default async function Inicio() {
             </span>
             <Entrada linea1={t("heroLine1")} linea2={t("heroLine2")} />
             <div className="flex max-w-3xl flex-col gap-7">
-              {mensaje ? <p className="text-lg leading-relaxed sm:text-xl lg:text-[22px]">{mensaje}</p> : <Pendiente>{tp("field")}</Pendiente>}
+              <div className="flex flex-col gap-3">
+                <p className="text-xl font-semibold leading-snug text-texto sm:text-2xl">{t("subtitle")}</p>
+                <p className="text-lg leading-relaxed text-tenue sm:text-xl">{t("subtitleDetail")}</p>
+              </div>
+              <p className="text-lg leading-relaxed sm:text-xl lg:text-[22px]">{t("subtitleExperience")}</p>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Boton href="/projects" flecha>
                   {t("ctaProjects")}
@@ -84,6 +88,39 @@ export default async function Inicio() {
             </div>
           </div>
         </section>
+
+        {/* Especialización */}
+        <Especializacion
+          titulo={t("specTitle")}
+          enlace={t("techLink")}
+          grupos={[
+            { titulo: t("specBackend"), items: ["Python", "Django", "Django REST Framework", t("specApis")] },
+            { titulo: t("specFrontend"), items: ["JavaScript", "TypeScript", t("specVue"), "Astro", "Svelte"] },
+            { titulo: t("specData"), items: ["PostgreSQL", "SQLite", "Supabase"] },
+            { titulo: t("specInfra"), items: ["Linux", t("specWinServer"), t("specNetworks"), t("specAD")] },
+            { titulo: t("specAI"), items: ["Claude Code", "Gemini", "GitHub Copilot", t("specLlm")] },
+          ]}
+        />
+
+        {/* Experiencia profesional */}
+        {actual && (
+          <ExperienciaInicio
+            titulo={t("expTitle")}
+            puesto={enIdioma(actual.puesto, idioma) ?? ""}
+            empresa={actual.empresa}
+            fechas={enIdioma(actual.fechas, idioma) ?? ""}
+            tareas={enIdioma(actual.tareas, idioma) ?? []}
+            enlace={t("expLink")}
+          />
+        )}
+
+        {/* Proyectos en producción */}
+        <ProduccionInicio
+          titulo={t("prodTitle")}
+          mensaje={t("prodText")}
+          proyectos={enProduccion}
+          enlace={t("allProjects")}
+        />
 
         {/* Consola y lo que busco */}
         <section className="contenedor grid gap-6 py-12 md:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch">
@@ -167,33 +204,6 @@ export default async function Inicio() {
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Tecnologías */}
-      <section className={seccion} aria-labelledby="t-tecnologias">
-        <div className="contenedor grid gap-8 py-14 md:py-18 lg:grid-cols-[4fr_7fr] lg:gap-16">
-          <div className="flex flex-col gap-3.5">
-            <Etiqueta>{t("techLabel")}</Etiqueta>
-            <h2 id="t-tecnologias" className="text-[28px] font-semibold tracking-tight sm:text-4xl">
-              {t("techTitle")}
-            </h2>
-            <p className="leading-relaxed text-tenue">{t("techText")}</p>
-            <Link href="/technologies" className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
-              {t("techLink")}
-              <Flecha />
-            </Link>
-          </div>
-          <dl>
-            {grupos.map(({ grupo, nombres }) => (
-              <div key={grupo} className="grid gap-2 border-b border-linea py-3.5 sm:grid-cols-[160px_1fr] sm:items-baseline sm:gap-4">
-                <dt className="font-mono text-[13px] text-tenue">{tg(grupo)}</dt>
-                <dd>
-                  <Chips items={nombres} />
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
