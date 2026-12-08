@@ -25,7 +25,7 @@ export type ProyectoInicio = {
   captura: { src: string; alt: string } | null;
 };
 export type TecnologiaInicio = { id: string; nombre: string };
-type Ordenes = "help" | "projects" | "stack" | "use" | "path" | "contact" | "cv" | "clear";
+type Ordenes = "help" | "projects" | "stack" | "use" | "path" | "fit" | "contact" | "cv" | "clear";
 export type DatosInicio = {
   proyectos: ProyectoInicio[];
   tecnologias: TecnologiaInicio[];
@@ -34,6 +34,8 @@ export type DatosInicio = {
   recorrido: string[];
   contacto: { email: string | null; linkedin: string | null; github: string | null };
   cv: string;
+  /** Dirección de «¿Encajo en tu oferta?» en el idioma actual. */
+  encaje: string;
 };
 
 type Foco = { tipo: "proyecto" | "tecnologia"; id: string };
@@ -46,7 +48,7 @@ type Estado = {
 };
 
 const Contexto = createContext<Estado | null>(null);
-function useExplorar() {
+export function useExplorar() {
   const c = useContext(Contexto);
   if (!c) throw new Error("Falta ProveedorExplorar");
   return c;
@@ -354,6 +356,7 @@ export function Consola() {
           }
         }
       } else if (orden === "path") datos.recorrido.forEach((l) => nuevas.push({ texto: l }));
+      else if (orden === "fit") nuevas.push({ texto: textos.conFit, href: datos.encaje });
       else if (orden === "contact") {
         const { email, linkedin, github } = datos.contacto;
         if (email) nuevas.push({ texto: `Email: ${revelar(email)}`, href: `mailto:${revelar(email)}` });
@@ -441,7 +444,7 @@ export function Consola() {
         />
       </form>
       <div className="flex flex-wrap gap-1.5 px-4 pb-4">
-        {(["help", "projects", "stack", "path", "contact", "cv", "clear"] as const).map((k) => (
+        {(["projects", "stack", "path", "fit", "contact"] as const).map((k) => (
           <button
             key={k}
             type="button"

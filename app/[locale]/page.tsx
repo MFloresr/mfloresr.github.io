@@ -1,176 +1,257 @@
-import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
+import TarjetaArticulo from "@/components/blog/TarjetaArticulo";
+import CopiarCorreo from "@/components/contacto/CopiarCorreo";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import EnlaceCV from "@/components/EnlaceCV";
 import Entrada from "@/components/inicio/Entrada";
-import Especializacion from "@/components/inicio/Especializacion";
-import ExperienciaInicio from "@/components/inicio/ExperienciaInicio";
+import { Consola, ProveedorExplorar } from "@/components/inicio/Explorar";
 import FondoRed from "@/components/inicio/FondoRed";
-import ProduccionInicio from "@/components/inicio/ProduccionInicio";
+import StackInicio from "@/components/inicio/StackInicio";
+import { Captura, Chips, ListaGuion } from "@/components/ui/Basicos";
 import Boton from "@/components/ui/Boton";
 import { Externo, Flecha } from "@/components/ui/Iconos";
 import { Link } from "@/i18n/navigation";
 import { type IdiomaContenido } from "@/lib/contenido/esquemas";
-import { enIdioma } from "@/lib/contenido/idioma";
-import { listarProyectos, obtenerPerfil } from "@/lib/contenido/leer";
+import { capturasEnIdioma, enIdioma, nombreTecnologia } from "@/lib/contenido/idioma";
+import { listarArticulos, listarProyectos, listarEjemplos, obtenerPerfil, obtenerTecnologias, proyectosQueUsan } from "@/lib/contenido/leer";
+import { ocultar } from "@/lib/correo";
+import { construirDatosInicio } from "@/lib/datosInicio";
 import { metadatosPagina } from "@/lib/metadatos";
 
 export const generateMetadata = () => metadatosPagina("home", "");
 
+/** Los tres proyectos de la portada, con sus etiquetas principales (como mucho seis). */
+const DESTACADOS = [
+  { slug: "pasanaku", etiquetas: ["python", "drf", "vue", "typescript", "postgresql", "docker"] },
+  { slug: "mi-jornada", etiquetas: ["python", "django", "vue", "tailwind", "supabase", "gemini"] },
+  { slug: "sudokus", etiquetas: ["python", "django", "postgresql", "alpine", "tailwind", "vercel"] },
+] as const;
+
+/** Las cuatro filas del stack. */
+const STACK = [
+  { clave: "backend", ids: ["python", "django", "drf", "simplejwt", "php", "laravel", "apis-rest"] },
+  { clave: "frontend", ids: ["typescript", "javascript", "vue", "sveltekit", "angular", "astro", "tailwind", "pwa"] },
+  { clave: "data", ids: ["postgresql", "sqlite", "supabase", "sanity", "pytest", "vitest", "phpunit"] },
+  { clave: "infra", ids: ["linux", "docker", "git", "github-actions", "vercel", "redes"] },
+] as const;
+
 export default async function Inicio() {
   const idioma = (await getLocale()) as IdiomaContenido;
   const t = await getTranslations("home");
-  const ta = await getTranslations("ai.fit");
+  const tp = await getTranslations("projects");
   const perfil = obtenerPerfil();
-  const ciudad = perfil.ubicacion.split(",")[0];
-  const { github } = perfil.contacto;
-  const actual = perfil.experiencia[0];
-  const seccion = "border-t border-linea";
+  const { email, github, linkedin } = perfil.contacto;
+  const proyectos = listarProyectos();
+  const articulos = listarArticulos().slice(0, 2);
+  const tecnologias = new Map(obtenerTecnologias().map((tec) => [tec.id, tec]));
+  const nombre = (id: string) => nombreTecnologia(tecnologias.get(id)!, idioma);
+  const titulo = (p: (typeof proyectos)[number]) => (p.textos[idioma] ?? p.textos.es!).datos.titulo;
 
-  const enProduccion = listarProyectos().filter((p) => p.datos.estado === "produccion");
-  const pruebas = enProduccion.reduce((suma, p) => suma + (p.datos.pruebas ?? 0), 0);
-  const cifras = [
-    { valor: String(enProduccion.length), texto: t("metricApps") },
-    { valor: `+${Math.floor(pruebas / 100) * 100}`, texto: t("metricTests") },
-    { valor: "424", texto: t("metricSudokus") },
-    { valor: "100", texto: t("metricLighthouse") },
-  ];
+  const grupos = STACK.map((g) => ({
+    titulo: t(`stack.${g.clave}`),
+    tecnologias: g.ids.map((id) => ({
+      id,
+      nombre: nombre(id),
+      proyectos: proyectosQueUsan(id).map((p) => ({ slug: p.slug, titulo: titulo(p) })),
+      contexto: enIdioma(tecnologias.get(id)!.contexto ?? {}, idioma),
+    })),
+  }));
+
+  const seccion = "border-t border-linea";
+  const envoltura = "contenedor flex flex-col gap-8 py-14 md:py-18";
+  const h2 = "text-[26px] font-bold sm:text-3xl lg:text-4xl";
+  const enlace = "inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento";
+  const textoSeccion = "max-w-2xl text-lg leading-relaxed text-tenue";
+  const botonCierre = "inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-tenue px-5 text-[15px] font-medium hover:border-sobre-invertido";
 
   return (
     <>
       <DatosEstructurados idioma={idioma} />
-
-      {/* Entrada: rol, título con el cable y accesos */}
-      <section className="relative isolate overflow-hidden">
-        <FondoRed />
-        <div className="contenedor flex min-h-[calc(100svh-5rem)] flex-col justify-center gap-8 py-14 md:gap-10 md:py-20">
-          <div className="flex flex-col gap-4">
-            <span className="inline-flex items-center gap-2 self-start rounded-full border border-linea bg-superficie/70 px-3.5 py-1.5 text-[13px] text-tenue backdrop-blur">
-              <span aria-hidden="true" className="size-2 rounded-full bg-exito" />
-              {perfil.nombre} · {t("status", { ciudad })}
-            </span>
-            <p className="max-w-3xl text-left text-2xl leading-snug font-semibold text-texto sm:text-3xl lg:text-4xl">{t("subtitle")}</p>
-          </div>
-          <div className="max-w-4xl">
-            <Entrada linea1={t("heroLine1")} linea2={t("heroLine2")} />
-          </div>
-          <div className="flex max-w-3xl flex-col gap-6">
-            <p className="text-lg leading-relaxed text-tenue sm:text-xl">{t("subtitleDetail")}</p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Boton href="/projects" flecha>
-                {t("ctaProjects")}
-              </Boton>
-              <Boton href="/contact" variante="secundario">
-                {t("ctaContact")}
-              </Boton>
-              <div className="flex flex-wrap items-center gap-4 sm:ml-2">
-                {github && (
-                  <a href={github} target="_blank" rel="me noopener" className="inline-flex min-h-11 items-center gap-1 text-[15px] font-medium hover:text-acento">
-                    GitHub
-                    <Externo />
-                  </a>
-                )}
-                <EnlaceCV />
+      <ProveedorExplorar datos={await construirDatosInicio(idioma)}>
+        {/* Entrada y consola */}
+        <section className="relative isolate overflow-hidden">
+          <FondoRed />
+          <div className="contenedor grid min-h-[calc(100svh-5rem)] items-center gap-10 py-14 md:py-18 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+            <div className="flex min-w-0 flex-col gap-7">
+              <p className="text-left text-[15px] font-semibold text-acento sm:text-lg">{t("kicker")}</p>
+              <Entrada linea1={t("heroLine1")} linea2={t("heroLine2")} />
+              <p className="max-w-2xl text-lg leading-relaxed sm:text-xl">{t("intro")}</p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Boton href="/projects" flecha>
+                  {t("ctaProjects")}
+                </Boton>
+                <EnlaceCV className="justify-center" />
+                <div className="flex flex-wrap items-center gap-4 sm:ml-2">
+                  {[
+                    ["GitHub", github],
+                    ["LinkedIn", linkedin],
+                  ].map(
+                    ([nombreRed, url]) =>
+                      url && (
+                        <a key={nombreRed} href={url} target="_blank" rel="me noopener" className="inline-flex min-h-11 items-center gap-1 text-[15px] font-medium hover:text-acento">
+                          {nombreRed}
+                          <Externo />
+                        </a>
+                      ),
+                  )}
+                </div>
               </div>
             </div>
+            <div className="min-w-0">
+              <Consola />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <ProduccionInicio titulo={t("prodTitle")} mensaje={t("prodText")} cifras={cifras} proyectos={enProduccion} idioma={idioma} enlace={t("allProjects")} />
+        {/* Tres proyectos */}
+        <section id="produccion" className={seccion} aria-labelledby="t-produccion">
+          <div className={envoltura}>
+            <div className="flex flex-col gap-2.5">
+              <h2 id="t-produccion" className={h2}>
+                {t("prodTitle")}
+              </h2>
+              <p className={textoSeccion}>{t("prodText")}</p>
+            </div>
+            <ul className="grid gap-5 lg:grid-cols-3">
+              {DESTACADOS.map(({ slug, etiquetas }) => {
+                const p = proyectos.find((x) => x.slug === slug)!;
+                return (
+                  <li key={slug}>
+                    <article className="flex h-full flex-col gap-3.5 rounded-2xl border border-linea bg-superficie p-4">
+                      <Captura slug={slug} captura={capturasEnIdioma(p.datos, idioma)[0]} className="h-44" sizes="(min-width: 1024px) 33vw, 100vw" />
+                      <span className="text-[13px] text-tenue">
+                        {tp(`status.${p.datos.estado}`)} · {p.datos.anio}
+                      </span>
+                      <h3 className="text-[22px] font-semibold tracking-tight">{titulo(p)}</h3>
+                      <p className="text-[15px] leading-relaxed text-tenue">{t(`featured.${slug}.description`)}</p>
+                      <p className="text-[15px] leading-relaxed">
+                        <strong className="font-semibold">{t("challenge")}</strong> {t(`featured.${slug}.challenge`)}
+                      </p>
+                      <Chips items={etiquetas.map(nombre)} pequenas />
+                      <Link href={`/projects/${slug}`} className={`mt-auto ${enlace}`}>
+                        {tp("viewProject")}
+                        <span className="sr-only">: {titulo(p)}</span>
+                        <Flecha />
+                      </Link>
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="flex flex-wrap gap-x-8">
+              <Link href="/projects" className={enlace}>
+                {t("allProjects", { n: proyectos.length })}
+                <Flecha />
+              </Link>
+              <Link href="/examples" className={enlace}>
+                {t("allExamples", { n: listarEjemplos().length })}
+                <Flecha />
+              </Link>
+            </div>
+          </div>
+        </section>
 
-      {/* Especialización */}
-      <Especializacion
-        titulo={t("specTitle")}
-        enlace={t("techLink")}
-        grupos={[
-          { titulo: t("specBackend"), items: ["Python", "Django", "Django REST Framework", t("specApis")] },
-          { titulo: t("specFrontend"), items: ["JavaScript", "TypeScript", t("specVue"), "Astro", "Svelte"] },
-          { titulo: t("specData"), items: ["PostgreSQL", "SQLite", "Supabase"] },
-          { titulo: t("specInfra"), items: ["Linux", t("specWinServer"), t("specNetworks"), t("specAD")] },
-          { titulo: t("specAI"), items: ["Claude Code", "Gemini", "GitHub Copilot", t("specLlm")] },
-        ]}
-      />
+        {/* Stack interactivo */}
+        <section id="stack" className={seccion} aria-labelledby="t-stack">
+          <div className={envoltura}>
+            <div className="flex flex-col gap-2.5">
+              <h2 id="t-stack" className={h2}>
+                {t("stack.title")}
+              </h2>
+              <p className={textoSeccion}>{t("stack.text")}</p>
+            </div>
+            <StackInicio grupos={grupos} textos={{ pista: t("stack.hint"), usan: t.raw("stack.used") as string, sinProyecto: t("stack.none") }} />
+          </div>
+        </section>
+      </ProveedorExplorar>
 
-      {/* Experiencia profesional */}
-      {actual && (
-        <ExperienciaInicio
-          titulo={t("expTitle")}
-          puesto={enIdioma(actual.puesto, idioma) ?? ""}
-          empresa={actual.empresa}
-          fechas={enIdioma(actual.fechas, idioma) ?? ""}
-          tareas={enIdioma(actual.tareas, idioma) ?? []}
-          enlace={t("expLink")}
-        />
-      )}
-
-      {/* ¿Encajo en tu oferta? */}
-      <section className={seccion} aria-labelledby="t-ia">
-        <div className="contenedor grid gap-8 py-14 md:grid-cols-2 md:items-center md:gap-12 md:py-18">
-          <div className="flex flex-col items-start gap-4">
-            <h2 id="t-ia" className="text-[26px] font-bold sm:text-3xl lg:text-4xl">
-              {t("aiTitle")}
+      {/* Lo que aporto */}
+      <section className={seccion} aria-labelledby="t-aporto">
+        <div className={envoltura}>
+          <div className="flex flex-col gap-2.5">
+            <h2 id="t-aporto" className={h2}>
+              {t("why.title")}
             </h2>
-            <p className="text-[17px] leading-relaxed text-tenue">{t("aiText")}</p>
-            <Boton href="/ai?ejemplo=1#t-encaje" flecha>
-              {t("aiCta")}
-            </Boton>
-            <Link href="/ai#t-encaje" className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
-              {t("aiOwn")}
-              <Flecha />
-            </Link>
+            <p className={textoSeccion}>{t("why.text")}</p>
           </div>
-          <figure className="m-0 flex flex-col gap-2 rounded-2xl border border-linea bg-superficie p-5 sm:p-6">
-            <figcaption className="text-sm font-semibold">{t("aiSample")}</figcaption>
-            <p className="line-clamp-12 text-sm leading-relaxed whitespace-pre-line text-tenue">{ta("example")}</p>
-          </figure>
-        </div>
-      </section>
-
-      {/* Webs de ejemplo para negocios */}
-      <section className={seccion} aria-labelledby="t-ejemplos">
-        <div className="contenedor grid gap-8 py-14 md:grid-cols-[5fr_6fr] md:items-center md:gap-12 md:py-18">
-          <div className="flex flex-col gap-4">
-            <h2 id="t-ejemplos" className="text-[26px] font-bold sm:text-3xl lg:text-4xl">
-              {t("examplesTitle")}
-            </h2>
-            <p className="text-[17px] leading-relaxed text-tenue">{t("examplesText")}</p>
-            <Boton href="/examples" flecha>
-              {t("examplesCta")}
-            </Boton>
-          </div>
-          <div aria-hidden="true" className="grid grid-cols-2 gap-3">
-            {["motos-valles", "gimnasio-vatio", "restaurante-brasa", "peluqueria-nuca"].map((id) => (
-              <div key={id} className="relative aspect-[8/5] overflow-hidden rounded-xl border border-linea bg-chip">
-                <Image src={`/ejemplos/${id}.webp`} alt="" fill sizes="(min-width: 768px) 25vw, 45vw" className="object-cover object-top" />
+          <div className="grid gap-5 md:grid-cols-2">
+            {(["dev", "sys"] as const).map((c) => (
+              <div key={c} className={`flex flex-col gap-4 rounded-2xl p-6 sm:p-7 ${c === "dev" ? "border border-linea bg-superficie" : "bg-chip"}`}>
+                <h3 className="text-[21px] font-semibold">{t(`why.${c}Title`)}</h3>
+                <ListaGuion items={t.raw(`why.${c}`) as string[]} className="text-base" />
               </div>
             ))}
           </div>
+          <Link href="/about" className={`self-start ${enlace}`}>
+            {t("why.link")}
+            <Flecha />
+          </Link>
         </div>
       </section>
 
-      {/* Contacto */}
+      {/* ¿Encajo en tu vacante? */}
+      <section className="contenedor py-4" aria-labelledby="t-ia">
+        <div className="flex flex-col items-start gap-5 rounded-3xl border-2 border-cable bg-superficie p-7 sm:p-10">
+          <h2 id="t-ia" className={h2}>
+            {t("aiTitle")}
+          </h2>
+          <p className="max-w-3xl text-lg leading-relaxed text-tenue">{t("aiText")}</p>
+          <Boton href="/ai#t-encaje" flecha>
+            {t("aiCta")}
+          </Boton>
+        </div>
+      </section>
+
+      {/* Blog */}
+      {articulos.length > 0 && (
+        <section className={seccion} aria-labelledby="t-blog">
+          <div className={envoltura}>
+            <div className="flex flex-col gap-2.5">
+              <h2 id="t-blog" className={h2}>
+                {t("blogTitle")}
+              </h2>
+              <p className={textoSeccion}>{t("blogText")}</p>
+            </div>
+            <ul className="grid gap-5 md:grid-cols-2">
+              {articulos.map((a) => (
+                <li key={a.slug}>
+                  <TarjetaArticulo entrada={a} idioma={idioma} />
+                </li>
+              ))}
+            </ul>
+            <Link href="/blog" className={`self-start ${enlace}`}>
+              {t("blogAll")}
+              <Flecha />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* Cierre */}
       <section className="contenedor pt-4 pb-14 md:pb-18" aria-labelledby="t-contacto">
-        <div className="flex flex-col gap-6 rounded-3xl bg-invertido p-7 text-sobre-invertido sm:p-10 md:flex-row md:items-center md:justify-between lg:p-14">
-          <div className="flex max-w-xl flex-col gap-3">
+        <div className="flex flex-col gap-7 rounded-3xl bg-invertido p-7 text-sobre-invertido sm:p-10 lg:p-14">
+          <div className="flex flex-col gap-3">
             <h2 id="t-contacto" className="text-[30px] font-semibold tracking-tight sm:text-4xl">
               {t("contactTitle")}
             </h2>
             <p className="text-[17px] leading-relaxed">{t("contactText")}</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Boton href="/contact#formulario">{t("contactEmail")}</Boton>
-            {github && (
-              <a
-                href={github}
-                target="_blank"
-                rel="me noopener"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-tenue px-5 text-[15px] font-medium hover:border-sobre-invertido"
-              >
-                GitHub
-                <Externo />
-              </a>
+            {email && <CopiarCorreo codigo={ocultar(email)} textos={{ copiar: t("copyEmail"), copiado: t("emailCopied") }} className={botonCierre} />}
+            {[
+              ["LinkedIn", linkedin],
+              ["GitHub", github],
+            ].map(
+              ([nombreRed, url]) =>
+                url && (
+                  <a key={nombreRed} href={url} target="_blank" rel="me noopener" className={botonCierre}>
+                    {nombreRed}
+                    <Externo />
+                  </a>
+                ),
             )}
+            <EnlaceCV className="justify-center sm:ml-2" />
           </div>
         </div>
       </section>

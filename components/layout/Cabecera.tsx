@@ -11,14 +11,16 @@ export default async function Cabecera() {
   const t = await getTranslations("nav");
   const tPaleta = await getTranslations("palette");
   const perfil = obtenerPerfil();
-  const ciudad = perfil.ubicacion.split(",")[0].toLowerCase();
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-cable bg-barra text-sobre-barra shadow-[0_6px_28px_-10px_var(--brillo)]">
       <div className="contenedor flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 md:min-h-19">
         <Link href="/" className="flex min-h-11 flex-col justify-center gap-0.5">
           <span className="font-display text-sm font-bold tracking-wide whitespace-nowrap sm:text-base">{perfil.nombre}</span>
-          <span className="hidden text-xs opacity-70 sm:block">full-stack · {ciudad}</span>
+          <span className="hidden items-center gap-1.5 text-xs opacity-80 sm:flex">
+            <span aria-hidden="true" className="size-2 rounded-full bg-cable-relleno" />
+            {t("badge")}
+          </span>
         </Link>
 
         <nav aria-label={t("label")} className="hidden xl:block">

@@ -9,7 +9,7 @@
       "description": "Proyectos de Mario Flores: aplicaciones web completas con Django, Vue, Svelte, Laravel y Angular, del backend al despliegue, con demo y código."
     },
     "about": {
-      "title": "Sobre mí",
+      "title": "Perfil",
       "description": "Quién es Mario Flores: desarrollo full-stack, experiencia en sistemas y formación en desarrollo web (DAW) y administración de sistemas en red (ASIR)."
     },
     "technologies": {
@@ -37,7 +37,7 @@
     "label": "Navegación principal",
     "home": "Inicio",
     "projects": "Proyectos",
-    "about": "Sobre mí",
+    "about": "Perfil",
     "technologies": "Tecnologías",
     "blog": "Blog",
     "contact": "Contacto",
@@ -45,7 +45,8 @@
     "closeMenu": "Cerrar menú",
     "skipToContent": "Saltar al contenido",
     "examples": "Ejemplos",
-    "ai": "IA"
+    "ai": "Validar con IA",
+    "badge": "Full-Stack & Sistemas · Disponible"
   },
   "language": {
     "label": "Idioma",
@@ -226,20 +227,8 @@
     "title": "Del cable al navegador.",
     "heroLine1": "Del cable",
     "heroLine2": "al navegador.",
-    "subtitle": "Desarrollador Full Stack especializado en Python, Django y JavaScript.",
-    "subtitleDetail": "Desarrollo aplicaciones web completas, APIs REST e integraciones de IA generativa, desde la base de datos hasta el despliegue en producción.",
-    "specTitle": "Con qué me especializo.",
-    "specBackend": "Backend",
-    "specFrontend": "Frontend",
-    "specData": "Bases de datos",
-    "specInfra": "Infraestructura",
-    "specAI": "IA generativa",
-    "specNetworks": "Redes",
-    "specSystems": "Sistemas",
-    "expTitle": "Experiencia profesional.",
-    "expLink": "Ver todo el recorrido",
-    "prodTitle": "Aplicaciones en producción.",
-    "prodText": "Aplicaciones web completas, desarrolladas y publicadas de principio a fin.",
+    "prodTitle": "Proyectos en producción",
+    "prodText": "Arquitecturas completas diseñadas, desarrolladas y desplegadas de principio a fin.",
     "panelTitle": "Qué usa cada proyecto",
     "panelHint": "Elige un proyecto, o pasa por una tecnología para ver quién la usa. Un clic en la tecnología filtra los proyectos.",
     "panelRegion": "Tecnologías que usa cada proyecto",
@@ -250,7 +239,7 @@
     "conTitle": "Consola",
     "conOut": "Salida de la consola",
     "conPlaceholder": "escribe ayuda…",
-    "conGreeting": "Hola, soy Mario. Esta consola responde con los datos de esta web.",
+    "conGreeting": "Hola, soy Mario. Escribe un comando o haz clic abajo para explorar mi stack, proyectos o encaje técnico.",
     "conHelp": "Comandos: {lista}",
     "conUnknown": "No conozco «{cmd}». Escribe {ayuda}.",
     "conNeedTech": "Indica una tecnología, por ejemplo: {ejemplo}",
@@ -263,14 +252,14 @@
       "projects": "proyectos",
       "stack": "stack",
       "use": "usa",
-      "path": "recorrido",
+      "path": "experiencia",
       "contact": "contacto",
       "cv": "cv",
-      "clear": "limpiar"
+      "clear": "limpiar",
+      "fit": "encaje"
     },
     "ctaProjects": "Ver proyectos",
-    "ctaContact": "Contactar",
-    "allProjects": "Todos los proyectos",
+    "allProjects": "Ver los {n} proyectos",
     "diagram": {
       "frontend": "Frontend",
       "backend": "Backend y APIs",
@@ -281,28 +270,64 @@
       "plus": "Sistemas y soporte · complemento",
       "label": "Del frontend a los sistemas: el desarrollo full-stack es el perfil principal y los sistemas, el complemento."
     },
-    "techLink": "Ver todas y dónde las uso",
-    "contactTitle": "¿Buscas un full stack con Django?",
-    "contactEmail": "Enviar un mensaje",
-    "ctaAsk": "¿Encajo en tu oferta? Compruébalo con IA",
-    "examplesTitle": "Once webs para negocios, cada una con su diseño y una función útil.",
-    "examplesText": "Concesionario, tienda, clínica, restaurante, peluquería, gimnasio... Demostraciones con datos ficticios, con el código público.",
-    "examplesCta": "Ver las 11 webs de ejemplo",
-    "specApis": "APIs REST",
-    "specVue": "Vue 3",
-    "specWinServer": "Windows Server",
-    "specAD": "Active Directory",
-    "specLlm": "APIs de LLM",
-    "metricApps": "aplicaciones en producción",
-    "metricTests": "pruebas automáticas",
-    "metricSudokus": "sudokus generados por mi motor",
-    "metricLighthouse": "en Lighthouse móvil (AgroClima)",
-    "aiTitle": "¿Encajo en tu oferta?",
-    "aiText": "Pega la oferta y una IA la compara con lo publicado en este portfolio. También te dice lo que no tengo.",
-    "aiCta": "Probar con una oferta de ejemplo",
-    "aiOwn": "Pegar mi oferta",
-    "aiSample": "Oferta de ejemplo",
-    "contactText": "Cuéntame el puesto o el proyecto con el formulario de contacto."
+    "contactTitle": "¿Hablamos sobre tu equipo o proyecto?",
+    "contactEmail": "Enviar mensaje",
+    "aiTitle": "¿Encajo en tu vacante? Compruébalo",
+    "aiText": "Pega los requisitos de tu oferta o pregúntale directamente a mi asistente de IA. Está configurado para responder solo con lo publicado sobre mis proyectos y mi formación, sin inventar experiencia. Como toda IA, puede equivocarse.",
+    "aiCta": "Analizar compatibilidad con IA",
+    "contactText": "Disponible en Barcelona o en remoto.",
+    "kicker": "Desarrollador Full-Stack · Base ASIR · Barcelona / Remoto",
+    "intro": "Diseño y despliego aplicaciones web completas, desde la arquitectura de la API y la base de datos hasta la interfaz de usuario, con base sólida en administración de sistemas y redes. Especializado en Python (Django) y TypeScript (Vue / Svelte), busco incorporarme a un equipo técnico donde aportar autonomía de punta a punta.",
+    "conFit": "¿Encajo en tu oferta? Compruébalo aquí.",
+    "challenge": "Reto técnico:",
+    "featured": {
+      "pasanaku": {
+        "description": "Aplicación PWA instalable para gestionar grupos de ahorro rotativo sin custodia de dinero: control de turnos, registro de aportes, cálculo automático de penalizaciones y avisos al móvil.",
+        "challenge": "Autenticación stateless con JWT (SimpleJWT), notificaciones Web Push con Workbox, una tarea diaria en GitHub Actions que calcula las multas y envía los avisos, y exportación a CSV y PDF."
+      },
+      "mi-jornada": {
+        "description": "Plataforma full-stack de registro horario y cálculo salarial, con estadísticas y un asistente de IA que convierte frases dictadas o escritas en registros.",
+        "challenge": "Migración de Django y PostgreSQL a un entorno serverless (Vercel y Supabase), resolviendo el agotamiento de conexiones a la base de datos."
+      },
+      "sudokus": {
+        "description": "Aplicación web de sudokus con cuentas de usuario, guardado de partidas en la nube, historial de tiempos y estadísticas por nivel.",
+        "challenge": "Motor algorítmico propio en Python que genera tableros de solución única y clasifica su dificultad real según las técnicas lógicas necesarias para resolverlos."
+      }
+    },
+    "allExamples": "Ver las {n} webs de ejemplo",
+    "stack": {
+      "title": "Stack y herramientas",
+      "text": "Sin barras de porcentaje: selecciona cualquier tecnología para ver en qué proyecto real la he aplicado.",
+      "hint": "Elige una tecnología.",
+      "used": "{tecnologia} la usan:",
+      "none": "Sin proyecto público todavía.",
+      "backend": "Backend y APIs",
+      "frontend": "Frontend",
+      "data": "Datos y testing",
+      "infra": "Infraestructura y DevOps"
+    },
+    "why": {
+      "title": "Por qué «Del cable al navegador»",
+      "text": "Entender la infraestructura donde corre el código marca la diferencia al depurar y desplegar.",
+      "devTitle": "Ingeniería Full-Stack (perfil principal)",
+      "dev": [
+        "Diseño de APIs REST robustas, autenticación segura y modelado de bases de datos relacionales.",
+        "Desarrollo de interfaces reactivas, accesibles y tipadas con foco en rendimiento y experiencia móvil.",
+        "Pruebas automatizadas (unitarias y de integración) e integración de servicios externos e IA."
+      ],
+      "sysTitle": "Sistemas, redes y soporte (base ASIR)",
+      "sys": [
+        "Administración de entornos Linux y Windows, configuración de servidores web y contenedores.",
+        "Diagnóstico de problemas de red, DNS, certificados SSL, CORS y latencia en producción.",
+        "Visión orientada al usuario final y documentación clara adquirida en soporte técnico."
+      ],
+      "link": "Ver formación y experiencia en Perfil"
+    },
+    "blogTitle": "Notas de ingeniería y despliegues",
+    "blogText": "Errores reales, migraciones y decisiones técnicas documentadas paso a paso.",
+    "blogAll": "Leer todos los artículos",
+    "copyEmail": "Copiar email",
+    "emailCopied": "Email copiado"
   },
   "ui": {
     "screenshotPending": "Captura pendiente · se hará con datos de demostración",
@@ -315,7 +340,7 @@
     "status": "Estado"
   },
   "about": {
-    "intro": "Sobre mí",
+    "intro": "Perfil",
     "lookingFor": "Qué busco",
     "development": "Desarrollo full-stack",
     "education": "Formación",
