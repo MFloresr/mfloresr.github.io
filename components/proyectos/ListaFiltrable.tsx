@@ -190,16 +190,19 @@ export default function ListaFiltrable({
                 <div className="flex flex-wrap items-center gap-x-6">
                   <Link href={href} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
                     {textos.view}
+                    <span className="sr-only">: {p.titulo}</span>
                     <Flecha />
                   </Link>
                   {p.repositorio && (
                     <a href={p.repositorio} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[15px] hover:text-acento">
                       {textos.code}
+                      <span className="sr-only">: {p.titulo}</span>
                     </a>
                   )}
                   {p.demo && (
                     <a href={p.demo} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[15px] hover:text-acento">
                       {textos.demo}
+                      <span className="sr-only">: {p.titulo}</span>
                     </a>
                   )}
                 </div>

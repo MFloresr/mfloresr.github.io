@@ -1,6 +1,7 @@
 orden: 5
 destacado: false
 estado: produccion
+pruebas: 332
 anio: 2026
 tecnologias: [python, django, drf, apis-rest, vue, typescript, vite, vuetify, pinia, axios, postgresql, supabase, sqlite, themealdb, pytest, vitest, vercel]
 repositorio: https://github.com/MFloresr/recetario

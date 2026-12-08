@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/tag
   return {
     metadataBase: new URL(SITE_URL),
     title: titulo,
+    description: t("tagDescription", { etiqueta: tag }),
     alternates: { canonical: urlAbsoluta(idioma, ruta), languages: alternativas(ruta) },
     openGraph: { type: "website", siteName: NOMBRE, title: titulo, url: urlAbsoluta(idioma, ruta), images: imagen.openGraph },
     twitter: { card: "summary_large_image", title: titulo, images: imagen.twitter },
@@ -49,6 +50,7 @@ export default async function PaginaEtiqueta({ params }: PageProps<"/[locale]/bl
         </Link>
         <h1 className="text-[36px] font-semibold tracking-[-0.03em] sm:text-5xl">{t("tagTitle", { etiqueta: tag })}</h1>
       </header>
+      <h2 className="sr-only">{t("recent")}</h2>
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {articulos.map((a) => (
           <li key={a.slug}>

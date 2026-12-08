@@ -1,5 +1,6 @@
 // Genera las imágenes para compartir (Open Graph, 1200×630) de la web en public/og/:
-//   site-<idioma>.jpg                    inicio y secciones
+//   site-<idioma>.jpg                    inicio
+//   seccion-<clave>-<idioma>.jpg         una por sección
 //   proyecto-<slug>-<idioma>.jpg         una por proyecto
 //   blog-<slug>-<idioma>.jpg             una por artículo publicado
 // Se dibujan con Microsoft Edge en modo headless (playwright-core), igual que el CV, a partir del contenido de
@@ -22,7 +23,7 @@ const SALIDA = path.join(RAIZ, "public", "og");
 
 /** Solo los textos de messages/<idioma>.json que usan las imágenes. */
 type Mensajes = {
-  meta: { home: { title: string } };
+  meta: Record<string, { title: string; description: string }>;
   home: { title: string; status: string; conTitle?: string; cmd?: { projects?: string } };
 };
 const mensajes = Object.fromEntries(
@@ -73,7 +74,7 @@ const pie = (idioma: Idioma, host: string) =>
 
 function plantillaSitio(idioma: Idioma, host: string) {
   const m = mensajes[idioma];
-  const [, rol] = m.meta.home.title.split(" · ");
+  const [, rol] = m.meta.home.title.split(/ [·|] /);
   const estado = m.home.status.replace("{ciudad}", "Barcelona");
   // Seis tecnologías destacadas, como mucho dos por grupo, para que se vea el abanico completo
   const porGrupo = new Map<string, number>();
@@ -100,6 +101,18 @@ function plantillaSitio(idioma: Idioma, host: string) {
     </div>
     <div class="terminal" style="top:120px"><div class="barra">${PUNTOS}<span style="margin-left:8px">mario@portfolio · ${esc(m.home.conTitle ?? "Consola")}</span></div>
       <div class="cuerpo"><div><span class="p">mario@portfolio ~ $</span> ${esc(m.home.cmd?.projects ?? "proyectos")}</div><div style="margin-top:12px">${lineas}</div></div></div>
+    ${pie(idioma, host)}</div>`;
+}
+
+const SECCIONES = ["projects", "examples", "about", "technologies", "blog", "ai", "contact"];
+
+function plantillaSeccion(idioma: Idioma, host: string, clave: string) {
+  const { title, description } = mensajes[idioma].meta[clave];
+  return `<div class="lienzo">
+    <div style="position:absolute;left:72px;top:130px;width:1020px;display:flex;flex-direction:column;gap:30px">
+      <h1 style="font-size:76px">${esc(title)}</h1>
+      <div style="font-size:30px;line-height:1.45;color:#cfeadb;max-width:940px">${esc(description)}</div>
+    </div>
     ${pie(idioma, host)}</div>`;
 }
 
@@ -145,6 +158,8 @@ async function main() {
   mkdirSync(SALIDA, { recursive: true });
   const trabajos: { archivo: string; html: string }[] = [];
   for (const i of IDIOMAS) trabajos.push({ archivo: `site-${i}.jpg`, html: plantillaSitio(i, host) });
+  for (const s of SECCIONES)
+    for (const i of IDIOMAS) trabajos.push({ archivo: `seccion-${s}-${i}.jpg`, html: plantillaSeccion(i, host, s) });
   for (const p of listarProyectos())
     for (const i of IDIOMAS) trabajos.push({ archivo: `proyecto-${p.slug}-${i}.jpg`, html: plantillaProyecto(i, host, p.slug) });
   for (const e of listarArticulos())

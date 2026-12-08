@@ -109,6 +109,8 @@ export const esquemaDatosProyecto = z
     anio: z.number().int().min(2000).max(2100),
     tecnologias: z.array(slug).min(1),
     repositorio: z.url({ protocol: /^https$/ }).nullable(),
+    /** Número de pruebas automáticas (el mismo que cuenta su ficha). */
+    pruebas: z.number().int().positive().optional(),
     demo: z
       .object({ url: z.url({ protocol: /^https$/ }), requiereCuenta: z.boolean() })
       .strict()

@@ -1,0 +1,5 @@
+# Si encuentras un fallo de seguridad en esta web, avísame desde el formulario de contacto.
+Contact: https://mfloresr.com/es/contact
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: es, en
+Canonical: https://mfloresr.com/.well-known/security.txt

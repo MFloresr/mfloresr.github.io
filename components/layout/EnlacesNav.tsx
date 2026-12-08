@@ -14,6 +14,9 @@ const ENLACES = [
   { href: "/contact", clave: "contact" },
 ] as const;
 
+/** En escritorio solo caben las principales; Ejemplos y Tecnologías están en el pie y en el menú móvil. */
+const SOLO_MOVIL = new Set<string>(["/examples", "/technologies"]);
+
 /** Enlaces de la navegación principal; marca la sección actual. */
 export default function EnlacesNav({ vertical = false }: { vertical?: boolean }) {
   const t = useTranslations("nav");
@@ -21,7 +24,7 @@ export default function EnlacesNav({ vertical = false }: { vertical?: boolean })
 
   return (
     <ul className={vertical ? "flex flex-col gap-1 pt-2" : "flex items-center gap-1"}>
-      {ENLACES.map(({ href, clave }) => {
+      {ENLACES.filter(({ href }) => vertical || !SOLO_MOVIL.has(href)).map(({ href, clave }) => {
         const actual = href === "/" ? ruta === "/" : ruta === href || ruta.startsWith(`${href}/`);
         return (
           <li key={href}>

@@ -16,7 +16,7 @@ export default function FondoRed() {
       <div className="fondo-resplandor fondo-resplandor-a" />
       <div className="fondo-resplandor fondo-resplandor-b" />
       <div className="fondo-rejilla" />
-      <svg className="fondo-cables" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <svg className="fondo-cables max-md:hidden" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
         {RUTAS.map((d, i) => (
           <g key={d}>
             <path d={d} className="fondo-cable" />

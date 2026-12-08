@@ -1,6 +1,7 @@
 orden: 6
 destacado: false
 estado: produccion
+pruebas: 39
 anio: 2026
 tecnologias: [php, laravel, apis-rest, angular, typescript, jspdf, resend, phpunit, vitest, vercel]
 repositorio: https://github.com/MFloresr/presupuestador

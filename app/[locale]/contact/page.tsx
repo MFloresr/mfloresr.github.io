@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import EnlaceCV from "@/components/EnlaceCV";
 import Pendiente from "@/components/Pendiente";
+import CorreoOculto from "@/components/contacto/CorreoOculto";
 import FormularioContacto from "@/components/contacto/FormularioContacto";
 import { obtenerPerfil } from "@/lib/contenido/leer";
+import { ocultar } from "@/lib/correo";
 import { metadatosPagina } from "@/lib/metadatos";
 
 export const generateMetadata = () => metadatosPagina("contact", "/contact");
@@ -19,9 +21,7 @@ export default async function Contacto() {
     {
       etiqueta: t("email"),
       valor: email ? (
-        <a href={`mailto:${email}`} className="font-mono text-base hover:text-acento">
-          {email}
-        </a>
+        <CorreoOculto codigo={ocultar(email)} mostrar={t("showEmail")} className="text-base hover:text-acento" />
       ) : (
         <Pendiente>{tp("field")}</Pendiente>
       ),
@@ -29,7 +29,7 @@ export default async function Contacto() {
     {
       etiqueta: t("github"),
       valor: github ? (
-        <a href={github} target="_blank" rel="me noopener" className="text-base hover:text-acento">
+        <a href={github} target="_blank" rel="me noopener" className="inline-flex min-h-11 items-center text-base hover:text-acento">
           {sinProtocolo(github)}
         </a>
       ) : (
@@ -39,7 +39,7 @@ export default async function Contacto() {
     {
       etiqueta: t("linkedin"),
       valor: linkedin ? (
-        <a href={linkedin} target="_blank" rel="me noopener" className="text-base hover:text-acento">
+        <a href={linkedin} target="_blank" rel="me noopener" className="inline-flex min-h-11 items-center text-base hover:text-acento">
           {sinProtocolo(linkedin)}
         </a>
       ) : (
@@ -57,7 +57,7 @@ export default async function Contacto() {
           <h1 className="text-[44px] font-semibold tracking-[-0.03em] sm:text-6xl">{tm("title")}</h1>
           <p className="text-lg leading-relaxed text-tenue sm:text-xl">{t("intro")}</p>
         </header>
-        {email && <FormularioContacto email={email} />}
+        {email && <FormularioContacto codigo={ocultar(email)} />}
       </div>
       <dl>
         {filas.map(({ etiqueta, valor }) => (

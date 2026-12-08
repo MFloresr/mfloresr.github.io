@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useId, useRef, useState } from "react";
 import { CampoTrampa, Cargando } from "@/components/ia/comun";
 import { Link } from "@/i18n/navigation";
+import { revelar } from "@/lib/correo";
 
 type MotivoServidor = "no-configurada" | "fallo" | "origen" | "demasiadas" | "datos" | "red";
 type Campo = "nombre" | "email" | "mensaje" | "acepto";
@@ -16,7 +17,8 @@ const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * Formulario de contacto: envía el mensaje al correo de Mario (ruta /api/contacto, que usa Resend).
  * Valida en el navegador antes de enviar y también en el servidor.
  */
-export default function FormularioContacto({ email }: { email: string }) {
+export default function FormularioContacto({ codigo }: { codigo: string }) {
+  const email = revelar(codigo);
   const t = useTranslations("contactForm");
   const idioma = useLocale();
   const id = useId();
@@ -180,7 +182,7 @@ export default function FormularioContacto({ email }: { email: string }) {
             name="acepto"
             checked={acepto}
             onChange={(e) => setAcepto(e.target.checked)}
-            className="mt-0.5 size-5 shrink-0 accent-[var(--cable-relleno)]"
+            className="size-6 shrink-0 accent-[var(--cable-relleno)]"
             {...ayuda("acepto")}
           />
           <span>

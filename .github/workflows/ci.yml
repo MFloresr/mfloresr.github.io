@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run contenido
+      - run: npm run build
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - name: Pruebas de humo
+        run: |
+          npm start &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3000/es && break; sleep 1; done
+          npm run humo

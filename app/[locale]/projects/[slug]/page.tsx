@@ -50,6 +50,21 @@ function Seccion({ titulo, children }: { titulo: string; children: React.ReactNo
   );
 }
 
+/** Sección larga que se abre al pulsar su título. */
+function Plegable({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <details className="group border-b border-linea">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden">
+        <h2 className="text-[22px] font-semibold tracking-tight sm:text-[26px]">{titulo}</h2>
+        <span aria-hidden="true" className="grid size-8 flex-none place-items-center rounded-full border-2 border-borde-control transition-transform group-open:rotate-45 group-open:border-cable">
+          +
+        </span>
+      </summary>
+      <div className="pt-2 pb-6">{children}</div>
+    </details>
+  );
+}
+
 function Dato({ etiqueta, children }: { etiqueta: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 border-b border-linea py-3.5 last:border-b-0">
@@ -171,40 +186,41 @@ export default async function PaginaProyecto({ params }: PageProps<"/[locale]/pr
 
       <div className="contenedor grid gap-12 pt-6 pb-16 lg:grid-cols-[8fr_4fr] lg:gap-16">
         <div className="flex flex-col gap-12">
-          <Seccion titulo={t("sections.goal")}>{parrafo(d.objetivo)}</Seccion>
           <Seccion titulo={t("sections.problem")}>{parrafo(d.problema)}</Seccion>
           {d.solucion && <Seccion titulo={t("sections.solution")}>{parrafo(d.solucion)}</Seccion>}
+          {d.resultado && <Seccion titulo={t("sections.result")}>{parrafo(d.resultado)}</Seccion>}
+          <Seccion titulo={t("sections.goal")}>{parrafo(d.objetivo)}</Seccion>
+          <Seccion titulo={t("sections.state")}>{parrafo(d.estadoTexto)}</Seccion>
           {d.arquitectura && (
             <Seccion titulo={tui("diagramLabel")}>
               <Arquitectura datos={d.arquitectura} />
             </Seccion>
           )}
-          <Seccion titulo={t("sections.features")}>
-            {d.funcionalidades ? <ListaGuion items={d.funcionalidades} className="text-base" /> : pendiente}
-          </Seccion>
-          {d.destacados && (
-            <Seccion titulo={d.destacados.titulo}>
-              <ListaGuion items={d.destacados.items} className="text-base" />
-            </Seccion>
-          )}
-          <Seccion titulo={t("sections.challenges")}>
-            {d.retos ? (
-              <ol className="grid gap-3.5 md:grid-cols-2">
-                {d.retos.map((r, i) => (
-                  <li key={r.titulo} className="flex flex-col gap-2 rounded-2xl border border-linea bg-superficie p-5 sm:p-6">
-                    <span className="font-mono text-xs text-acento">0{i + 1}</span>
-                    <strong className="text-[17px] font-semibold">{r.titulo}</strong>
-                    <span className="text-[15px] leading-relaxed text-tenue">{r.texto}</span>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              pendiente
+          <div className="flex flex-col border-t border-linea">
+            <Plegable titulo={t("sections.features")}>
+              {d.funcionalidades ? <ListaGuion items={d.funcionalidades} className="text-base" /> : pendiente}
+            </Plegable>
+            {d.destacados && (
+              <Plegable titulo={d.destacados.titulo}>
+                <ListaGuion items={d.destacados.items} className="text-base" />
+              </Plegable>
             )}
-          </Seccion>
-          {d.resultado && <Seccion titulo={t("sections.result")}>{parrafo(d.resultado)}</Seccion>}
-          <Seccion titulo={t("sections.state")}>{parrafo(d.estadoTexto)}</Seccion>
-          <Seccion titulo={t("sections.improvements")}>{d.mejoras ? <ListaGuion items={d.mejoras} /> : pendiente}</Seccion>
+            <Plegable titulo={t("sections.challenges")}>
+              {d.retos ? (
+                <ul className="grid gap-3.5 md:grid-cols-2">
+                  {d.retos.map((r) => (
+                    <li key={r.titulo} className="flex flex-col gap-2 rounded-2xl border border-linea bg-superficie p-5 sm:p-6">
+                      <strong className="text-[17px] font-semibold">{r.titulo}</strong>
+                      <span className="texto-largo text-[15px] leading-relaxed text-tenue">{r.texto}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                pendiente
+              )}
+            </Plegable>
+            <Plegable titulo={t("sections.improvements")}>{d.mejoras ? <ListaGuion items={d.mejoras} /> : pendiente}</Plegable>
+          </div>
           {texto.cuerpo && (
             <div className="flex flex-col gap-4">
               <Mdx fuente={texto.cuerpo} />
@@ -224,17 +240,17 @@ export default async function PaginaProyecto({ params }: PageProps<"/[locale]/pr
             <Dato etiqueta={t("sections.links")}>
               <span className="flex flex-col gap-1.5">
                 {datos.demo && (
-                  <a href={datos.demo.url} target="_blank" rel="noopener" className="font-medium break-all text-acento">
+                  <a href={datos.demo.url} target="_blank" rel="noopener" className="py-1 font-medium break-all text-acento">
                     {sinProtocolo(datos.demo.url)}
                   </a>
                 )}
                 {datos.repositorio && (
-                  <a href={datos.repositorio} target="_blank" rel="noopener" className="font-medium break-all text-acento">
+                  <a href={datos.repositorio} target="_blank" rel="noopener" className="py-1 font-medium break-all text-acento">
                     {sinProtocolo(datos.repositorio)}
                   </a>
                 )}
                 {datos.video && (
-                  <a href={datos.video} target="_blank" rel="noopener" className="font-medium break-all text-acento">
+                  <a href={datos.video} target="_blank" rel="noopener" className="py-1 font-medium break-all text-acento">
                     {sinProtocolo(datos.video)}
                   </a>
                 )}

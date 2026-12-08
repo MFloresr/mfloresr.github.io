@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "humo": "node --test scripts/humo.mjs",
     "contenido": "tsx scripts/comprobar-contenido.ts",
     "cv": "node scripts/generar-cv.mjs",
     "og": "tsx scripts/generar-og.ts"

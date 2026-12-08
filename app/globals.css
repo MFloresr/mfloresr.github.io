@@ -407,3 +407,12 @@
     opacity: 0.4;
   }
 }
+
+/* Textos largos justificados, partiendo palabras con guion para que no queden huecos.
+   Va en la capa base: cualquier utilidad de alineación (text-left, text-center) manda sobre esto. */
+@layer base {
+  main :where(p, .texto-largo, .prosa li) {
+    text-align: justify;
+    hyphens: auto;
+  }
+}

@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { revelar } from "@/lib/correo";
 import { AvisoError, CampoTrampa, Cargando, EnlacesProyectos, llamarIA, type MotivoError } from "./comun";
 
 type Analisis = {
@@ -24,7 +25,8 @@ const ESTILO_NIVEL = {
 };
 
 /** «¿Encajo en tu oferta?»: el reclutador pega una oferta y ve el encaje con el perfil. */
-export default function Encaje({ titulos, email }: { titulos: Record<string, string>; email: string | null }) {
+export default function Encaje({ titulos, codigo }: { titulos: Record<string, string>; codigo: string | null }) {
+  const email = codigo ? revelar(codigo) : null;
   const t = useTranslations("ai.fit");
   const idioma = useLocale();
   const id = useId();
@@ -36,6 +38,12 @@ export default function Encaje({ titulos, email }: { titulos: Record<string, str
   const resultado = useRef<HTMLDivElement>(null);
 
   const longitud = oferta.trim().length;
+
+  useEffect(() => {
+    // La dirección solo existe en el navegador, así que no puede ser el estado inicial
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (new URLSearchParams(window.location.search).has("ejemplo")) setOferta(t("example"));
+  }, [t]);
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -62,7 +70,7 @@ export default function Encaje({ titulos, email }: { titulos: Record<string, str
           <label htmlFor={`${id}-oferta`} className="text-[15px] font-medium">
             {t("label")}
           </label>
-          <button type="button" onClick={() => setOferta(t("example"))} className="text-sm font-medium text-acento hover:underline">
+          <button type="button" onClick={() => setOferta(t("example"))} className="min-h-11 cursor-pointer text-sm font-medium text-acento hover:underline">
             {t("tryExample")}
           </button>
         </div>
