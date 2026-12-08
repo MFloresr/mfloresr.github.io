@@ -124,9 +124,9 @@ export default async function Inicio() {
                         {tp(`status.${p.datos.estado}`)} · {p.datos.anio}
                       </span>
                       <h3 className="text-[22px] font-semibold tracking-tight">{titulo(p)}</h3>
-                      <p className="text-left text-[15px] leading-relaxed text-tenue">{t(`featured.${slug}.description`)}</p>
+                      <p className="text-left text-[15px] leading-relaxed text-tenue">{tp(`cases.${slug}.contexto`)}</p>
                       <p className="text-left text-[15px] leading-relaxed">
-                        <strong className="font-semibold">{t("challenge")}</strong> {t(`featured.${slug}.challenge`)}
+                        <strong className="font-semibold">{t("challenge")}</strong> {tp(`cases.${slug}.reto`)}
                       </p>
                       <Chips items={etiquetas.map(nombre)} pequenas />
                       <Link href={`/projects/${slug}`} className={`mt-auto ${enlace}`}>

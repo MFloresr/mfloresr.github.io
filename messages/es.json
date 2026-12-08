@@ -178,7 +178,7 @@
     "school": "centro"
   },
   "projects": {
-    "intro": "Siete aplicaciones completas desarrolladas de principio a fin: desde el modelado de datos y el diseño de APIs hasta las pruebas y el despliegue. Cada ficha detalla las decisiones técnicas y los problemas resueltos por el camino.",
+    "intro": "Siete proyectos hechos de principio a fin, de la base de datos al despliegue.",
     "viewProject": "Ver proyecto",
     "status": {
       "produccion": "En producción",
@@ -220,57 +220,56 @@
       "ia": "Full-stack con IA"
     },
     "blocks": {
-      "context": "Contexto y problema",
       "architecture": "Arquitectura y decisiones",
-      "challenge": "Reto técnico resuelto"
+      "challenge": "Reto técnico:"
     },
     "lab": {
       "title": "Laboratorio de interfaces: {n} webs sectoriales",
-      "text": "Colección de {n} sitios web completos (clínica, concesionario, restaurante, gimnasio, tienda y peluquería, entre otros) creados para practicar arquitectura de información, diseño adaptable y utilidades propias de cada negocio. Los negocios son ficticios y todo el código está en GitHub.",
+      "text": "{n} webs completas para negocios ficticios (clínica, restaurante, gimnasio y más), con el código en GitHub.",
       "cta": "Explorar las {n} webs de ejemplo"
     },
     "cases": {
       "pasanaku": {
         "rol": "PWA full-stack · API REST · Notificaciones push",
-        "contexto": "Aplicación web instalable para coordinar grupos de ahorro rotativo (pasanakus) sin tocar el dinero: sorteo y orden de turnos, aportes por ronda, multas por retraso y recordatorios al móvil.",
+        "contexto": "Organiza grupos de ahorro rotativo sin tocar el dinero: turnos, aportes, multas y avisos.",
         "arquitectura": "API en Django REST Framework con autenticación por JWT (SimpleJWT) y exportación del historial a CSV y PDF (ReportLab). Frontend en Vue 3 y TypeScript, con estado en Pinia, validación con Zod y service worker con Workbox.",
-        "reto": "Notificaciones Web Push en móvil y ordenador sin proveedores de pago, con una tarea diaria en GitHub Actions que marca los retrasos, calcula las multas y envía los avisos. Cubierto con pruebas en pytest y Vitest."
+        "reto": "Notificaciones al móvil sin proveedores de pago."
       },
       "mi-jornada": {
         "rol": "Control horario · Serverless · IA aplicada",
-        "contexto": "Aplicación web para registrar jornadas laborales y saber cuántas horas se han trabajado y cuánto dinero se ha generado, con resúmenes de la semana y del mes. Un asistente con la API de Gemini convierte frases escritas o dictadas en registros.",
+        "contexto": "Registra tus jornadas y calcula horas y sueldo; la IA convierte frases en registros.",
         "arquitectura": "API REST en Python y Django consumida por una interfaz en Vue 3, Tailwind CSS y daisyUI. Base de datos PostgreSQL en Supabase y despliegue serverless en Vercel.",
-        "reto": "Migración desde un hosting tradicional (PythonAnywhere) a Vercel y Supabase, resolviendo el agotamiento de las conexiones a PostgreSQL."
+        "reto": "Migrarla a serverless sin agotar las conexiones a la base de datos."
       },
       "sudokus": {
         "rol": "Motor algorítmico en Python · Persistencia de partidas",
-        "contexto": "Sudoku web con cuentas de usuario, partidas guardadas en la nube, notas a lápiz, cronómetro y estadísticas por nivel de dificultad.",
+        "contexto": "Sudoku con cuentas, partidas guardadas y estadísticas por nivel.",
         "arquitectura": "Aplicación monolítica en Django con PostgreSQL (Supabase): cada jugada se valida en el servidor y la solución nunca llega al navegador. Interfaz ligera con Alpine.js y Tailwind CSS.",
-        "reto": "Motor propio en Python que genera tableros con solución única y califica su dificultad aplicando técnicas de deducción humana, en lugar de contar casillas vacías."
+        "reto": "Un motor propio que genera los tableros y califica su dificultad."
       },
       "recetario": {
         "rol": "Full-stack para móvil · APIs externas e IA",
-        "contexto": "Pensada para usarse desde el móvil mientras se cocina: con los ingredientes de la despensa encuentra recetas en español, dice qué falta y lo añade a la lista de la compra, con sugerencias opcionales de una IA.",
+        "contexto": "Dice qué cocinar con lo que hay en casa y apunta lo que falta.",
         "arquitectura": "API propia en Django REST Framework conectada con TheMealDB, que solo existe en inglés, con una capa de traducción. Frontend en Vue 3 y TypeScript, con Pinia y Vuetify, y pruebas en pytest y Vitest.",
-        "reto": "Cruzar los ingredientes que el usuario escribe en español con un catálogo en inglés, traducir cada texto una sola vez y seguir mostrando la receta si el traductor falla."
+        "reto": "Buscar en español sobre un catálogo de recetas en inglés."
       },
       "presupuestador": {
         "rol": "Laravel y Angular · Presupuestos en PDF",
-        "contexto": "Configurador de presupuestos de páginas web: se elige un pack, se ajustan páginas, idiomas y extras, el desglose con IVA cambia al instante y el presupuesto se descarga o se pide por correo.",
+        "contexto": "Calcula al momento el presupuesto de una web y lo descarga en PDF.",
         "arquitectura": "API en PHP 8 y Laravel, sin base de datos, con envío de correo mediante Resend y pruebas en PHPUnit. Web en Angular y TypeScript que genera el PDF en el navegador con jsPDF, con pruebas en Vitest.",
-        "reto": "El precio lo decide siempre el servidor, así que no se puede manipular desde el navegador. Además, Laravel funciona en Vercel con un runtime de PHP de la comunidad y sistema de archivos de solo lectura."
+        "reto": "El precio lo decide el servidor: no se puede manipular."
       },
       "agroclima-consultores": {
         "rol": "Astro y Svelte · CMS desacoplado · Panel climático",
-        "contexto": "Web corporativa con panel agroclimático, hecha como simulación de un encargo real para una consultoría meteorológica de Lleida. El cliente publica contenidos sin conocimientos técnicos.",
+        "contexto": "Web con panel climático (datos simulados) para una consultoría agrícola, hecha como encargo simulado.",
         "arquitectura": "Páginas estáticas con Astro, componentes interactivos en Svelte y TypeScript, contenidos en Sanity y solicitudes de contacto guardadas en Supabase. Los datos del panel son simulados.",
-        "reto": "Mostrar gráficas y mapa sin penalizar el rendimiento: los componentes se cargan solo donde hacen falta y se corrigió un salto visual del panel (CLS de 0,32 a 0,02)."
+        "reto": "Gráficas y mapa sin perder rendimiento."
       },
       "nimbo": {
         "rol": "Frontend reactivo · Datos meteorológicos",
-        "contexto": "El tiempo de cualquier lugar del mundo, por horas y a 7 días, con colores que cambian según las condiciones y si allí es de día o de noche.",
+        "contexto": "El tiempo de cualquier lugar, con colores que cambian según el cielo.",
         "arquitectura": "SvelteKit y TypeScript sobre Vite. El servidor consulta Open-Meteo, que no requiere clave, y la CDN guarda cada respuesta 10 minutos. Pruebas en Vitest.",
-        "reto": "Convertir los códigos meteorológicos en cinco temas de color y respetar la hora local del lugar consultado, no la del servidor ni la del navegador."
+        "reto": "Mostrar la hora local del sitio consultado, no la del visitante."
       }
     }
   },
@@ -344,20 +343,6 @@
     "intro": "Diseño y despliego aplicaciones web completas, desde la arquitectura de la API y la base de datos hasta la interfaz de usuario, con base sólida en administración de sistemas y redes. Especializado en Python (Django) y TypeScript (Vue / Svelte), busco incorporarme a un equipo técnico donde aportar autonomía de punta a punta.",
     "conFit": "¿Encajo en tu oferta? Compruébalo aquí.",
     "challenge": "Reto técnico:",
-    "featured": {
-      "pasanaku": {
-        "description": "Aplicación PWA instalable para gestionar grupos de ahorro rotativo sin custodia de dinero: control de turnos, registro de aportes, cálculo automático de penalizaciones y avisos al móvil.",
-        "challenge": "Autenticación stateless con JWT (SimpleJWT), notificaciones Web Push con Workbox, una tarea diaria en GitHub Actions que calcula las multas y envía los avisos, y exportación a CSV y PDF."
-      },
-      "mi-jornada": {
-        "description": "Plataforma full-stack de registro horario y cálculo salarial, con estadísticas y un asistente de IA que convierte frases dictadas o escritas en registros.",
-        "challenge": "Migración de Django y PostgreSQL a un entorno serverless (Vercel y Supabase), resolviendo el agotamiento de conexiones a la base de datos."
-      },
-      "sudokus": {
-        "description": "Aplicación web de sudokus con cuentas de usuario, guardado de partidas en la nube, historial de tiempos y estadísticas por nivel.",
-        "challenge": "Motor algorítmico propio en Python que genera tableros de solución única y clasifica su dificultad real según las técnicas lógicas necesarias para resolverlos."
-      }
-    },
     "allExamples": "Ver las {n} webs de ejemplo",
     "stack": {
       "title": "Stack y herramientas",

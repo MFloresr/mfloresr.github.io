@@ -8,15 +8,15 @@ import { metadatosPagina } from "@/lib/metadatos";
 
 export const generateMetadata = () => metadatosPagina("projects", "/projects");
 
-/** Etiquetas de cada ficha, de lo principal a lo accesorio. */
+/** Las cinco etiquetas de cada ficha; el resto se ve en su página. */
 const ETIQUETAS: Record<string, string[]> = {
-  pasanaku: ["python", "drf", "simplejwt", "vue", "typescript", "pinia", "zod", "pwa", "postgresql", "docker", "github-actions"],
-  "mi-jornada": ["python", "django", "drf", "vue", "javascript", "tailwind", "postgresql", "supabase", "gemini", "vercel"],
-  sudokus: ["python", "django", "postgresql", "supabase", "alpine", "javascript", "tailwind", "daisyui", "vercel"],
-  recetario: ["python", "drf", "vue", "typescript", "vuetify", "pinia", "postgresql", "themealdb", "pytest", "vitest"],
-  presupuestador: ["php", "laravel", "apis-rest", "angular", "typescript", "jspdf", "resend", "phpunit", "vitest", "vercel"],
-  "agroclima-consultores": ["astro", "svelte", "typescript", "sanity", "supabase", "postgresql", "vercel"],
-  nimbo: ["sveltekit", "svelte", "typescript", "bootstrap", "vite", "open-meteo", "vitest", "vercel"],
+  pasanaku: ["python", "drf", "vue", "typescript", "pwa"],
+  "mi-jornada": ["python", "django", "vue", "supabase", "gemini"],
+  sudokus: ["python", "django", "alpine", "postgresql", "tailwind"],
+  recetario: ["python", "drf", "vue", "typescript", "themealdb"],
+  presupuestador: ["php", "laravel", "angular", "typescript", "jspdf"],
+  "agroclima-consultores": ["astro", "svelte", "typescript", "sanity", "supabase"],
+  nimbo: ["sveltekit", "typescript", "bootstrap", "open-meteo", "vitest"],
 };
 const ORDEN = Object.keys(ETIQUETAS);
 
@@ -72,7 +72,6 @@ export default async function PaginaProyectos() {
           demo: t("projects.liveDemo"),
           view: t("projects.caseStudy"),
           quick: t("projects.groups.label"),
-          context: t("projects.blocks.context"),
           architecture: t("projects.blocks.architecture"),
           challenge: t("projects.blocks.challenge"),
           pending: t("pending.label"),

@@ -22,7 +22,6 @@ type Textos = {
   translationPending: string;
   draft: string;
   quick: string;
-  context: string;
   architecture: string;
   challenge: string;
 };
@@ -175,7 +174,7 @@ export default function ListaFiltrable({
         {visibles.map((p, i) => {
           const href = `/projects/${p.slug}`;
           return (
-            <li key={p.slug} className="grid gap-6 border-t border-linea py-10 md:grid-cols-[5fr_6fr] md:items-start md:gap-12">
+            <li key={p.slug} className="grid gap-6 border-t border-linea py-10 md:grid-cols-[5fr_6fr] md:items-center md:gap-12">
               {p.captura ? (
                 <div className="relative h-56 overflow-hidden rounded-xl border border-linea bg-chip md:h-72">
                   <Image src={p.captura.src} alt={p.captura.alt} fill sizes="(min-width: 768px) 45vw, 100vw" priority={i === 0} className="object-cover object-top" />
@@ -193,16 +192,10 @@ export default function ListaFiltrable({
                   </Link>
                 </h2>
                 <p className="text-left text-[15px] font-semibold text-acento">{p.caso.rol}</p>
-                {[
-                  [textos.context, p.caso.contexto],
-                  [textos.architecture, p.caso.arquitectura],
-                  [textos.challenge, p.caso.reto],
-                ].map(([titulo, texto]) => (
-                  <div key={titulo} className="flex flex-col gap-1">
-                    <h3 className="text-[15px] font-semibold">{titulo}</h3>
-                    <p className="text-base leading-relaxed text-tenue">{texto}</p>
-                  </div>
-                ))}
+                <p className="text-left text-[17px] leading-relaxed text-tenue">{p.caso.contexto}</p>
+                <p className="text-left text-[15px] leading-relaxed">
+                  <strong className="font-semibold">{textos.challenge}</strong> {p.caso.reto}
+                </p>
                 {p.borrador && <Aviso etiqueta={textos.pending}>{textos.draft}</Aviso>}
                 <ul className="flex flex-wrap gap-1.5">
                   {p.tecnologias.map((t) => (
@@ -218,6 +211,16 @@ export default function ListaFiltrable({
                     </li>
                   ))}
                 </ul>
+                <details className="group">
+                  <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[15px] font-medium hover:text-acento [&::-webkit-details-marker]:hidden">
+                    <span aria-hidden="true" className="grid size-6 place-items-center rounded-full border border-borde-control transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                    {textos.architecture}
+                    <span className="sr-only">: {p.titulo}</span>
+                  </summary>
+                  <p className="pt-2 text-[15px] leading-relaxed text-tenue">{p.caso.arquitectura}</p>
+                </details>
                 <div className="flex flex-wrap items-center gap-x-6">
                   {p.demo && (
                     <a href={p.demo} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
