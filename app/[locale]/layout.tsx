@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import Cabecera from "@/components/layout/Cabecera";
@@ -46,6 +47,8 @@ export default async function LayoutIdioma({ children }: LayoutProps<"/[locale]"
           <Pie />
           <Paleta datos={await construirDatosPaleta()} />
         </NextIntlClientProvider>
+        {/* Visitas por página, sin cookies (se consultan en el panel de Vercel) */}
+        <Analytics />
       </body>
     </html>
   );
