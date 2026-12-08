@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import FueraDeInicio from "@/components/layout/FueraDeInicio";
+import FueraDeCierrePropio from "@/components/layout/FueraDeCierrePropio";
 import Pendiente from "@/components/Pendiente";
 import { enIdioma } from "@/lib/contenido/idioma";
 import { Link } from "@/i18n/navigation";
@@ -23,7 +23,7 @@ export default async function Pie() {
 
   return (
     <footer className="border-t border-linea">
-      <FueraDeInicio>
+      <FueraDeCierrePropio>
         <section aria-labelledby="t-disponible" className="contenedor flex flex-col gap-5 py-10">
           <h2 id="t-disponible" className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {t("openTitle")}
@@ -46,7 +46,7 @@ export default async function Pie() {
             ))}
           </div>
         </section>
-      </FueraDeInicio>
+      </FueraDeCierrePropio>
       <div className="contenedor flex flex-col gap-4 border-t border-linea py-8 text-sm first:border-t-0 md:flex-row md:items-center md:justify-between">
         <p>
           <strong className="font-semibold">{perfil.nombre}</strong>{" "}

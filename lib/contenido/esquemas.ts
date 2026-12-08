@@ -64,7 +64,9 @@ export const esquemaPerfil = z
       z
         .object({
           puesto: traducible(texto),
-          empresa: texto,
+          empresa: z.union([texto, z.object({ es: texto, en: texto }).strict()]),
+          // «Prácticas» en las etapas formativas, como en el CV
+          tipo: traducible(texto).optional(),
           fechas: traducible(texto),
           tareas: traducible(z.array(texto).min(1)),
         })

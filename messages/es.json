@@ -324,16 +324,6 @@
     },
     "ctaProjects": "Ver proyectos",
     "allProjects": "Ver los {n} proyectos",
-    "diagram": {
-      "frontend": "Frontend",
-      "backend": "Backend y APIs",
-      "database": "Base de datos",
-      "deploy": "Despliegue",
-      "systems": "Sistemas y usuarios",
-      "main": "Desarrollo full-stack · perfil principal",
-      "plus": "Sistemas y soporte · complemento",
-      "label": "Del frontend a los sistemas: el desarrollo full-stack es el perfil principal y los sistemas, el complemento."
-    },
     "contactTitle": "¿Hablamos sobre tu equipo o proyecto?",
     "contactEmail": "Enviar mensaje",
     "aiTitle": "¿Encajo en tu vacante? Compruébalo",
@@ -389,22 +379,55 @@
     "status": "Estado"
   },
   "about": {
-    "intro": "Perfil",
-    "lookingFor": "Qué busco",
-    "development": "Desarrollo full-stack",
-    "education": "Formación",
-    "systems": "Sistemas, redes y soporte",
-    "projectsLink": "Ver los proyectos que lo demuestran",
-    "experience": "Experiencia",
-    "certifications": "Certificaciones",
-    "skills": "Cómo trabajo",
-    "languages": "Idiomas",
+    "kicker": "Perfil técnico · Barcelona / Remoto",
+    "heading": "Desarrollador full-stack con mentalidad de sistemas",
     "bio": [
-      "Soy desarrollador Full Stack especializado en Python, Django y JavaScript.",
-      "Mi recorrido profesional comenzó en sistemas, soporte técnico y redes, evolucionando posteriormente hacia el desarrollo de aplicaciones web completas.",
-      "Mi formación en ASIR y DAW me permite comprender tanto la infraestructura como el software, trabajando con soltura desde servidores y bases de datos hasta APIs y frontend.",
-      "Actualmente me centro en el desarrollo de aplicaciones web modernas y en la integración de IA generativa para mejorar productos y automatizar procesos."
-    ]
+      "Soy Mario Flores. Construyo aplicaciones web completas, de la base de datos a la interfaz, y las publico.",
+      "Empecé en sistemas, redes y soporte (ASIR): por eso sé dónde mirar cuando un despliegue falla."
+    ],
+    "howTitle": "Cómo trabajo",
+    "how": [
+      {
+        "titulo": "De punta a punta",
+        "texto": "Diseño cada API pensando en la pantalla que la usará y en cómo se va a desplegar."
+      },
+      {
+        "titulo": "Probado y documentado",
+        "texto": "Pruebas automáticas con pytest, Vitest y PHPUnit, y los errores reales contados en el blog."
+      },
+      {
+        "titulo": "Pragmatismo",
+        "texto": "Mi base es Python y Vue; he usado Laravel, Angular, SvelteKit y Astro cuando convenía."
+      }
+    ],
+    "pathTitle": "Trayectoria y formación",
+    "experience": "Experiencia",
+    "education": "Formación",
+    "certifications": "Certificaciones",
+    "languages": "Idiomas",
+    "skillsTitle": "Capacidades técnicas",
+    "capabilities": [
+      {
+        "titulo": "Backend y APIs",
+        "texto": "APIs REST, autenticación con JWT y sesiones, bases de datos relacionales y exportación a PDF."
+      },
+      {
+        "titulo": "Frontend",
+        "texto": "Aplicaciones de una página e instalables (PWA), con TypeScript, adaptables y accesibles."
+      },
+      {
+        "titulo": "Despliegue",
+        "texto": "Vercel y Supabase, Docker en desarrollo, GitHub Actions y gestión de secretos."
+      },
+      {
+        "titulo": "Sistemas y redes",
+        "texto": "Linux y Windows, servicios de red, diagnóstico de incidencias y soporte a usuarios."
+      }
+    ],
+    "closingTitle": "¿Quieres comprobar cómo encajo en tu equipo?",
+    "closingText": "Busco puestos de desarrollo web; también de sistemas y soporte, y proyectos freelance.",
+    "closingFit": "Validar encaje con IA",
+    "closingContact": "Contactar"
   },
   "technologies": {
     "mapTitle": "Mapa de proyectos y tecnologías",

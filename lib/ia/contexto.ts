@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { IdiomaContenido } from "../contenido/esquemas";
-import { enIdioma, nombreTecnologia } from "../contenido/idioma";
+import { enIdioma, nombreTecnologia, empresaEnIdioma } from "../contenido/idioma";
 import { listarArticulos, listarProyectos, obtenerPerfil, obtenerTecnologias, proyectosQueUsan } from "../contenido/leer";
 
 /**
@@ -36,7 +36,7 @@ export function contextoPerfil(): string {
 
   partes.push("\n## Experiencia profesional");
   for (const e of perfil.experiencia) {
-    partes.push(`### ${enIdioma(e.puesto, es)} en ${e.empresa} (${enIdioma(e.fechas, es)})\n${lista(enIdioma(e.tareas, es))}`);
+    partes.push(`### ${enIdioma(e.puesto, es)} en ${empresaEnIdioma(e, es)} (${enIdioma(e.fechas, es)})\n${lista(enIdioma(e.tareas, es))}`);
   }
 
   partes.push("\n## Formación");

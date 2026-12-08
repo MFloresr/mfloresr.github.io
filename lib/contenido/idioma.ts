@@ -14,3 +14,10 @@ export function nombreTecnologia(tec: Tecnologia, idioma: string): string {
 export function capturasEnIdioma(datos: DatosProyecto, idioma: string) {
   return datos.capturas.map((c) => ({ ...c, alt: enIdioma(c.alt, idioma) ?? c.alt.es! }));
 }
+
+/** Empresa de una experiencia (y «prácticas» si lo fueron) en un idioma. */
+export function empresaEnIdioma(e: { empresa: string | { es: string; en: string }; tipo?: Partial<Record<IdiomaContenido, string | null>> }, idioma: string): string {
+  const empresa = typeof e.empresa === "string" ? e.empresa : e.empresa[idioma as IdiomaContenido];
+  const tipo = e.tipo ? enIdioma(e.tipo, idioma) : null;
+  return tipo ? `${empresa} (${tipo.toLowerCase()})` : empresa;
+}

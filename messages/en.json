@@ -324,16 +324,6 @@
     },
     "ctaProjects": "View projects",
     "allProjects": "See all {n} projects",
-    "diagram": {
-      "frontend": "Frontend",
-      "backend": "Backend & APIs",
-      "database": "Database",
-      "deploy": "Deployment",
-      "systems": "Systems & users",
-      "main": "Full-stack development · main profile",
-      "plus": "Systems & support · complement",
-      "label": "From frontend to systems: full-stack development is the main profile and systems the complement."
-    },
     "contactTitle": "Shall we talk about your team or project?",
     "contactEmail": "Send a message",
     "aiTitle": "Do I fit your open role? Check it",
@@ -389,22 +379,55 @@
     "status": "Status"
   },
   "about": {
-    "intro": "About",
-    "lookingFor": "What I'm looking for",
-    "development": "Full-stack development",
-    "education": "Education",
-    "systems": "Systems, networking & support",
-    "projectsLink": "See the projects that show it",
-    "experience": "Experience",
-    "certifications": "Certifications",
-    "skills": "How I work",
-    "languages": "Languages",
+    "kicker": "Technical profile · Barcelona / Remote",
+    "heading": "Full-stack developer with a systems mindset",
     "bio": [
-      "I am a Full Stack developer specialised in Python, Django and JavaScript.",
-      "My career started in systems, technical support and networking, and later moved towards building complete web applications.",
-      "My ASIR and DAW training lets me understand both the infrastructure and the software, working comfortably from servers and databases to APIs and the frontend.",
-      "I currently focus on modern web application development and on integrating generative AI to improve products and automate processes."
-    ]
+      "I am Mario Flores. I build complete web applications, from the database to the interface, and I ship them.",
+      "I started in systems, networking and support (ASIR), so I know where to look when a deployment fails."
+    ],
+    "howTitle": "How I work",
+    "how": [
+      {
+        "titulo": "End to end",
+        "texto": "I design each API with the screen that will use it and its deployment in mind."
+      },
+      {
+        "titulo": "Tested and documented",
+        "texto": "Automated tests with pytest, Vitest and PHPUnit, and real mistakes written up on the blog."
+      },
+      {
+        "titulo": "Pragmatic",
+        "texto": "My base is Python and Vue; I have used Laravel, Angular, SvelteKit and Astro when they fitted."
+      }
+    ],
+    "pathTitle": "Background and education",
+    "experience": "Experience",
+    "education": "Education",
+    "certifications": "Certifications",
+    "languages": "Languages",
+    "skillsTitle": "Technical capabilities",
+    "capabilities": [
+      {
+        "titulo": "Backend and APIs",
+        "texto": "REST APIs, JWT and session authentication, relational databases and PDF export."
+      },
+      {
+        "titulo": "Frontend",
+        "texto": "Single-page and installable (PWA) apps with TypeScript, responsive and accessible."
+      },
+      {
+        "titulo": "Deployment",
+        "texto": "Vercel and Supabase, Docker for development, GitHub Actions and secrets management."
+      },
+      {
+        "titulo": "Systems and networking",
+        "texto": "Linux and Windows, network services, troubleshooting and user support."
+      }
+    ],
+    "closingTitle": "Want to see how I fit into your team?",
+    "closingText": "I am looking for web development roles; also systems and support, and freelance projects.",
+    "closingFit": "Check the fit with AI",
+    "closingContact": "Get in touch"
   },
   "technologies": {
     "mapTitle": "Map of projects and technologies",
