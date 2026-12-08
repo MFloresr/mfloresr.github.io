@@ -1,6 +1,7 @@
 orden: 4
 destacado: false
 estado: produccion
+pruebas: 15
 anio: 2026
 tecnologias: [sveltekit, svelte, typescript, bootstrap, vite, open-meteo, vitest, vercel]
 repositorio: https://github.com/MFloresr/nimbo

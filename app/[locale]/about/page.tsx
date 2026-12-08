@@ -1,4 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import CorreoOculto from "@/components/contacto/CorreoOculto";
+import DiagramaPerfil from "@/components/inicio/DiagramaPerfil";
 import EnlaceCV from "@/components/EnlaceCV";
 import Pendiente from "@/components/Pendiente";
 import { ListaGuion } from "@/components/ui/Basicos";
@@ -7,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import type { IdiomaContenido } from "@/lib/contenido/esquemas";
 import { enIdioma } from "@/lib/contenido/idioma";
 import { obtenerPerfil } from "@/lib/contenido/leer";
+import { ocultar } from "@/lib/correo";
 import { metadatosPagina } from "@/lib/metadatos";
 
 export const generateMetadata = () => metadatosPagina("about", "/about");
@@ -23,6 +26,7 @@ function Seccion({ titulo, children }: { titulo: string; children: React.ReactNo
 export default async function SobreMi() {
   const idioma = (await getLocale()) as IdiomaContenido;
   const t = await getTranslations("about");
+  const tc = await getTranslations("contact");
   const tp = await getTranslations("pending");
   const perfil = obtenerPerfil();
   const pendiente = <Pendiente>{tp("field")}</Pendiente>;
@@ -46,9 +50,7 @@ export default async function SobreMi() {
         <div className="flex flex-col items-start gap-2.5">
           <EnlaceCV />
           {email && (
-            <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center text-[15px] font-medium text-acento">
-              {email}
-            </a>
+            <CorreoOculto codigo={ocultar(email)} mostrar={tc("showEmail")} className="text-[15px] font-medium text-acento" />
           )}
         </div>
       </aside>
@@ -64,6 +66,8 @@ export default async function SobreMi() {
         </header>
 
         <Seccion titulo={t("lookingFor")}>{busca ? <ListaGuion items={busca} className="text-[17px]" /> : pendiente}</Seccion>
+
+        <DiagramaPerfil />
 
         <Seccion titulo={t("development")}>
           {desarrollo ? <ListaGuion items={desarrollo} className="text-[17px]" /> : pendiente}

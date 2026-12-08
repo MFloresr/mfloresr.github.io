@@ -1,11 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
-/** Etiqueta de sección. Sin número: la numeración solo se usa donde el orden importa. */
-export function Etiqueta({ children }: { numero?: string; children: React.ReactNode }) {
-  return <span className="text-[13px] font-semibold text-acento">{children}</span>;
-}
-
 /** Lista con guiones de color de acento. */
 export function ListaGuion({ items, className = "" }: { items: string[]; className?: string }) {
   return (

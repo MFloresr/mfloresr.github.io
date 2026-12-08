@@ -1,12 +1,13 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Encaje from "@/components/ia/Encaje";
 import Pregunta from "@/components/ia/Pregunta";
-import { Chips, Etiqueta, ListaGuion } from "@/components/ui/Basicos";
+import { Chips, ListaGuion } from "@/components/ui/Basicos";
 import { Flecha } from "@/components/ui/Iconos";
 import { Link } from "@/i18n/navigation";
 import type { IdiomaContenido } from "@/lib/contenido/esquemas";
 import { listarProyectos, obtenerPerfil } from "@/lib/contenido/leer";
 import { metadatosPagina } from "@/lib/metadatos";
+import { ocultar } from "@/lib/correo";
 
 export const generateMetadata = () => metadatosPagina("ai", "/ai");
 
@@ -76,18 +77,16 @@ export default async function PaginaIA() {
 
       <section aria-labelledby="t-encaje" className="grid gap-8 lg:grid-cols-[4fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-3">
-          <Etiqueta>{ta("fit.section")}</Etiqueta>
           <h2 id="t-encaje" className="text-[28px] font-semibold tracking-tight sm:text-4xl">
             {ta("fit.title")}
           </h2>
           <p className="leading-relaxed text-tenue">{ta("fit.text")}</p>
         </div>
-        <Encaje titulos={titulos} email={perfil.contacto.email} />
+        <Encaje titulos={titulos} codigo={perfil.contacto.email ? ocultar(perfil.contacto.email) : null} />
       </section>
 
       <section aria-labelledby="t-pregunta" className="grid gap-8 border-t border-linea pt-14 md:pt-18 lg:grid-cols-[4fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-3">
-          <Etiqueta>{ta("ask.section")}</Etiqueta>
           <h2 id="t-pregunta" className="text-[28px] font-semibold tracking-tight sm:text-4xl">
             {ta("ask.title")}
           </h2>

@@ -1,6 +1,7 @@
 orden: 2
 destacado: false
 estado: produccion
+pruebas: 27
 anio: 2026
 tecnologias: [python, django, postgresql, supabase, sqlite, tailwind, daisyui, alpine, javascript, vercel]
 repositorio: https://github.com/MFloresr/sudoku

@@ -4,7 +4,7 @@ export default function JsonLd({ datos }: { datos: Record<string, unknown> }) {
     <script
       type="application/ld+json"
       // JSON generado por nosotros; se escapa "<" para que no pueda cerrar la etiqueta
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, "\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, "\\u003c") }}
     />
   );
 }

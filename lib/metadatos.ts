@@ -17,13 +17,18 @@ export async function metadatosPagina(clave: ClavePagina, ruta: string): Promise
   const t = await getTranslations("meta");
   const titulo = clave === "home" ? t("home.title") : `${t(`${clave}.title`)} · ${NOMBRE}`;
   const descripcion = t(`${clave}.description`);
-  const imagen = imagenCompartir(`site-${idioma}.jpg`, titulo);
+  const imagen = imagenCompartir(clave === "home" ? `site-${idioma}.jpg` : `seccion-${clave}-${idioma}.jpg`, titulo);
 
   return {
     metadataBase: new URL(SITE_URL),
     title: titulo,
     description: descripcion,
-    alternates: { canonical: urlAbsoluta(idioma, ruta), languages: alternativas(ruta) },
+    alternates: {
+      canonical: urlAbsoluta(idioma, ruta),
+      languages: alternativas(ruta),
+      // El blog anuncia su canal RSS para los lectores de noticias
+      ...(clave === "blog" && { types: { "application/rss+xml": urlAbsoluta(idioma, "/blog/rss.xml") } }),
+    },
     openGraph: {
       type: "website",
       siteName: NOMBRE,

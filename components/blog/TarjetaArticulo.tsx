@@ -38,6 +38,7 @@ export default async function TarjetaArticulo({ entrada, idioma }: { entrada: En
       <p className="text-[15px] leading-relaxed text-tenue">{d.resumen}</p>
       <Link href={`/blog/${entrada.slug}`} className="mt-auto inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
         {t("readArticle")}
+        <span className="sr-only">: {d.titulo}</span>
         <Flecha />
       </Link>
     </article>

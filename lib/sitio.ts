@@ -34,6 +34,13 @@ export function imagenCompartir(archivo: string, alt: string) {
   };
 }
 
+/** Descripción para buscadores: como mucho 160 caracteres, cortando por una palabra entera. */
+export function recortar(texto: string, max = 160) {
+  if (texto.length <= max) return texto;
+  const corte = texto.slice(0, max - 1);
+  return `${corte.slice(0, corte.lastIndexOf(" ")).replace(/[,;:.]$/, "")}…`;
+}
+
 /** URL absoluta de una ruta en un idioma: urlAbsoluta("es", "/projects") */
 export function urlAbsoluta(idioma: Idioma, ruta: string) {
   return `${SITE_URL}/${idioma}${ruta}`;

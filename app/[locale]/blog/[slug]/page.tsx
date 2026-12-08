@@ -13,6 +13,7 @@ import type { IdiomaContenido } from "@/lib/contenido/esquemas";
 import { listarArticulos, obtenerProyecto, textoArticulo } from "@/lib/contenido/leer";
 import { Mdx, extraerIndice } from "@/lib/contenido/mdx";
 import { NOMBRE, SITE_URL, imagenCompartir, urlAbsoluta } from "@/lib/sitio";
+import { recortar } from "@/lib/sitio";
 
 // Solo existen los artículos de content/blog (sin borradores en producción)
 export const dynamicParams = false;
@@ -41,20 +42,20 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
   return {
     metadataBase: new URL(SITE_URL),
     title: `${texto.datos.titulo} · ${NOMBRE}`,
-    description: texto.datos.resumen,
+    description: recortar(texto.datos.resumen),
     alternates: { canonical: urlAbsoluta(idioma, ruta), languages },
     // Una página sin traducción no se indexa: remite a la versión original
     robots: traducido && !texto.datos.borrador ? undefined : { index: false },
     openGraph: {
       type: "article",
       title: texto.datos.titulo,
-      description: texto.datos.resumen,
+      description: recortar(texto.datos.resumen),
       url: urlAbsoluta(idioma, ruta),
       publishedTime: texto.datos.fecha,
       images: imagen.openGraph,
       ...(texto.datos.actualizado && { modifiedTime: texto.datos.actualizado }),
     },
-    twitter: { card: "summary_large_image", title: texto.datos.titulo, description: texto.datos.resumen, images: imagen.twitter },
+    twitter: { card: "summary_large_image", title: texto.datos.titulo, description: recortar(texto.datos.resumen), images: imagen.twitter },
   };
 }
 

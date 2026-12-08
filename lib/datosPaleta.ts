@@ -4,6 +4,7 @@ import { routing } from "@/i18n/routing";
 import type { IdiomaContenido } from "@/lib/contenido/esquemas";
 import { nombreTecnologia } from "@/lib/contenido/idioma";
 import { listarArticulos, listarProyectos, obtenerPerfil, obtenerTecnologias, textoArticulo } from "@/lib/contenido/leer";
+import { ocultar } from "@/lib/correo";
 import { CV_PDF } from "@/lib/sitio";
 
 const PAGINAS = [
@@ -53,7 +54,7 @@ export async function construirDatosPaleta(): Promise<DatosPaleta> {
   return {
     elementos,
     idiomas: routing.locales.map((codigo) => ({ codigo, nombre: tl(codigo) })),
-    contacto: perfil.contacto,
+    contacto: { ...perfil.contacto, email: perfil.contacto.email && ocultar(perfil.contacto.email) },
     cv: CV_PDF[idioma],
     textos: Object.fromEntries(claves.map((k) => [k, (t.raw as (clave: string) => string)(k)])),
   };

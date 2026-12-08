@@ -1,6 +1,7 @@
 orden: 7
 destacado: false
 estado: produccion
+pruebas: 312
 anio: 2026
 tecnologias: [python, django, drf, simplejwt, apis-rest, reportlab, vue, typescript, vite, tailwind, daisyui, pinia, zod, pwa, web-push, postgresql, supabase, docker, pytest, vitest, github-actions, resend, vercel]
 repositorio: null # el repositorio es privado por ahora

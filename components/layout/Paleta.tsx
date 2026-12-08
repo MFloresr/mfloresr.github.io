@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { revelar } from "@/lib/correo";
 
 /*
  * Paleta de búsqueda y comandos (Ctrl+K o «/»). Busca páginas, proyectos, artículos y tecnologías,
@@ -97,12 +98,11 @@ export default function Paleta({ datos }: { datos: DatosPaleta }) {
     acc.push({ id: "mensaje", grupo: "actions", titulo: textos.sendMessage, ejecutar: () => router.push("/contact#formulario" as never) });
     acc.push({ id: "cv", grupo: "actions", titulo: textos.cv, ejecutar: () => window.open(cv, "_blank", "noopener") });
     if (contacto.email) {
-      const email = contacto.email;
+      const email = revelar(contacto.email);
       acc.push({
         id: "email",
         grupo: "actions",
         titulo: textos.copyEmail,
-        detalle: email,
         ejecutar: () => {
           navigator.clipboard
             ?.writeText(email)

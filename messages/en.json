@@ -2,11 +2,11 @@
   "meta": {
     "home": {
       "title": "Mario Flores | Full Stack Developer Python Django JavaScript",
-      "description": "Full Stack developer specialised in Python, Django, JavaScript and generative AI integration. Experience building complete web applications, REST APIs and solutions deployed to production."
+      "description": "Full Stack developer in Barcelona: Python, Django, JavaScript and generative AI. Complete web applications and REST APIs deployed to production."
     },
     "projects": {
       "title": "Projects",
-      "description": "Projects by Mario Flores: complete web applications, from backend to deployment."
+      "description": "Projects by Mario Flores: complete web applications with Django, Vue, Svelte, Laravel and Angular, from backend to deployment, with demo and code."
     },
     "about": {
       "title": "About",
@@ -14,23 +14,23 @@
     },
     "technologies": {
       "title": "Technologies",
-      "description": "Technologies Mario Flores uses and the projects where he has applied them."
+      "description": "Technologies Mario Flores uses (Python, Django, JavaScript, PostgreSQL, Linux and more) and the published projects where each one is applied."
     },
     "blog": {
       "title": "Blog",
-      "description": "Technical articles on web development, systems, deployment and Mario Flores's projects."
+      "description": "Technical articles by Mario Flores on web development, systems and deployment: real decisions and problems from his published projects."
     },
     "contact": {
       "title": "Contact",
-      "description": "How to contact Mario Flores: email and professional profiles."
+      "description": "Contact Mario Flores, Full Stack developer in Barcelona, about job offers or projects: contact form, email, GitHub, LinkedIn and CV."
     },
     "examples": {
       "title": "Example websites",
-      "description": "Eleven example websites for small businesses (motor, shop, health, hospitality, beauty...) built by Mario Flores: each with its own design, its own features and public code."
+      "description": "Eleven example websites for businesses (motor, shop, health, hospitality, beauty...), each with its own design, features and public code."
     },
     "ai": {
       "title": "AI: assisted development and portfolio assistant",
-      "description": "How Mario Flores uses generative AI in development (Claude Code, Gemini, GitHub Copilot, LLM APIs) and an assistant that checks whether he fits your job offer or answers questions about his profile."
+      "description": "How Mario Flores uses generative AI in development, plus an assistant to check whether he fits your job offer or ask about his profile."
     }
   },
   "nav": {
@@ -228,8 +228,6 @@
     "heroLine2": "to the browser.",
     "subtitle": "Full Stack developer specialised in Python, Django and JavaScript.",
     "subtitleDetail": "I build complete web applications, REST APIs and generative AI integrations, from the database to production deployment.",
-    "subtitleExperience": "My experience combines software development, systems, networking and technical support, which lets me build complete solutions from the infrastructure to the user experience.",
-    "specLabel": "Specialisation",
     "specTitle": "What I specialise in.",
     "specBackend": "Backend",
     "specFrontend": "Frontend",
@@ -238,12 +236,10 @@
     "specAI": "Generative AI",
     "specNetworks": "Networking",
     "specSystems": "Systems",
-    "expLabel": "Experience",
     "expTitle": "Professional experience.",
     "expLink": "See the full background",
-    "prodLabel": "Production",
     "prodTitle": "Applications in production.",
-    "prodText": "Every published project includes full-stack development, deployment and maintenance.",
+    "prodText": "Complete web applications, built and published end to end.",
     "panelTitle": "What each project uses",
     "panelHint": "Pick a project, or hover a technology to see who uses it. Click a technology to filter the projects.",
     "panelRegion": "Technologies each project uses",
@@ -251,9 +247,6 @@
     "panelTech": "{tecnologia} is used by: {proyectos}.",
     "panelOpen": "View {proyecto}",
     "panelOpenAll": "See the projects",
-    "listIdle": "Open a project to see its sheet.",
-    "listFilter": "Projects using {tecnologia}: {n} of {total}.",
-    "listClear": "Clear filter",
     "conTitle": "Console",
     "conOut": "Console output",
     "conPlaceholder": "type help…",
@@ -262,7 +255,7 @@
     "conUnknown": "Unknown command «{cmd}». Type {ayuda}.",
     "conNeedTech": "Name a technology, for example: {ejemplo}",
     "conNoTech": "«{q}» is not in the stack. Type stack to see the list.",
-    "conUseOk": "{tecnologia} is used by: {proyectos}. The panel below shows it and the project list is filtered.",
+    "conUseOk": "{tecnologia} is used by: {proyectos}. The panel highlights it.",
     "conNoProjects": "none",
     "conCv": "CV (PDF): {url}",
     "cmd": {
@@ -277,11 +270,7 @@
     },
     "ctaProjects": "View projects",
     "ctaContact": "Get in touch",
-    "lookingFor": "What I'm looking for",
-    "projectsLabel": "Projects",
     "allProjects": "All projects",
-    "offerLabel": "What I bring",
-    "offerTitle": "I build complete applications and understand the infrastructure they run on.",
     "diagram": {
       "frontend": "Frontend",
       "backend": "Backend & APIs",
@@ -292,23 +281,10 @@
       "plus": "Systems & support · complement",
       "label": "From frontend to systems: full-stack development is the main profile and systems the complement."
     },
-    "devTitle": "Full-stack development",
-    "sysTitle": "Systems, networking & support",
-    "sysNote": "ASIR vocational training",
-    "seeAbout": "See everything in About",
-    "techLabel": "Technologies",
-    "techTitle": "What I work with.",
-    "techText": "No percentages: each technology links to the projects where I've used it.",
     "techLink": "See all and where I use them",
-    "blogLabel": "Blog",
-    "blogTitle": "Technical blog.",
-    "blogSoon": "Coming soon",
-    "blogText": "Articles on how these projects were built, technical decisions and lessons learned.",
-    "contactTitle": "Let's <acento>talk</acento>.",
+    "contactTitle": "Looking for a full stack developer with Django?",
     "contactEmail": "Send a message",
-    "blogAll": "See all articles",
     "ctaAsk": "Do I fit your job offer? Check with AI",
-    "examplesLabel": "Example websites",
     "examplesTitle": "Eleven websites for businesses, each with its own design and a useful feature.",
     "examplesText": "Dealership, shop, clinic, restaurant, hair salon, gym... Demos with fictional data and public code.",
     "examplesCta": "See the 11 example sites",
@@ -316,7 +292,17 @@
     "specVue": "Vue 3",
     "specWinServer": "Windows Server",
     "specAD": "Active Directory",
-    "specLlm": "LLM APIs"
+    "specLlm": "LLM APIs",
+    "metricApps": "applications in production",
+    "metricTests": "automated tests",
+    "metricSudokus": "sudokus generated by my engine",
+    "metricLighthouse": "mobile Lighthouse score (AgroClima)",
+    "aiTitle": "Do I fit your offer?",
+    "aiText": "Paste the job ad and an AI compares it with what this portfolio publishes. It also tells you what I don't have.",
+    "aiCta": "Try it with a sample offer",
+    "aiOwn": "Paste my offer",
+    "aiSample": "Sample offer",
+    "contactText": "Tell me about the role or the project through the contact form."
   },
   "ui": {
     "screenshotPending": "Screenshot pending · will be taken with demo data",
@@ -361,7 +347,8 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "cv": "CV",
-    "location": "Location"
+    "location": "Location",
+    "showEmail": "Show email"
   },
   "blog": {
     "intro": "Articles on how my projects were built, technical decisions, systems, deployment and what I keep learning.",
@@ -392,7 +379,8 @@
       "sistemas": "Systems",
       "despliegue": "Deployment",
       "ia": "Applied AI"
-    }
+    },
+    "tagDescription": "Articles by Mario Flores tagged “{etiqueta}”: web development, systems and deployment, drawn from the projects he has published."
   },
   "ai": {
     "intro": "Two quick ways to get to know my profile: compare your job offer with my experience, or ask anything you like. The AI only uses what is published in this portfolio, and it will also tell you what I don't have.",

@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Flecha } from "@/components/ui/Iconos";
 import { Link } from "@/i18n/navigation";
+import { revelar } from "@/lib/correo";
 
 /*
- * Parte interactiva del inicio: panel de conexiones, lista de proyectos y consola.
+ * Parte interactiva de Tecnologías: panel de conexiones y consola.
  * Comparten estado (qué proyecto o tecnología está en foco y el filtro), por eso viven en un proveedor.
  * Todo el contenido llega ya preparado desde el servidor, con los textos del idioma actual.
  */
@@ -31,7 +31,6 @@ export type DatosInicio = {
   tecnologias: TecnologiaInicio[];
   textos: Record<string, string>;
   ordenes: Record<Ordenes, string>;
-  etiquetas: { verFicha: string; codigo: string; demo: string };
   recorrido: string[];
   contacto: { email: string | null; linkedin: string | null; github: string | null };
   cv: string;
@@ -42,11 +41,8 @@ type Estado = {
   datos: DatosInicio;
   foco: Foco;
   filtro: string | null;
-  abiertas: Set<string>;
   enfocar: (foco: Foco) => void;
   filtrar: (id: string | null) => void;
-  alternarFicha: (slug: string, abierta: boolean) => void;
-  abrirFicha: (slug: string) => void;
 };
 
 const Contexto = createContext<Estado | null>(null);
@@ -65,7 +61,6 @@ const nombreTec = (datos: DatosInicio, id: string) => datos.tecnologias.find((t)
 export function ProveedorExplorar({ datos, children }: { datos: DatosInicio; children: React.ReactNode }) {
   const [foco, setFoco] = useState<Foco>({ tipo: "proyecto", id: datos.proyectos[0].slug });
   const [filtro, setFiltro] = useState<string | null>(null);
-  const [abiertas, setAbiertas] = useState<Set<string>>(() => new Set([datos.proyectos[0].slug]));
 
   // El filtro por tecnología vive también en la URL (?tec=django) para poder compartirlo
   const urlLeida = useRef(false);
@@ -99,23 +94,13 @@ export function ProveedorExplorar({ datos, children }: { datos: DatosInicio; chi
       datos,
       foco,
       filtro,
-      abiertas,
       enfocar: setFoco,
       filtrar: (id) => {
         setFiltro(id);
         setFoco(id ? { tipo: "tecnologia", id } : { tipo: "proyecto", id: datos.proyectos[0].slug });
       },
-      alternarFicha: (slug, abierta) =>
-        setAbiertas((previas) => {
-          if (previas.has(slug) === abierta) return previas;
-          const nuevas = new Set(previas);
-          if (abierta) nuevas.add(slug);
-          else nuevas.delete(slug);
-          return nuevas;
-        }),
-      abrirFicha: (slug) => setAbiertas((previas) => new Set(previas).add(slug)),
     }),
-    [datos, foco, filtro, abiertas],
+    [datos, foco, filtro],
   );
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
@@ -123,8 +108,8 @@ export function ProveedorExplorar({ datos, children }: { datos: DatosInicio; chi
 
 // ---------------------------------------------------------------- Panel de conexiones
 
-export function PanelConexiones({ destino = "ficha" }: { destino?: "ficha" | "pagina" }) {
-  const { datos, foco, enfocar, filtro, filtrar, abrirFicha } = useExplorar();
+export function PanelConexiones() {
+  const { datos, foco, enfocar, filtro, filtrar } = useExplorar();
   const { proyectos, tecnologias, textos } = datos;
   const [vista, setVista] = useState<string | null>(null);
   const [anima, setAnima] = useState(false);
@@ -310,123 +295,11 @@ export function PanelConexiones({ destino = "ficha" }: { destino?: "ficha" | "pa
 
       <p aria-live="polite" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[13px] text-tenue lg:col-span-full lg:mt-5">
         <span>{resumen}</span>
-        {destino === "pagina" ? (
-          <Link href={proyectoEnFoco ? `/projects/${proyectoEnFoco.slug}` : "/projects"} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
-            {proyectoEnFoco ? plantilla(textos.panelOpen, { proyecto: proyectoEnFoco.titulo }) : textos.panelOpenAll}
-            <Flecha />
-          </Link>
-        ) : (
-          <a
-            href="#proyectos"
-            onClick={() => proyectoEnFoco && abrirFicha(proyectoEnFoco.slug)}
-            className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento"
-          >
-            {proyectoEnFoco ? plantilla(textos.panelOpen, { proyecto: proyectoEnFoco.titulo }) : textos.panelOpenAll}
-            <Flecha />
-          </a>
-        )}
+        <Link href={proyectoEnFoco ? `/projects/${proyectoEnFoco.slug}` : "/projects"} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
+          {proyectoEnFoco ? plantilla(textos.panelOpen, { proyecto: proyectoEnFoco.titulo }) : textos.panelOpenAll}
+          <Flecha />
+        </Link>
       </p>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------- Lista de proyectos (fichas desplegables)
-
-export function ListaProyectos() {
-  const { datos, filtro, filtrar, abiertas, alternarFicha, enfocar } = useExplorar();
-  const { proyectos, textos, etiquetas } = datos;
-  const visibles = filtro ? usuarios(datos, filtro) : proyectos;
-
-  return (
-    <div>
-      <div aria-live="polite" className="mb-4 flex min-h-11 flex-wrap items-center gap-3 text-[15px] text-tenue">
-        <span>{filtro ? plantilla(textos.listFilter, { tecnologia: nombreTec(datos, filtro), n: visibles.length, total: proyectos.length }) : textos.listIdle}</span>
-        {filtro && (
-          <button
-            type="button"
-            onClick={() => filtrar(null)}
-            className="min-h-11 cursor-pointer rounded-full bg-cable-relleno px-4 font-semibold text-sobre-cable"
-          >
-            {textos.listClear}
-          </button>
-        )}
-      </div>
-
-      <ul className="border-t border-cable">
-        {proyectos.map((p) => {
-          const abierta = abiertas.has(p.slug);
-          return (
-            <li key={p.slug} hidden={!visibles.includes(p)} className="border-b border-linea">
-              <details
-                open={abierta}
-                onToggle={(e) => {
-                  alternarFicha(p.slug, e.currentTarget.open);
-                  if (e.currentTarget.open) enfocar({ tipo: "proyecto", id: p.slug });
-                }}
-              >
-                <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-5 transition-colors hover:bg-cable/5 md:grid-cols-[11rem_minmax(0,1fr)_auto] [&::-webkit-details-marker]:hidden">
-                  <span className="col-span-full flex gap-4 text-[13px] text-tenue md:col-span-1 md:grid md:gap-1">
-                    <span>{p.anio}</span>
-                    <span className="inline-flex items-center gap-2 text-texto">
-                      <span aria-hidden="true" className={`size-2.25 rounded-full ${p.estadoClave === "produccion" ? "bg-exito" : "border-2 border-tenue"}`} />
-                      {p.estado}
-                    </span>
-                  </span>
-                  <span className="min-w-0">
-                    <h3 className="text-2xl font-semibold tracking-tight">{p.titulo}</h3>
-                    {p.contexto && <span className="block text-[15px] text-tenue">{p.contexto}</span>}
-                  </span>
-                  <span aria-hidden="true" className={`grid size-8 place-items-center rounded-full border-2 transition-transform ${abierta ? "rotate-45 border-cable" : "border-borde-control"}`}>
-                    +
-                  </span>
-                </summary>
-
-                <div className={`grid gap-4 pb-6 md:grid-cols-[11rem_minmax(0,1fr)_15rem] md:gap-x-6 ${abierta ? "ficha-abierta" : ""}`}>
-                  <div className="hidden md:block" />
-                  <div className="flex min-w-0 flex-col gap-4">
-                    {p.resumen && <p className="max-w-[40em] leading-relaxed">{p.resumen}</p>}
-                    <ul className="flex flex-wrap gap-1.5">
-                      {p.tecnologias.map((id) => (
-                        <li key={id}>
-                          <button
-                            type="button"
-                            aria-pressed={filtro === id}
-                            onClick={() => filtrar(filtro === id ? null : id)}
-                            className="min-h-11 cursor-pointer rounded-full border border-borde-control px-3 text-[13px] md:min-h-8 transition-colors hover:border-cable hover:bg-cable/10 aria-pressed:border-cable-relleno aria-pressed:bg-cable-relleno aria-pressed:font-semibold aria-pressed:text-sobre-cable"
-                          >
-                            {nombreTec(datos, id)}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap gap-x-6 gap-y-1 text-[15px] font-semibold">
-                      <Link href={`/projects/${p.slug}`} className="inline-flex min-h-11 items-center gap-1.5 text-acento">
-                        {etiquetas.verFicha}
-                        <Flecha />
-                      </Link>
-                      {p.demo && (
-                        <a href={p.demo} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center hover:underline">
-                          {etiquetas.demo}
-                        </a>
-                      )}
-                      {p.repositorio && (
-                        <a href={p.repositorio} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center hover:underline">
-                          {etiquetas.codigo}
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                  {p.captura && (
-                    <div className="relative hidden h-36 overflow-hidden rounded-xl border border-linea bg-chip md:block">
-                      <Image src={p.captura.src} alt={p.captura.alt} fill sizes="240px" className="object-cover object-top" />
-                    </div>
-                  )}
-                </div>
-              </details>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }
@@ -483,7 +356,7 @@ export function Consola() {
       } else if (orden === "path") datos.recorrido.forEach((l) => nuevas.push({ texto: l }));
       else if (orden === "contact") {
         const { email, linkedin, github } = datos.contacto;
-        if (email) nuevas.push({ texto: `Email: ${email}`, href: `mailto:${email}` });
+        if (email) nuevas.push({ texto: `Email: ${revelar(email)}`, href: `mailto:${revelar(email)}` });
         if (linkedin) nuevas.push({ texto: `LinkedIn: ${linkedin.replace("https://www.", "")}`, href: linkedin });
         if (github) nuevas.push({ texto: `GitHub: ${github.replace("https://", "")}`, href: github });
       } else if (orden === "cv") nuevas.push({ texto: plantilla(textos.conCv, { url: datos.cv }), href: datos.cv });

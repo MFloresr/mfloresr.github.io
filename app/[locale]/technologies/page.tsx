@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { PanelConexiones, ProveedorExplorar } from "@/components/inicio/Explorar";
+import { Consola, PanelConexiones, ProveedorExplorar } from "@/components/inicio/Explorar";
 import { Chips } from "@/components/ui/Basicos";
 import { Link } from "@/i18n/navigation";
 import { GRUPOS, type IdiomaContenido } from "@/lib/contenido/esquemas";
@@ -39,7 +39,8 @@ export default async function PaginaTecnologias() {
           <p className="leading-relaxed text-tenue">{t("mapIntro")}</p>
         </div>
         <ProveedorExplorar datos={datosInicio}>
-          <PanelConexiones destino="pagina" />
+          <PanelConexiones />
+          <Consola />
         </ProveedorExplorar>
       </section>
 

@@ -6,13 +6,13 @@ import { obtenerPerfil } from "@/lib/contenido/leer";
 
 export default async function Pie() {
   const t = await getTranslations("footer");
+  const tn = await getTranslations("nav");
   const tp = await getTranslations("pending");
   const perfil = obtenerPerfil();
   const rol = enIdioma(perfil.rol, await getLocale());
-  const { email, linkedin, github } = perfil.contacto;
+  const { linkedin, github } = perfil.contacto;
 
   const enlaces = [
-    { clave: "email", url: email ? `mailto:${email}` : null },
     { clave: "github", url: github },
     { clave: "linkedin", url: linkedin },
   ] as const;
@@ -52,10 +52,22 @@ export default async function Pie() {
           </span>
         </p>
         <ul aria-label={t("links")} className="flex flex-wrap items-center gap-5">
+          {(["examples", "technologies"] as const).map((clave) => (
+            <li key={clave}>
+              <Link href={`/${clave}`} className="inline-flex min-h-11 items-center text-tenue hover:text-texto">
+                {tn(clave)}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/contact" className="inline-flex min-h-11 items-center text-tenue hover:text-texto">
+              {t("email")}
+            </Link>
+          </li>
           {enlaces.map(({ clave, url }) => (
             <li key={clave}>
               {url ? (
-                <a href={url} className="inline-flex min-h-11 items-center text-tenue hover:text-texto" {...(clave !== "email" && { rel: "me noopener", target: "_blank" })}>
+                <a href={url} className="inline-flex min-h-11 items-center text-tenue hover:text-texto" rel="me noopener" target="_blank">
                   {t(clave)}
                 </a>
               ) : (
