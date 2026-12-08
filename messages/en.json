@@ -178,7 +178,7 @@
     "school": "school"
   },
   "projects": {
-    "intro": "Real projects, from backend to deployment.",
+    "intro": "Seven complete applications built from start to finish: from data modelling and API design to testing and deployment. Each case study covers the technical decisions and the problems solved along the way.",
     "viewProject": "View project",
     "status": {
       "produccion": "In production",
@@ -207,7 +207,72 @@
     "translationPending": "This project page has not been translated into this language yet.",
     "readInSpanish": "Read in Spanish",
     "back": "All projects",
-    "main": "Main project"
+    "main": "Main project",
+    "heading": "Projects and architecture",
+    "source": "Source code (GitHub)",
+    "liveDemo": "Live demo",
+    "caseStudy": "Read the case study",
+    "groups": {
+      "label": "Quick filters",
+      "python": "Python and Django",
+      "typescript": "TypeScript and frontend",
+      "php": "PHP and Laravel",
+      "ia": "Full-stack with AI"
+    },
+    "blocks": {
+      "context": "Context and problem",
+      "architecture": "Architecture and decisions",
+      "challenge": "Technical challenge solved"
+    },
+    "lab": {
+      "title": "UI lab: {n} industry websites",
+      "text": "A collection of {n} complete websites (clinic, car dealership, restaurant, gym, shop and hair salon, among others) built to practise information architecture, responsive design and tools specific to each business. The businesses are fictional and all the code is on GitHub.",
+      "cta": "Explore the {n} example websites"
+    },
+    "cases": {
+      "pasanaku": {
+        "rol": "Full-stack PWA · REST API · Push notifications",
+        "contexto": "Installable web app to run rotating savings groups (pasanakus) without handling money: turn draw and order, contributions per round, late fees and phone reminders.",
+        "arquitectura": "Django REST Framework API with JWT authentication (SimpleJWT) and CSV and PDF history export (ReportLab). Vue 3 and TypeScript frontend, with Pinia state, Zod validation and a Workbox service worker.",
+        "reto": "Web Push notifications on phone and desktop with no paid provider, plus a daily GitHub Actions job that flags delays, computes late fees and sends reminders. Covered by pytest and Vitest tests."
+      },
+      "mi-jornada": {
+        "rol": "Time tracking · Serverless · Applied AI",
+        "contexto": "Web app to log working days and see how many hours you have worked and how much you have earned, with weekly and monthly summaries. A Gemini assistant turns typed or dictated sentences into records.",
+        "arquitectura": "REST API in Python and Django used by a Vue 3, Tailwind CSS and daisyUI interface. PostgreSQL on Supabase and serverless deployment on Vercel.",
+        "reto": "Moving from traditional hosting (PythonAnywhere) to Vercel and Supabase, solving PostgreSQL connection exhaustion."
+      },
+      "sudokus": {
+        "rol": "Python algorithm engine · Saved games",
+        "contexto": "Web sudoku with user accounts, games saved in the cloud, pencil notes, timer and statistics per difficulty level.",
+        "arquitectura": "Monolithic Django app with PostgreSQL (Supabase): every move is validated on the server and the solution never reaches the browser. Lightweight Alpine.js and Tailwind CSS interface.",
+        "reto": "My own Python engine that generates single-solution boards and rates their difficulty by applying human solving techniques instead of counting empty cells."
+      },
+      "recetario": {
+        "rol": "Mobile-first full-stack · External APIs and AI",
+        "contexto": "Made to be used on a phone while cooking: from what is in your pantry it finds recipes in Spanish, shows what is missing and adds it to the shopping list, with optional AI suggestions.",
+        "arquitectura": "Own Django REST Framework API connected to TheMealDB, which only exists in English, with a translation layer. Vue 3 and TypeScript frontend with Pinia and Vuetify, tested with pytest and Vitest.",
+        "reto": "Matching ingredients typed in Spanish against an English catalogue, translating each text only once and still showing the recipe if the translator fails."
+      },
+      "presupuestador": {
+        "rol": "Laravel and Angular · PDF quotes",
+        "contexto": "Website quote configurator: pick a package, adjust pages, languages and extras, see the breakdown with VAT change instantly, then download the quote or request it by email.",
+        "arquitectura": "PHP 8 and Laravel API with no database, email through Resend and PHPUnit tests. Angular and TypeScript web app that builds the PDF in the browser with jsPDF, tested with Vitest.",
+        "reto": "The server always decides the price, so it cannot be tampered with from the browser. Laravel also runs on Vercel with a community PHP runtime and a read-only file system."
+      },
+      "agroclima-consultores": {
+        "rol": "Astro and Svelte · Headless CMS · Climate dashboard",
+        "contexto": "Company website with an agro-climate dashboard, built as a simulated real commission for a weather consultancy in Lleida. The client publishes content without technical skills.",
+        "arquitectura": "Static pages with Astro, interactive components in Svelte and TypeScript, content in Sanity and contact requests stored in Supabase. The dashboard data is simulated.",
+        "reto": "Showing charts and a map without hurting performance: components load only where needed, and a layout shift in the dashboard was fixed (CLS from 0.32 to 0.02)."
+      },
+      "nimbo": {
+        "rol": "Reactive frontend · Weather data",
+        "contexto": "Weather for any place in the world, hourly and for 7 days, with colours that change with the conditions and whether it is day or night there.",
+        "arquitectura": "SvelteKit and TypeScript on Vite. The server queries Open-Meteo, which needs no key, and the CDN keeps each response for 10 minutes. Vitest tests.",
+        "reto": "Turning weather codes into five colour themes and keeping the local time of the place searched, not the server's or the browser's."
+      }
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -491,9 +556,7 @@
       "turismo": "Tourism",
       "inmobiliaria": "Real estate",
       "servicios": "Services"
-    },
-    "teaser": "Looking for website examples for businesses?",
-    "teaserLink": "See the 11 example sites"
+    }
   },
   "devai": {
     "title": "AI applied to development",
