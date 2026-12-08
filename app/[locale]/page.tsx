@@ -39,6 +39,7 @@ export default async function Inicio() {
   const idioma = (await getLocale()) as IdiomaContenido;
   const t = await getTranslations("home");
   const tp = await getTranslations("projects");
+  const tf = await getTranslations("footer");
   const perfil = obtenerPerfil();
   const { email, github, linkedin } = perfil.contacto;
   const proyectos = listarProyectos();
@@ -123,8 +124,8 @@ export default async function Inicio() {
                         {tp(`status.${p.datos.estado}`)} · {p.datos.anio}
                       </span>
                       <h3 className="text-[22px] font-semibold tracking-tight">{titulo(p)}</h3>
-                      <p className="text-[15px] leading-relaxed text-tenue">{t(`featured.${slug}.description`)}</p>
-                      <p className="text-[15px] leading-relaxed">
+                      <p className="text-left text-[15px] leading-relaxed text-tenue">{t(`featured.${slug}.description`)}</p>
+                      <p className="text-left text-[15px] leading-relaxed">
                         <strong className="font-semibold">{t("challenge")}</strong> {t(`featured.${slug}.challenge`)}
                       </p>
                       <Chips items={etiquetas.map(nombre)} pequenas />
@@ -234,8 +235,21 @@ export default async function Inicio() {
             <h2 id="t-contacto" className="text-[30px] font-semibold tracking-tight sm:text-4xl">
               {t("contactTitle")}
             </h2>
-            <p className="text-[17px] leading-relaxed">{t("contactText")}</p>
+            <p className="text-[17px] leading-relaxed">{tf("openTitle")}.</p>
           </div>
+          <dl className="flex flex-col gap-2 text-[15px] leading-relaxed">
+            {(
+              [
+                ["openLooking", "openRoles"],
+                ["openModeTitle", "openModes"],
+              ] as const
+            ).map(([etiqueta, lista]) => (
+              <div key={lista} className="flex flex-col gap-x-2 sm:flex-row">
+                <dt className="font-semibold">{tf(etiqueta)}</dt>
+                <dd>{(tf.raw(lista) as string[]).join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Boton href="/contact#formulario">{t("contactEmail")}</Boton>
             {email && <CopiarCorreo codigo={ocultar(email)} textos={{ copiar: t("copyEmail"), copiado: t("emailCopied") }} className={botonCierre} />}
