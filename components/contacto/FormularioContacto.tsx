@@ -225,7 +225,7 @@ export default function FormularioContacto({ codigo }: { codigo: string }) {
 
       <button
         type="submit"
-        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-[10px] border border-acento bg-acento px-5 text-[15px] font-medium text-sobre-acento transition hover:opacity-90 sm:w-fit"
+        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-[10px] border border-acento bg-acento px-5 text-[15px] font-semibold text-sobre-acento transition hover:opacity-90 sm:w-fit"
       >
         {enviando ? <Cargando texto={t("sending")} /> : t("send")}
       </button>

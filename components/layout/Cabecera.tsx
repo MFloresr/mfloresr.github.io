@@ -17,9 +17,15 @@ export default async function Cabecera() {
       <div className="contenedor flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 md:min-h-19">
         <Link href="/" className="flex min-h-11 flex-col justify-center gap-0.5">
           <span className="font-display text-sm font-bold tracking-wide whitespace-nowrap sm:text-base">{perfil.nombre}</span>
-          <span className="hidden items-center gap-1.5 text-xs opacity-80 sm:flex">
-            <span aria-hidden="true" className="size-2 rounded-full bg-[#22c55e]" />
-            {t("badge")}
+          <span className="hidden items-center gap-2 text-xs sm:flex">
+            <span className="opacity-80">{t("badge")}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(34,197,94,0.14)] px-2 py-0.5 font-semibold text-[#22c55e]">
+              <span aria-hidden="true" className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22c55e] opacity-60" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-[#22c55e]" />
+              </span>
+              {t("available")}
+            </span>
           </span>
         </Link>
 

@@ -31,19 +31,19 @@
   --cable: #047857;
   --cable-2: #059669;
   --cable-relleno: #10b981;
-  --sobre-cable: #04130d;
+  --sobre-cable: #052e16;
   --barra: #0f172a;
   --sobre-barra: #e2e8f0;
   --terminal: #0f172a;
   --brillo: rgba(5, 150, 105, 0.14);
   --seleccion: rgba(5, 150, 105, 0.16);
-  --rejilla: rgba(100, 116, 139, 0.1);
+  --rejilla: rgba(15, 23, 42, 0.04);
   --exito: #1e7047;
   --exito-suave: #e6f4ec;
   --falta: #a3372f;
   --falta-suave: #fbeceb;
-  /* Estado «En producción» y disponibilidad (#16a34a sobre blanco da 3,3:1; #15803d da 5:1) */
-  --vivo: #15803d;
+  /* Estado «En producción» y disponibilidad (#16a34a sobre blanco da 3,3:1; #166534 da 7:1 y 6,2:1 sobre su fondo suave) */
+  --vivo: #166534;
   --vivo-suave: rgba(22, 163, 74, 0.1);
 }
 
@@ -58,7 +58,7 @@
   --acento: #10b981;
   --acento-hover: #34d399;
   --acento-suave: rgba(16, 185, 129, 0.12);
-  --sobre-acento: #04130d;
+  --sobre-acento: #052e16;
   --invertido: #f1f5f9;
   --sobre-invertido: #0b0f17;
   --pendiente-fondo: #2a2116;
@@ -69,13 +69,13 @@
   --cable: #10b981;
   --cable-2: #34d399;
   --cable-relleno: #10b981;
-  --sobre-cable: #04130d;
+  --sobre-cable: #052e16;
   --barra: #0e1420;
   --sobre-barra: #e2e8f0;
-  --terminal: #070a10;
+  --terminal: #0f172a;
   --brillo: rgba(16, 185, 129, 0.28);
   --seleccion: rgba(16, 185, 129, 0.2);
-  --rejilla: rgba(148, 163, 184, 0.07);
+  --rejilla: rgba(255, 255, 255, 0.04);
   --exito: #7fd3a6;
   --exito-suave: #16281f;
   --falta: #f2a29b;
@@ -392,7 +392,7 @@
   position: absolute;
   inset: 0;
   background-image: linear-gradient(var(--rejilla) 1px, transparent 1px), linear-gradient(90deg, var(--rejilla) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background-size: 24px 24px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 78%);
 }
 .fondo-cables {

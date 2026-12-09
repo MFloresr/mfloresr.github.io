@@ -382,7 +382,7 @@ export function Consola() {
   }, [lineas]);
 
   return (
-    <div id="consola" role="group" aria-label={textos.conTitle} className="overflow-hidden rounded-xl border border-linea bg-terminal font-codigo text-[14px] leading-relaxed text-[#e2e8f0] shadow-[0_0_40px_-18px_var(--brillo)]">
+    <div id="consola" role="group" aria-label={textos.conTitle} className="overflow-hidden rounded-xl border border-white/12 bg-terminal font-codigo text-[14px] leading-relaxed text-[#e2e8f0] shadow-[0_0_40px_-18px_var(--brillo)]">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 text-xs text-[#94a3b8]">
         <i aria-hidden="true" className="size-2.5 rounded-full bg-white/20" />
         <i aria-hidden="true" className="size-2.5 rounded-full bg-white/20" />

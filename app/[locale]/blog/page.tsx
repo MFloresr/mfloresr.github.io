@@ -53,7 +53,7 @@ export default async function PaginaBlog() {
             <ul className="flex flex-wrap gap-2">
               {[...etiquetas].map(([etiqueta, n]) => (
                 <li key={etiqueta}>
-                  <Link href={`/blog/tag/${etiqueta}`} className="inline-flex min-h-11 items-center rounded-md bg-chip px-2.5 font-mono text-[13px] hover:text-acento">
+                  <Link href={`/blog/tag/${etiqueta}`} className="inline-flex min-h-11 items-center rounded-md border border-linea bg-chip px-2.5 font-mono text-[13px] text-tenue transition-colors hover:border-transparent hover:bg-acento-suave hover:text-acento">
                     #{etiqueta} <span className="ml-1.5 text-tenue">{n}</span>
                   </Link>
                 </li>

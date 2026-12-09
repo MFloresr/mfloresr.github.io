@@ -39,7 +39,7 @@ export default async function TarjetaArticulo({ entrada, idioma }: { entrada: En
       {d.etiquetas.length > 0 && (
         <ul aria-label={t("tags")} className="flex flex-wrap gap-1.5">
           {d.etiquetas.slice(0, 4).map((e) => (
-            <li key={e} className="rounded-md bg-chip px-2 py-0.5 font-mono text-xs text-tenue">
+            <li key={e} className="rounded-md border border-linea bg-chip px-2 py-0.5 font-mono text-xs text-tenue transition-colors hover:border-transparent hover:bg-acento-suave hover:text-acento">
               #{e}
             </li>
           ))}

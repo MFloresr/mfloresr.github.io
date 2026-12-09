@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import TarjetaArticulo from "@/components/blog/TarjetaArticulo";
+import EstadoProyecto from "@/components/ui/EstadoProyecto";
 import CopiarCorreo from "@/components/contacto/CopiarCorreo";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import EnlaceCV from "@/components/EnlaceCV";
@@ -59,7 +60,7 @@ export default async function Inicio() {
   }));
 
   const seccion = "border-t border-linea";
-  const envoltura = "contenedor flex flex-col gap-8 py-14 md:py-18";
+  const envoltura = "contenedor flex flex-col gap-8 py-20 md:py-24";
   const h2 = "text-[26px] font-bold sm:text-3xl lg:text-4xl";
   const enlace = "inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento";
   const textoSeccion = "max-w-2xl text-lg leading-relaxed text-tenue";
@@ -121,10 +122,7 @@ export default async function Inicio() {
                     <article className="flex h-full flex-col gap-3.5 rounded-2xl border border-linea bg-superficie p-4">
                       <Captura slug={slug} captura={capturasEnIdioma(p.datos, idioma)[0]} className="h-44" sizes="(min-width: 1024px) 33vw, 100vw" />
                       <span className="text-[13px] text-tenue">
-                        <span className={`inline-flex items-center gap-1.5 ${p.datos.estado === "produccion" ? "font-semibold text-vivo" : ""}`}>
-                          {p.datos.estado === "produccion" && <span aria-hidden="true" className="size-2 rounded-full bg-vivo" />}
-                          {tp(`status.${p.datos.estado}`)}
-                        </span>
+                        <EstadoProyecto clave={p.datos.estado} texto={tp(`status.${p.datos.estado}`)} />
                         {" · "}
                         {p.datos.anio}
                       </span>

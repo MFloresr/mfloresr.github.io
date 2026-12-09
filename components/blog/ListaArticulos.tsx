@@ -38,7 +38,7 @@ export default function ListaArticulos({ grupos, items, textos }: { grupos: Grup
             type="button"
             aria-pressed={grupo === g.id}
             onClick={() => elegir(g.id)}
-            className="min-h-11 cursor-pointer rounded-full border border-borde-control px-4 text-sm font-semibold transition-colors hover:border-cable hover:bg-cable/10 aria-pressed:border-cable-relleno aria-pressed:bg-cable-relleno aria-pressed:text-sobre-cable"
+            className="min-h-11 cursor-pointer rounded-full border border-borde-control px-4 text-sm font-semibold transition-colors hover:border-acento hover:bg-acento-suave hover:text-acento aria-pressed:border-acento aria-pressed:bg-acento-suave aria-pressed:text-acento"
           >
             {g.nombre} ({cuantos(g.id)})
           </button>

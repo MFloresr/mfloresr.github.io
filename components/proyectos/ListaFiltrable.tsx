@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ProyectoInicio, TecnologiaInicio } from "@/components/inicio/Explorar";
+import EstadoProyecto from "@/components/ui/EstadoProyecto";
 import { Externo, Flecha } from "@/components/ui/Iconos";
+import MarcoNavegador from "@/components/ui/MarcoNavegador";
 import { Link } from "@/i18n/navigation";
 
 type Textos = {
@@ -109,7 +111,7 @@ export default function ListaFiltrable({
             type="button"
             aria-pressed={grupo === g.id}
             onClick={() => setGrupo(g.id)}
-            className="min-h-11 cursor-pointer rounded-full border border-borde-control px-4 text-sm font-semibold transition-colors hover:border-cable hover:bg-cable/10 aria-pressed:border-cable-relleno aria-pressed:bg-cable-relleno aria-pressed:text-sobre-cable"
+            className="min-h-11 cursor-pointer rounded-full border border-borde-control px-4 text-sm font-semibold transition-colors hover:border-acento hover:bg-acento-suave hover:text-acento aria-pressed:border-acento aria-pressed:bg-acento-suave aria-pressed:text-acento"
           >
             {g.nombre} ({g.slugs.length})
           </button>
@@ -176,18 +178,15 @@ export default function ListaFiltrable({
           return (
             <li key={p.slug} className="grid gap-6 border-t border-linea py-10 md:grid-cols-[5fr_6fr] md:items-center md:gap-12">
               {p.captura ? (
-                <div className="relative h-56 overflow-hidden rounded-xl border border-linea bg-chip md:h-72">
+                <MarcoNavegador className="h-56 md:h-72">
                   <Image src={p.captura.src} alt={p.captura.alt} fill sizes="(min-width: 768px) 45vw, 100vw" priority={i === 0} className="object-cover object-top" />
-                </div>
+                </MarcoNavegador>
               ) : (
                 <div className="h-56 rounded-xl border border-dashed border-linea bg-chip md:h-72" />
               )}
               <article className="flex flex-col gap-3.5">
                 <span className="text-[13px] text-tenue">
-                  <span className={`inline-flex items-center gap-1.5 ${p.estadoClave === "produccion" ? "font-semibold text-vivo" : ""}`}>
-                    {p.estadoClave === "produccion" && <span aria-hidden="true" className="size-2 rounded-full bg-vivo" />}
-                    {p.estado}
-                  </span>
+                  <EstadoProyecto clave={p.estadoClave} texto={p.estado} />
                   {" · "}
                   {p.anio}
                 </span>
@@ -209,7 +208,7 @@ export default function ListaFiltrable({
                         type="button"
                         aria-pressed={tec === t}
                         onClick={() => setTec(tec === t ? "" : t)}
-                        className="min-h-11 cursor-pointer rounded-full border border-borde-control px-3 text-[13px] transition-colors hover:border-cable hover:bg-cable/10 aria-pressed:border-cable-relleno aria-pressed:bg-cable-relleno aria-pressed:font-semibold aria-pressed:text-sobre-cable md:min-h-8"
+                        className="min-h-11 cursor-pointer rounded-full border border-linea bg-chip px-3 text-[13px] text-tenue transition-colors hover:border-acento hover:bg-acento-suave hover:text-acento aria-pressed:border-acento aria-pressed:bg-acento-suave aria-pressed:font-semibold aria-pressed:text-acento md:min-h-8"
                       >
                         {nombres.get(t)}
                       </button>
@@ -235,12 +234,13 @@ export default function ListaFiltrable({
                     </a>
                   )}
                   {p.repositorio && (
-                    <a href={p.repositorio} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[15px] hover:text-acento">
+                    <a href={p.repositorio} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-tenue hover:text-acento">
                       {textos.code}
                       <span className="sr-only">: {p.titulo}</span>
+                      <Externo />
                     </a>
                   )}
-                  <Link href={href} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] hover:text-acento">
+                  <Link href={href} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-tenue hover:text-acento">
                     {textos.view}
                     <span className="sr-only">: {p.titulo}</span>
                     <Flecha />

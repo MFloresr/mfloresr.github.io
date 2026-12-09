@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import MarcoNavegador from "./MarcoNavegador";
 
 /** Lista con guiones de color de acento. */
 export function ListaGuion({ items, className = "" }: { items: string[]; className?: string }) {
@@ -25,7 +26,7 @@ export function Chips({ items, max, pequenas }: { items: string[]; max?: number;
   return (
     <ul className="flex flex-wrap gap-1.5">
       {visibles.map((item) => (
-        <li key={item} className={`rounded-md bg-chip px-2 py-0.5 font-mono text-texto ${tam}`}>
+        <li key={item} className={`rounded-md border border-linea bg-chip px-2 py-0.5 font-mono text-tenue transition-colors hover:border-transparent hover:bg-acento-suave hover:text-acento ${tam}`}>
           {item}
         </li>
       ))}
@@ -53,7 +54,7 @@ export async function Captura({
 }) {
   if (slug && captura) {
     return (
-      <div className={`relative overflow-hidden rounded-xl border border-linea bg-chip ${className}`}>
+      <MarcoNavegador className={className}>
         <Image
           src={`/proyectos/${slug}/${captura.archivo}`}
           alt={captura.alt}
@@ -62,7 +63,7 @@ export async function Captura({
           preload={prioridad}
           className="object-cover object-top"
         />
-      </div>
+      </MarcoNavegador>
     );
   }
   const t = await getTranslations("ui");

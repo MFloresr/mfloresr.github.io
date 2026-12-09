@@ -120,7 +120,7 @@ export default function Pregunta({ titulos }: { titulos: Record<string, string> 
           <button
             type="submit"
             disabled={texto.trim().length < 2 || cargando}
-            className="inline-flex h-12 flex-1 items-center justify-center rounded-[10px] border border-acento bg-acento px-5 text-[15px] font-medium text-sobre-acento transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
+            className="inline-flex h-12 flex-1 items-center justify-center rounded-[10px] border border-acento bg-acento px-5 text-[15px] font-semibold text-sobre-acento transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none"
           >
             {t("submit")}
           </button>

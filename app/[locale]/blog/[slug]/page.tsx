@@ -141,7 +141,7 @@ export default async function PaginaArticulo({ params }: PageProps<"/[locale]/bl
           <ul className="flex flex-wrap gap-2">
             {d.etiquetas.map((e) => (
               <li key={e}>
-                <Link href={`/blog/tag/${e}`} className="inline-flex min-h-11 items-center rounded-md bg-chip px-3 text-[13px] hover:text-acento">
+                <Link href={`/blog/tag/${e}`} className="inline-flex min-h-11 items-center rounded-md border border-linea bg-chip px-3 text-[13px] text-tenue transition-colors hover:border-transparent hover:bg-acento-suave hover:text-acento">
                   #{e}
                 </Link>
               </li>

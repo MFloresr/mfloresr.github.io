@@ -28,7 +28,7 @@ export default function StackInicio({ grupos, textos }: { grupos: GrupoStack[]; 
                       type="button"
                       aria-pressed={filtro === t.id}
                       onClick={() => filtrar(filtro === t.id ? null : t.id)}
-                      className="min-h-11 cursor-pointer rounded-full border border-borde-control px-3.5 text-sm transition-colors hover:border-cable hover:bg-cable/10 aria-pressed:border-cable-relleno aria-pressed:bg-cable-relleno aria-pressed:font-semibold aria-pressed:text-sobre-cable"
+                      className="min-h-11 cursor-pointer rounded-full border border-linea bg-chip px-3.5 text-sm text-tenue transition-colors hover:border-acento hover:bg-acento-suave hover:text-acento aria-pressed:border-acento aria-pressed:bg-acento-suave aria-pressed:font-semibold aria-pressed:text-acento"
                     >
                       {t.nombre}
                     </button>

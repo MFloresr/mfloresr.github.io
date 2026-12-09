@@ -8,6 +8,7 @@ import Arquitectura from "@/components/proyectos/Arquitectura";
 import Boton from "@/components/ui/Boton";
 import GaleriaCapturas from "@/components/proyectos/GaleriaCapturas";
 import { Captura, Chips, ListaGuion } from "@/components/ui/Basicos";
+import EstadoProyecto from "@/components/ui/EstadoProyecto";
 import { Link } from "@/i18n/navigation";
 import type { Idioma } from "@/i18n/routing";
 import type { IdiomaContenido } from "@/lib/contenido/esquemas";
@@ -151,10 +152,7 @@ export default async function PaginaProyecto({ params }: PageProps<"/[locale]/pr
           {datos.principal && (
             <strong className="mr-2 rounded-full bg-cable-relleno px-2.5 py-0.5 font-sans text-xs font-semibold text-sobre-cable">{t("main")}</strong>
           )}
-          <span className={`inline-flex items-center gap-1.5 ${datos.estado === "produccion" ? "font-semibold text-vivo" : ""}`}>
-            {datos.estado === "produccion" && <span aria-hidden="true" className="size-2 rounded-full bg-vivo" />}
-            {t(`status.${datos.estado}`)}
-          </span>
+          <EstadoProyecto clave={datos.estado} texto={t(`status.${datos.estado}`)} />
           {" · "}
           {datos.anio}
         </span>
