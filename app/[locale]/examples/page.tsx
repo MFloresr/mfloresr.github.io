@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import RejillaEjemplos from "@/components/proyectos/RejillaEjemplos";
+import Boton from "@/components/ui/Boton";
 import type { IdiomaContenido } from "@/lib/contenido/esquemas";
-import { listarEjemplos } from "@/lib/contenido/leer";
+import { listarEjemplos, obtenerProyecto } from "@/lib/contenido/leer";
 import { metadatosPagina } from "@/lib/metadatos";
 
 export const generateMetadata = () => metadatosPagina("examples", "/examples");
@@ -9,8 +10,8 @@ export const generateMetadata = () => metadatosPagina("examples", "/examples");
 export default async function PaginaEjemplos() {
   const idioma = (await getLocale()) as IdiomaContenido;
   const t = await getTranslations("examples");
-  const tm = await getTranslations("meta");
   const lista = listarEjemplos();
+  const urlPresupuestador = obtenerProyecto("presupuestador")?.datos.demo?.url ?? null;
   const nombreSector = (clave: string) => t(`sectors.${clave as "motor"}`);
 
   const ejemplos = lista.map((e) => ({
@@ -28,9 +29,10 @@ export default async function PaginaEjemplos() {
   return (
     <div className="contenedor flex flex-col py-14 md:py-18">
       <header className="flex flex-col gap-3.5 pb-8">
-        <h1 className="text-[40px] font-bold sm:text-6xl">{tm("examples.title")}</h1>
-        <p className="max-w-3xl text-lg text-tenue sm:text-xl">{t("intro")}</p>
-        <p className="max-w-3xl text-[15px] text-tenue">{t("note")}</p>
+        <p className="text-left text-[15px] font-semibold text-acento">{t("kicker")}</p>
+        <h1 className="max-w-4xl text-[40px] font-bold sm:text-6xl">{t("heading")}</h1>
+        <p className="max-w-3xl text-left text-lg text-tenue sm:text-xl">{t("intro")}</p>
+        <p className="max-w-3xl text-left text-[15px] text-tenue">{t("note")}</p>
       </header>
       <RejillaEjemplos
         ejemplos={ejemplos}
@@ -51,6 +53,23 @@ export default async function PaginaEjemplos() {
           goPage: t.raw("goPage") as string,
         }}
       />
+
+      <aside aria-labelledby="t-cierre" className="mt-14 flex max-w-4xl flex-col gap-4 rounded-2xl bg-chip p-6 sm:p-8">
+        <h2 id="t-cierre" className="text-[24px] font-semibold">
+          {t("cta.title")}
+        </h2>
+        <p className="text-left text-[17px] leading-relaxed">{t("cta.text")}</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          {urlPresupuestador && (
+            <Boton href={urlPresupuestador} externo>
+              {t("cta.budget")}
+            </Boton>
+          )}
+          <Boton href="/projects" variante="secundario" flecha>
+            {t("cta.apps")}
+          </Boton>
+        </div>
+      </aside>
     </div>
   );
 }

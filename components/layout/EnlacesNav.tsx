@@ -14,8 +14,8 @@ const ENLACES = [
   { href: "/contact", clave: "contact" },
 ] as const;
 
-/** En escritorio solo caben las principales; Ejemplos y Tecnologías están en el pie y en el menú móvil. */
-const SOLO_MOVIL = new Set<string>(["/examples", "/technologies"]);
+/** En escritorio solo caben las principales; Inicio (el nombre), Ejemplos y Tecnologías quedan fuera. */
+const SOLO_MOVIL = new Set<string>(["/", "/examples", "/technologies"]);
 
 /** Enlaces de la navegación principal; marca la sección actual. */
 export default function EnlacesNav({ vertical = false }: { vertical?: boolean }) {

@@ -90,7 +90,7 @@ export default function Encaje({ titulos, codigo }: { titulos: Record<string, st
           <button
             type="submit"
             disabled={longitud < MIN || cargando}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-acento bg-acento px-5 text-[15px] font-medium text-sobre-acento transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-acento bg-acento px-5 text-[15px] font-semibold text-sobre-acento transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {cargando ? <Cargando texto={t("loading")} /> : t("submit")}
           </button>

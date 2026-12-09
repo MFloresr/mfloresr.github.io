@@ -1,7 +1,7 @@
 ---
 borrador: false
 titulo: An AI that only tells the truth about my profile
-resumen: I added an AI to my portfolio that compares job offers with my experience and answers questions about my profile, without inventing anything that isn't published.
+resumen: "An AI in my portfolio that compares job offers with my experience and answers about my profile without inventing anything unpublished."
 fecha: 2026-09-25
 categoria: ia
 etiquetas: [gemini, nextjs, seguridad]
@@ -10,6 +10,8 @@ proyectos: []
 ---
 
 A recruiter opening my portfolio has to read through several project sheets to work out whether I fit their offer. I wanted to save them that work without falling into what many "about me" chatbots do: an AI that overstates what it knows and stays quiet about what I don't have. So I added two features to [/ask](/en/ask): **Do I fit your offer?**, which compares a job ad with my profile, and **Ask my portfolio**, a short chat about my experience.
+
+<Figura src="/blog/ia-portfolio/flujo-en.webp" alt="Five-step diagram: the request goes through the server's guards, is combined with the single source of published content, is sent to Gemini with fallback models and comes back as validated JSON." ancho={1600} alto={698} pie="What happens between your request and the answer." />
 
 ## Making it unable to invent
 

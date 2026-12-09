@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Flecha } from "@/components/ui/Iconos";
+import { Externo, Flecha } from "@/components/ui/Iconos";
 
 export type EjemploVista = {
   id: string;
@@ -83,9 +83,9 @@ export default function RejillaEjemplos({ ejemplos, sectores, textos }: { ejempl
     arriba.current?.scrollIntoView({ block: "start" });
   };
   const chip =
-    "min-h-11 cursor-pointer rounded-full border border-borde-control px-3.5 text-[14px] transition-colors hover:border-cable hover:bg-cable/10 aria-pressed:border-cable-relleno aria-pressed:bg-cable-relleno aria-pressed:font-semibold aria-pressed:text-sobre-cable";
+    "min-h-11 cursor-pointer rounded-full border border-borde-control px-3.5 text-[14px] transition-colors hover:border-acento hover:bg-acento-suave hover:text-acento aria-pressed:border-acento aria-pressed:bg-acento-suave aria-pressed:font-semibold aria-pressed:text-acento";
   const boton =
-    "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border border-borde-control px-4 text-[15px] transition-colors hover:border-cable hover:bg-cable/10 disabled:cursor-default disabled:opacity-40 disabled:hover:border-borde-control disabled:hover:bg-transparent aria-[current=page]:border-cable-relleno aria-[current=page]:bg-cable-relleno aria-[current=page]:font-semibold aria-[current=page]:text-sobre-cable";
+    "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border border-borde-control px-4 text-[15px] transition-colors hover:border-acento hover:bg-acento-suave hover:text-acento disabled:cursor-default disabled:opacity-40 disabled:hover:border-borde-control disabled:hover:bg-transparent aria-[current=page]:border-cable-relleno aria-[current=page]:bg-cable-relleno aria-[current=page]:font-semibold aria-[current=page]:text-sobre-cable";
 
   return (
     <div ref={arriba} className="flex scroll-mt-24 flex-col gap-4">
@@ -123,15 +123,16 @@ export default function RejillaEjemplos({ ejemplos, sectores, textos }: { ejempl
               <div className="flex flex-1 flex-col gap-2 p-4">
                 <span className="font-mono text-xs text-tenue">{e.sectorNombre}</span>
                 <h2 className="text-xl font-semibold tracking-tight">{e.nombre}</h2>
-                <p className="text-[15px] leading-relaxed">{e.tagline}</p>
-                <p className="text-[14px] leading-relaxed text-tenue">{e.detalle}</p>
+                <p className="text-left text-[15px] leading-relaxed">{e.tagline}</p>
+                <p className="text-left text-[14px] leading-relaxed text-tenue">{e.detalle}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-1">
                   <a href={e.url} target="_blank" rel="noopener" aria-label={`${textos.visit}: ${e.nombre} (${textos.newTab})`} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
                     {textos.visit}
                     <Flecha />
                   </a>
-                  <a href={e.repositorio} target="_blank" rel="noopener" aria-label={`${textos.code}: ${e.nombre} (${textos.newTab})`} className="inline-flex min-h-11 items-center text-[15px] hover:text-acento">
+                  <a href={e.repositorio} target="_blank" rel="noopener" aria-label={`${textos.code}: ${e.nombre} (${textos.newTab})`} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-tenue hover:text-acento">
                     {textos.code}
+                    <Externo />
                   </a>
                 </div>
               </div>

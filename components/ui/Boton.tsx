@@ -4,7 +4,7 @@ import { Externo, Flecha } from "./Iconos";
 type Props = {
   href: string;
   children: React.ReactNode;
-  variante?: "primario" | "secundario";
+  variante?: "primario" | "secundario" | "terciario";
   /** Enlace a otro sitio: se abre en otra pestaña y muestra el icono. */
   externo?: boolean;
   flecha?: boolean;
@@ -12,13 +12,15 @@ type Props = {
 };
 
 const estilos = {
-  primario: "border-acento bg-acento text-sobre-acento hover:opacity-90",
-  secundario: "border-linea text-texto hover:border-texto",
+  primario: "border-acento bg-acento font-semibold text-sobre-acento hover:border-acento-hover hover:bg-acento-hover",
+  secundario: "border-borde-fuerte bg-superficie font-medium text-texto hover:bg-chip",
+  // Sin fondo ni borde: solo texto secundario; el icono y el texto pasan al acento al pasar el ratón
+  terciario: "border-transparent px-2 font-medium text-tenue hover:text-acento",
 };
 
 /** Botón-enlace. Internos con Link (mantiene el idioma); externos y mailto con <a>. */
 export default function Boton({ href, children, variante = "primario", externo, flecha, className = "" }: Props) {
-  const clases = `inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border px-5 text-[15px] font-medium transition ${estilos[variante]} ${className}`;
+  const clases = `inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border px-5 text-[15px] transition ${estilos[variante]} ${className}`;
   const contenido = (
     <>
       {children}

@@ -25,7 +25,7 @@ export type ProyectoInicio = {
   captura: { src: string; alt: string } | null;
 };
 export type TecnologiaInicio = { id: string; nombre: string };
-type Ordenes = "help" | "projects" | "stack" | "use" | "path" | "contact" | "cv" | "clear";
+type Ordenes = "help" | "projects" | "stack" | "use" | "path" | "fit" | "contact" | "cv" | "clear";
 export type DatosInicio = {
   proyectos: ProyectoInicio[];
   tecnologias: TecnologiaInicio[];
@@ -34,6 +34,8 @@ export type DatosInicio = {
   recorrido: string[];
   contacto: { email: string | null; linkedin: string | null; github: string | null };
   cv: string;
+  /** Dirección de «¿Encajo en tu oferta?» en el idioma actual. */
+  encaje: string;
 };
 
 type Foco = { tipo: "proyecto" | "tecnologia"; id: string };
@@ -46,7 +48,7 @@ type Estado = {
 };
 
 const Contexto = createContext<Estado | null>(null);
-function useExplorar() {
+export function useExplorar() {
   const c = useContext(Contexto);
   if (!c) throw new Error("Falta ProveedorExplorar");
   return c;
@@ -354,6 +356,7 @@ export function Consola() {
           }
         }
       } else if (orden === "path") datos.recorrido.forEach((l) => nuevas.push({ texto: l }));
+      else if (orden === "fit") nuevas.push({ texto: textos.conFit, href: datos.encaje });
       else if (orden === "contact") {
         const { email, linkedin, github } = datos.contacto;
         if (email) nuevas.push({ texto: `Email: ${revelar(email)}`, href: `mailto:${revelar(email)}` });
@@ -379,16 +382,16 @@ export function Consola() {
   }, [lineas]);
 
   return (
-    <div id="consola" role="group" aria-label={textos.conTitle} className="overflow-hidden rounded-xl border border-linea bg-terminal font-codigo text-[14px] leading-relaxed text-[#e6f7ee] shadow-[0_0_40px_-18px_var(--brillo)]">
-      <div className="flex items-center gap-2 border-b border-[#123323] px-4 py-2.5 text-xs text-[#9cc7b0]">
-        <i aria-hidden="true" className="size-2.5 rounded-full bg-[#bef264]" />
-        <i aria-hidden="true" className="size-2.5 rounded-full bg-[#f2b726]" />
-        <i aria-hidden="true" className="size-2.5 rounded-full bg-[#5be7b0]" />
+    <div id="consola" role="group" aria-label={textos.conTitle} className="overflow-hidden rounded-xl border border-white/12 bg-terminal font-codigo text-[14px] leading-relaxed text-[#e2e8f0] shadow-[0_0_40px_-18px_var(--brillo)]">
+      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5 text-xs text-[#94a3b8]">
+        <i aria-hidden="true" className="size-2.5 rounded-full bg-white/20" />
+        <i aria-hidden="true" className="size-2.5 rounded-full bg-white/20" />
+        <i aria-hidden="true" className="size-2.5 rounded-full bg-white/20" />
         <span>mario@portfolio · {textos.conTitle}</span>
       </div>
       <div ref={salida} role="log" aria-live="polite" tabIndex={0} aria-label={textos.conOut} className="h-64 overflow-y-auto p-4 wrap-anywhere whitespace-pre-wrap">
         {lineas.map((l, i) => (
-          <div key={i} className={l.clase === "orden" ? "text-[#34d399]" : l.clase === "error" ? "text-[#ff9ad8]" : undefined}>
+          <div key={i} className={l.clase === "orden" ? "text-[#34d399]" : l.clase === "error" ? "text-[#f2a29b]" : undefined}>
             {l.href ? (
               <a href={l.href} {...(l.href.startsWith("http") && { target: "_blank", rel: "noopener" })} className="text-[#34d399] underline">
                 {l.texto}
@@ -437,16 +440,16 @@ export function Consola() {
           spellCheck={false}
           autoCapitalize="off"
           placeholder={textos.conPlaceholder}
-          className="min-h-11 min-w-0 flex-1 border-b border-[#3f9d73] bg-transparent px-1 text-white outline-none placeholder:text-[#9cc7b0]/60 focus:border-[#34d399] focus:shadow-[0_2px_0_0_#34d399]"
+          className="min-h-11 min-w-0 flex-1 border-b border-[#64748b] bg-transparent px-1 text-white outline-none placeholder:text-[#94a3b8]/60 focus:border-[#34d399] focus:shadow-[0_2px_0_0_#34d399]"
         />
       </form>
       <div className="flex flex-wrap gap-1.5 px-4 pb-4">
-        {(["help", "projects", "stack", "path", "contact", "cv", "clear"] as const).map((k) => (
+        {(["projects", "stack", "path", "fit", "contact"] as const).map((k) => (
           <button
             key={k}
             type="button"
             onClick={() => ejecutar(ordenes[k])}
-            className="min-h-11 cursor-pointer rounded-md border border-[#3f9d73] px-3 text-[13px] md:min-h-9 hover:border-[#34d399] hover:text-[#34d399]"
+            className="min-h-11 cursor-pointer rounded-md border border-[#64748b] px-3 text-[13px] md:min-h-9 hover:border-[#34d399] hover:text-[#34d399]"
           >
             {ordenes[k]}
           </button>

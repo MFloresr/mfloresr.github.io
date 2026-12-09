@@ -29,15 +29,25 @@ export default function GaleriaCapturas({ capturas, textos }: { capturas: Captur
   const mover = (paso: number) => setIndice((i) => (i === null ? i : (i + paso + capturas.length) % capturas.length));
   const actual = indice === null ? null : capturas[indice];
 
+  // Las capturas de escritorio llevan marco de navegador; las de móvil, no (son pantallas de teléfono)
   const miniatura = (c: CapturaGaleria, i: number, clases: string, tamanos: string, prioridad = false) => (
     <button
       key={c.src}
       type="button"
       onClick={() => setIndice(i)}
       aria-label={plantilla(textos.open, { alt: c.alt })}
-      className={`group relative cursor-zoom-in overflow-hidden rounded-xl border border-linea bg-chip ${clases}`}
+      className={`group flex cursor-zoom-in flex-col overflow-hidden rounded-xl border border-linea bg-chip ${clases}`}
     >
-      <Image src={c.src} alt="" fill sizes={tamanos} priority={prioridad} className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
+      {!c.movil && (
+        <span aria-hidden="true" className="flex h-7 w-full shrink-0 items-center gap-1.5 border-b border-linea bg-chip px-3">
+          <i className="size-2 rounded-full bg-borde-fuerte" />
+          <i className="size-2 rounded-full bg-borde-fuerte" />
+          <i className="size-2 rounded-full bg-borde-fuerte" />
+        </span>
+      )}
+      <span className="relative block min-h-0 w-full flex-1 overflow-hidden">
+        <Image src={c.src} alt="" fill sizes={tamanos} priority={prioridad} className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
+      </span>
     </button>
   );
 

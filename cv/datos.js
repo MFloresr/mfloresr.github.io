@@ -56,7 +56,7 @@ window.CV = {
       {
         puesto: "Programador web",
         empresa: "Sistemes Informàtics ICON S.L.",
-        tipo: "Prácticas",
+        tipo: "Prácticas profesionales",
         fechas: "ene. 2016 – jun. 2016",
         lugar: "Figueres",
         tareas: [
@@ -68,7 +68,7 @@ window.CV = {
       {
         puesto: "Administrador de sistemas",
         empresa: "Fundació Salut Empordà (Hospital de Figueres)",
-        tipo: "Prácticas",
+        tipo: "Prácticas profesionales",
         fechas: "dic. 2014 – may. 2015",
         lugar: "Figueres",
         tareas: [
@@ -80,7 +80,7 @@ window.CV = {
       {
         puesto: "Administrador de equipos informáticos",
         empresa: "La Salle Figueres",
-        tipo: "Prácticas",
+        tipo: "Prácticas profesionales",
         fechas: "nov. 2011 – mar. 2012",
         lugar: "Figueres",
         tareas: [
@@ -170,7 +170,7 @@ window.CV = {
       {
         puesto: "Web developer",
         empresa: "Sistemes Informàtics ICON S.L.",
-        tipo: "Internship",
+        tipo: "Professional internship",
         fechas: "Jan 2016 – Jun 2016",
         lugar: "Figueres",
         tareas: [
@@ -182,7 +182,7 @@ window.CV = {
       {
         puesto: "Systems administrator",
         empresa: "Fundació Salut Empordà (Figueres Hospital)",
-        tipo: "Internship",
+        tipo: "Professional internship",
         fechas: "Dec 2014 – May 2015",
         lugar: "Figueres",
         tareas: [
@@ -194,7 +194,7 @@ window.CV = {
       {
         puesto: "IT equipment administrator",
         empresa: "La Salle Figueres",
-        tipo: "Internship",
+        tipo: "Professional internship",
         fechas: "Nov 2011 – Mar 2012",
         lugar: "Figueres",
         tareas: [

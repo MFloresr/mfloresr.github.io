@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ProyectoInicio, TecnologiaInicio } from "@/components/inicio/Explorar";
-import { Flecha } from "@/components/ui/Iconos";
+import EstadoProyecto from "@/components/ui/EstadoProyecto";
+import { Externo, Flecha } from "@/components/ui/Iconos";
+import MarcoNavegador from "@/components/ui/MarcoNavegador";
 import { Link } from "@/i18n/navigation";
 
 type Textos = {
@@ -21,31 +23,39 @@ type Textos = {
   pending: string;
   translationPending: string;
   draft: string;
+  quick: string;
+  architecture: string;
+  challenge: string;
 };
-export type ProyectoFiltrable = ProyectoInicio & { borrador: boolean };
+export type Caso = { rol: string; contexto: string; arquitectura: string; reto: string };
+export type ProyectoFiltrable = ProyectoInicio & { borrador: boolean; caso: Caso };
+export type GrupoRapido = { id: string; nombre: string; slugs: string[] };
 
 const normalizar = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 const plantilla = (texto: string, valores: Record<string, string | number>) => texto.replace(/\{(\w+)\}/g, (_, k: string) => String(valores[k] ?? ""));
 
 /**
- * Lista de proyectos con búsqueda y filtros por estado y tecnología. Los filtros se guardan en la URL
- * (?q=…&estado=…&tec=…), así que se pueden compartir.
+ * Lista de proyectos como casos de estudio, con filtros rápidos, búsqueda y filtros por estado y tecnología.
+ * Los filtros se guardan en la URL (?grupo=…&q=…&estado=…&tec=…), así que se pueden compartir.
  */
 export default function ListaFiltrable({
   proyectos,
   tecnologias,
   estados,
+  grupos,
   textos,
 }: {
   proyectos: ProyectoFiltrable[];
   tecnologias: TecnologiaInicio[];
   estados: { clave: string; nombre: string }[];
+  grupos: GrupoRapido[];
   textos: Textos;
 }) {
   const id = useId();
   const [q, setQ] = useState("");
   const [estado, setEstado] = useState("");
   const [tec, setTec] = useState("");
+  const [grupo, setGrupo] = useState("");
   const leida = useRef(false);
   const omitir = useRef(false);
   const nombres = useMemo(() => new Map(tecnologias.map((t) => [t.id, t.nombre])), [tecnologias]);
@@ -57,10 +67,11 @@ export default function ListaFiltrable({
     setQ(params.get("q") ?? "");
     setEstado(estados.some((e) => e.clave === params.get("estado")) ? params.get("estado")! : "");
     setTec(tecnologias.some((t) => t.id === params.get("tec")) ? params.get("tec")! : "");
+    setGrupo(grupos.some((g) => g.id === params.get("grupo")) ? params.get("grupo")! : "");
     /* eslint-enable react-hooks/set-state-in-effect */
     leida.current = true;
     omitir.current = true;
-  }, [estados, tecnologias]);
+  }, [estados, tecnologias, grupos]);
 
   useEffect(() => {
     if (!leida.current) return;
@@ -70,27 +81,42 @@ export default function ListaFiltrable({
       return;
     }
     const url = new URL(window.location.href);
-    for (const [clave, valor] of [["q", q], ["estado", estado], ["tec", tec]] as const) {
+    for (const [clave, valor] of [["grupo", grupo], ["q", q], ["estado", estado], ["tec", tec]] as const) {
       if (valor) url.searchParams.set(clave, valor);
       else url.searchParams.delete(clave);
     }
     window.history.replaceState(null, "", url);
-  }, [q, estado, tec]);
+  }, [grupo, q, estado, tec]);
 
+  const elegido = grupos.find((g) => g.id === grupo);
   const visibles = proyectos.filter((p) => {
+    if (elegido && !elegido.slugs.includes(p.slug)) return false;
     if (estado && p.estadoClave !== estado) return false;
     if (tec && !p.tecnologias.includes(tec)) return false;
     if (q.trim()) {
-      const texto = normalizar(`${p.titulo} ${p.resumen ?? ""} ${p.contexto ?? ""} ${p.tecnologias.map((t) => nombres.get(t)).join(" ")}`);
+      const texto = normalizar(`${p.titulo} ${p.resumen ?? ""} ${Object.values(p.caso).join(" ")} ${p.tecnologias.map((t) => nombres.get(t)).join(" ")}`);
       if (!normalizar(q).split(/\s+/).filter(Boolean).every((palabra) => texto.includes(palabra))) return false;
     }
     return true;
   });
-  const hayFiltros = Boolean(q || estado || tec);
+  const hayFiltros = Boolean(grupo || q || estado || tec);
   const campo = "min-h-11 w-full rounded-[10px] border border-borde-control bg-superficie px-3 text-[15px] focus:border-cable focus:outline-none";
 
   return (
     <div className="flex flex-col gap-2">
+      <div role="group" aria-label={textos.quick} className="flex flex-wrap gap-2 pb-3">
+        {[{ id: "", nombre: textos.all, slugs: proyectos.map((p) => p.slug) }, ...grupos].map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            aria-pressed={grupo === g.id}
+            onClick={() => setGrupo(g.id)}
+            className="min-h-11 cursor-pointer rounded-full border border-borde-control px-4 text-sm font-semibold transition-colors hover:border-acento hover:bg-acento-suave hover:text-acento aria-pressed:border-acento aria-pressed:bg-acento-suave aria-pressed:text-acento"
+          >
+            {g.nombre} ({g.slugs.length})
+          </button>
+        ))}
+      </div>
       <form role="search" onSubmit={(e) => e.preventDefault()} className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
         <div className="flex flex-col gap-1">
           <label htmlFor={`${id}-q`} className="text-[13px] font-semibold text-tenue">
@@ -132,6 +158,7 @@ export default function ListaFiltrable({
           <button
             type="button"
             onClick={() => {
+              setGrupo("");
               setQ("");
               setEstado("");
               setTec("");
@@ -151,27 +178,28 @@ export default function ListaFiltrable({
           return (
             <li key={p.slug} className="grid gap-6 border-t border-linea py-10 md:grid-cols-[5fr_6fr] md:items-center md:gap-12">
               {p.captura ? (
-                <div className="relative h-56 overflow-hidden rounded-xl border border-linea bg-chip md:h-72">
+                <MarcoNavegador className="h-56 md:h-72">
                   <Image src={p.captura.src} alt={p.captura.alt} fill sizes="(min-width: 768px) 45vw, 100vw" priority={i === 0} className="object-cover object-top" />
-                </div>
+                </MarcoNavegador>
               ) : (
                 <div className="h-56 rounded-xl border border-dashed border-linea bg-chip md:h-72" />
               )}
               <article className="flex flex-col gap-3.5">
                 <span className="text-[13px] text-tenue">
-                  {p.estado} · {p.anio}
+                  <EstadoProyecto clave={p.estadoClave} texto={p.estado} />
+                  {" · "}
+                  {p.anio}
                 </span>
                 <h2 className="text-3xl font-semibold tracking-tight sm:text-[34px]">
                   <Link href={href} className="hover:text-acento">
                     {p.titulo}
                   </Link>
                 </h2>
-                {p.resumen ? (
-                  <p className="text-[17px] leading-relaxed text-tenue">{p.resumen}</p>
-                ) : (
-                  <Aviso etiqueta={textos.pending}>{textos.translationPending}</Aviso>
-                )}
-                {p.contexto && <p className="text-[13px] leading-relaxed text-tenue">{p.contexto}</p>}
+                <p className="text-left text-[15px] font-semibold text-acento">{p.caso.rol}</p>
+                <p className="text-left text-[17px] leading-relaxed text-tenue">{p.caso.contexto}</p>
+                <p className="text-left text-[15px] leading-relaxed">
+                  <strong className="font-semibold">{textos.challenge}</strong> {p.caso.reto}
+                </p>
                 {p.borrador && <Aviso etiqueta={textos.pending}>{textos.draft}</Aviso>}
                 <ul className="flex flex-wrap gap-1.5">
                   {p.tecnologias.map((t) => (
@@ -180,31 +208,43 @@ export default function ListaFiltrable({
                         type="button"
                         aria-pressed={tec === t}
                         onClick={() => setTec(tec === t ? "" : t)}
-                        className="min-h-11 cursor-pointer rounded-full border border-borde-control px-3 text-[13px] transition-colors hover:border-cable hover:bg-cable/10 aria-pressed:border-cable-relleno aria-pressed:bg-cable-relleno aria-pressed:font-semibold aria-pressed:text-sobre-cable md:min-h-8"
+                        className="min-h-11 cursor-pointer rounded-full border border-linea bg-chip px-3 text-[13px] text-tenue transition-colors hover:border-acento hover:bg-acento-suave hover:text-acento aria-pressed:border-acento aria-pressed:bg-acento-suave aria-pressed:font-semibold aria-pressed:text-acento md:min-h-8"
                       >
                         {nombres.get(t)}
                       </button>
                     </li>
                   ))}
                 </ul>
+                <details className="group">
+                  <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[15px] font-medium hover:text-acento [&::-webkit-details-marker]:hidden">
+                    <span aria-hidden="true" className="grid size-6 place-items-center rounded-full border border-borde-control transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                    {textos.architecture}
+                    <span className="sr-only">: {p.titulo}</span>
+                  </summary>
+                  <p className="pt-2 text-[15px] leading-relaxed text-tenue">{p.caso.arquitectura}</p>
+                </details>
                 <div className="flex flex-wrap items-center gap-x-6">
-                  <Link href={href} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
+                  {p.demo && (
+                    <a href={p.demo} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
+                      {textos.demo}
+                      <span className="sr-only">: {p.titulo}</span>
+                      <Externo />
+                    </a>
+                  )}
+                  {p.repositorio && (
+                    <a href={p.repositorio} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-tenue hover:text-acento">
+                      {textos.code}
+                      <span className="sr-only">: {p.titulo}</span>
+                      <Externo />
+                    </a>
+                  )}
+                  <Link href={href} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-tenue hover:text-acento">
                     {textos.view}
                     <span className="sr-only">: {p.titulo}</span>
                     <Flecha />
                   </Link>
-                  {p.repositorio && (
-                    <a href={p.repositorio} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[15px] hover:text-acento">
-                      {textos.code}
-                      <span className="sr-only">: {p.titulo}</span>
-                    </a>
-                  )}
-                  {p.demo && (
-                    <a href={p.demo} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[15px] hover:text-acento">
-                      {textos.demo}
-                      <span className="sr-only">: {p.titulo}</span>
-                    </a>
-                  )}
                 </div>
               </article>
             </li>

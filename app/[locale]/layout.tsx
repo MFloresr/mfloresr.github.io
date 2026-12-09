@@ -14,8 +14,8 @@ const scriptTema = `try{var t=localStorage.getItem("tema");if(!t)t=matchMedia("(
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#04120c" },
-    { media: "(prefers-color-scheme: light)", color: "#eef7f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f17" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
   ],
 };
 

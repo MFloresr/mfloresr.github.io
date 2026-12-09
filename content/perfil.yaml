@@ -25,8 +25,8 @@ resumen:
 
 # Experiencia profesional (del CV de Mario)
 experiencia:
-  - puesto: { es: Desarrollador Full Stack independiente, en: Independent Full Stack developer}
-    empresa: Freelance
+  - puesto: { es: Desarrollador web full-stack, en: Full-stack web developer}
+    empresa: { es: Proyectos propios, en: Own projects}
     fechas: { es: 2017 – actualidad, en: 2017 – present}
     tareas:
       es:
@@ -37,6 +37,7 @@ experiencia:
         - REST API development, generative AI integration, database administration and deployment of solutions to production.
   - puesto: { es: Programador web, en: Web developer}
     empresa: ICON SL
+    tipo: { es: Prácticas profesionales, en: Professional internship}
     fechas: { es: Enero 2016 – Junio 2016, en: January 2016 – June 2016}
     tareas:
       es:
@@ -49,6 +50,7 @@ experiencia:
         - Installed, configured and maintained WordPress, Joomla and Moodle.
   - puesto: { es: Administrador de sistemas, en: Systems administrator}
     empresa: Hospital Figueras
+    tipo: { es: Prácticas profesionales, en: Professional internship}
     fechas: { es: Diciembre 2014 – Mayo 2015, en: December 2014 – May 2015}
     tareas:
       es:
@@ -61,6 +63,7 @@ experiencia:
         - Diagnosed incidents and applied corrective measures.
   - puesto: { es: Administrador informático, en: IT administrator}
     empresa: La Salle Figueras
+    tipo: { es: Prácticas profesionales, en: Professional internship}
     fechas: { es: Noviembre 2011 – Marzo 2012, en: November 2011 – March 2012}
     tareas:
       es:

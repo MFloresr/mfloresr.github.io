@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { IdiomaContenido } from "../contenido/esquemas";
-import { enIdioma, nombreTecnologia } from "../contenido/idioma";
+import { enIdioma, nombreTecnologia, empresaEnIdioma } from "../contenido/idioma";
 import { listarArticulos, listarProyectos, obtenerPerfil, obtenerTecnologias, proyectosQueUsan } from "../contenido/leer";
 
 /**
@@ -36,7 +36,7 @@ export function contextoPerfil(): string {
 
   partes.push("\n## Experiencia profesional");
   for (const e of perfil.experiencia) {
-    partes.push(`### ${enIdioma(e.puesto, es)} en ${e.empresa} (${enIdioma(e.fechas, es)})\n${lista(enIdioma(e.tareas, es))}`);
+    partes.push(`### ${enIdioma(e.puesto, es)} en ${empresaEnIdioma(e, es)} (${enIdioma(e.fechas, es)})\n${lista(enIdioma(e.tareas, es))}`);
   }
 
   partes.push("\n## Formación");
@@ -111,7 +111,7 @@ function datosDelCV(): string {
       const proyectos = e.proyectos?.length ? ` Proyectos: ${e.proyectos.map((p) => p.nombre + (p.nota ? ` (${p.nota})` : "")).join(", ")}.` : "";
       lineas.push(`- ${e.puesto} · ${e.empresa}${tipo} · ${e.fechas}${e.lugar ? ` · ${e.lugar}` : ""}.${e.intro ? ` ${e.intro}` : ""}${proyectos}`);
     }
-    lineas.push("Nota: las experiencias marcadas como «Prácticas» fueron prácticas formativas, no contratos laborales.");
+    lineas.push("Nota: las experiencias marcadas como «Prácticas profesionales» fueron prácticas formativas, no contratos laborales.");
     for (const h of cv.habilidades) lineas.push(`- Habilidades de ${h.grupo}: ${h.items.join(", ")}`);
     if (cv.otros?.length) lineas.push(`- Otros: ${cv.otros.join(", ")}`);
     return lineas.join("\n");

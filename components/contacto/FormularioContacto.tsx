@@ -7,6 +7,8 @@ import { Link } from "@/i18n/navigation";
 import { revelar } from "@/lib/correo";
 
 type MotivoServidor = "no-configurada" | "fallo" | "origen" | "demasiadas" | "datos" | "red";
+const MOTIVOS = ["job", "project", "question"] as const;
+type Motivo = (typeof MOTIVOS)[number];
 type Campo = "nombre" | "email" | "mensaje" | "acepto";
 type Errores = Partial<Record<Campo, string>>;
 
@@ -22,6 +24,7 @@ export default function FormularioContacto({ codigo }: { codigo: string }) {
   const t = useTranslations("contactForm");
   const idioma = useLocale();
   const id = useId();
+  const [motivo, setMotivo] = useState<Motivo>("job");
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [mensaje, setMensaje] = useState("");
@@ -62,7 +65,7 @@ export default function FormularioContacto({ codigo }: { codigo: string }) {
       const res = await fetch("/api/contacto", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ nombre: nombre.trim(), email: correo.trim(), mensaje: mensaje.trim(), acepto: true, idioma, web: trampa }),
+        body: JSON.stringify({ motivo, nombre: nombre.trim(), email: correo.trim(), mensaje: mensaje.trim(), acepto: true, idioma, web: trampa }),
       });
       if (res.ok) {
         setEnviado(correo.trim());
@@ -113,6 +116,19 @@ export default function FormularioContacto({ codigo }: { codigo: string }) {
       <h2 className="text-xl font-bold">{t("title")}</h2>
 
       <div className="flex flex-col gap-1.5">
+        <label htmlFor={`${id}-motivo`} className="text-[14px] font-semibold">
+          {t("topic")}
+        </label>
+        <select id={`${id}-motivo`} name="motivo" value={motivo} onChange={(e) => setMotivo(e.target.value as Motivo)} className={`${campo("nombre").replace("border-falta", "border-borde-control")} cursor-pointer`}>
+          {MOTIVOS.map((m) => (
+            <option key={m} value={m}>
+              {t(`topics.${m}`)}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
         <label htmlFor={`${id}-nombre`} className="text-[14px] font-semibold">
           {t("name")}
         </label>
@@ -142,6 +158,7 @@ export default function FormularioContacto({ codigo }: { codigo: string }) {
           type="email"
           inputMode="email"
           autoComplete="email"
+          placeholder={t("emailPlaceholder")}
           spellCheck={false}
           maxLength={200}
           value={correo}
@@ -164,7 +181,7 @@ export default function FormularioContacto({ codigo }: { codigo: string }) {
           maxLength={MAX_MENSAJE}
           value={mensaje}
           onChange={(e) => setMensaje(e.target.value)}
-          placeholder={t("messagePlaceholder")}
+          placeholder={t(`messagePlaceholders.${motivo}`)}
           className={`${campo("mensaje")} resize-y py-3`}
           {...ayuda("mensaje")}
         />
@@ -208,7 +225,7 @@ export default function FormularioContacto({ codigo }: { codigo: string }) {
 
       <button
         type="submit"
-        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-[10px] border border-acento bg-acento px-5 text-[15px] font-medium text-sobre-acento transition hover:opacity-90 sm:w-fit"
+        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-[10px] border border-acento bg-acento px-5 text-[15px] font-semibold text-sobre-acento transition hover:opacity-90 sm:w-fit"
       >
         {enviando ? <Cargando texto={t("sending")} /> : t("send")}
       </button>

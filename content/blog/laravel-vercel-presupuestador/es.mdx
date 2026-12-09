@@ -1,0 +1,92 @@
+---
+borrador: false
+titulo: "Laravel en Vercel: el 404 en /api y por qué el servidor decide el precio"
+resumen: "Una API Laravel sin base de datos en Vercel: el 404 en todas las rutas, las cachés en /tmp y un presupuesto que el navegador no puede alterar."
+fecha: 2026-12-09
+categoria: despliegue
+etiquetas: [laravel, php, vercel, angular, resend]
+destacado: false
+proyectos: [presupuestador]
+---
+
+El [Presupuestador](/es/projects/presupuestador) es una calculadora de presupuestos para webs: eliges un pack, páginas extra, idiomas y extras, y ves el total con IVA. Tiene una API en Laravel y una web en Angular, y están desplegadas en Vercel como dos proyectos distintos.
+
+Laravel no es el caso típico de Vercel, que no tiene un entorno PHP oficial. Uso un runtime de la comunidad (`vercel-php`), y eso tiene consecuencias. Te cuento los problemas en el orden en que aparecen.
+
+<Figura src="/blog/laravel-vercel-presupuestador/arquitectura.webp" alt="Diagrama: el navegador habla con la web Angular, que reenvía /api/* a la API Laravel, una función serverless que envía el correo con Resend. Debajo, api/index.php da 404 y serverless/index.php funciona." ancho={1600} alto={699} pie="Dos proyectos de Vercel con un solo origen para el navegador." />
+
+## 1. Todas las rutas daban 404
+
+Con la API desplegada, cualquier ruta de `/api/*` respondía **404**, aunque en local funcionaba. La causa es una coincidencia de nombres. Vercel necesita un archivo que sea la "función" y yo lo había puesto en `api/`, el mismo nombre que el prefijo de mis rutas. Symfony, que Laravel usa por debajo, toma el directorio de la función como base de la URL y las rutas dejan de coincidir.
+
+**Arreglo:** mover el punto de entrada a un directorio con otro nombre (`serverless/index.php`), que solo reenvía la petición al `index.php` normal de Laravel:
+
+```php
+require __DIR__.'/../public/index.php';
+```
+
+Es una solución de una línea que costó encontrar, porque no hay ningún error: solo rutas que no existen.
+
+## 2. El sistema de archivos es de solo lectura
+
+Laravel escribe cosas al arrancar: la caché de configuración, la de rutas, las vistas compiladas. En Vercel el disco es de solo lectura salvo `/tmp`. Con la configuración por defecto, intenta escribir ahí.
+
+**Arreglo:** mover todas esas rutas a `/tmp` con variables de entorno en `vercel.json`, y elegir drivers que no necesiten disco:
+
+```json
+"VIEW_COMPILED_PATH": "/tmp",
+"APP_CONFIG_CACHE": "/tmp/config.php",
+"APP_ROUTES_CACHE": "/tmp/routes.php",
+"SESSION_DRIVER": "array",
+"CACHE_STORE": "array",
+"QUEUE_CONNECTION": "sync",
+"LOG_CHANNEL": "stderr"
+```
+
+Sin sesiones, sin colas y con los logs a `stderr` (donde Vercel los recoge). Es la API más simple posible, y eso es una decisión, no una carencia: la calculadora no necesita guardar nada.
+
+## 3. Dos proyectos y un solo origen
+
+La web de Angular y la API están en proyectos separados. Para que el navegador solo hable con un origen, la web reenvía `/api/*` a la API con un rewrite:
+
+```json
+"rewrites": [{ "source": "/api/:path*", "destination": "https://presupuestador-api.vercel.app/api/:path*" }]
+```
+
+Así no hay peticiones entre dominios y, en la práctica, no hace falta CORS. Aun así la API lo tiene configurado y, en el envío por correo, comprueba la cabecera `Origin` contra una lista permitida.
+
+## 4. El precio lo decide el servidor, siempre
+
+Esta es la regla de negocio que más me importaba. La calculadora de Angular muestra el total mientras eliges, pero **ese número es solo para pintar**. Cuando se envía el presupuesto, el navegador manda **la selección** (pack, páginas, extras) junto con los datos de contacto, y el servidor lo vuelve a calcular. Si alguien manipula la petición para poner otro precio, no tiene efecto, porque el servidor no acepta ningún importe.
+
+El catálogo (precios, páginas incluidas de cada pack, IVA, validez) vive en un único archivo, `config/presupuesto.php`, y el frontend lo lee de la API. Cambiar un precio es editar ese archivo.
+
+<Figura src="/blog/laravel-vercel-presupuestador/precio.webp" alt="Diagrama: el navegador envía la selección, el servidor recalcula el presupuesto con el catálogo y el correo se construye con ese resultado; un importe manipulado en la petición no tiene efecto." ancho={1600} alto={667} pie="Lo único que viaja es la selección. El importe sale siempre del servidor." />
+
+Dos detalles del cálculo:
+
+- **Todo en céntimos enteros**, para evitar los errores de redondeo de los decimales. El IVA se redondea al céntimo más cercano con aritmética entera: `intdiv($subtotal * 21 + 50, 100)`.
+- **El número de presupuesto** tiene la forma `P-20261209-A3F2`. Sin base de datos no hay correlativo, así que lleva un sufijo aleatorio para que no se repita.
+
+El correo que recibo se arma con ese presupuesto recién calculado, nunca con importes que venga en la petición, y hay una prueba que lo comprueba.
+
+<Figura src="/proyectos/presupuestador/presupuesto-con-iva.webp" alt="Pantalla Tu presupuesto con el número P-20261021-91E1, la Web corporativa a 1.500,00 €, el IVA del 21 % y el total de 1.815,00 €, y los botones para descargar el PDF o pedirlo por correo." ancho={1440} alto={900} pie="El resultado en pantalla: desglose con IVA, número de presupuesto y validez de 30 días." />
+
+## 5. Enviar el correo sin base de datos ni colas
+
+El envío usa la API de Resend. Como no hay colas ni procesos en segundo plano, el correo se envía dentro de la propia petición, con un tiempo máximo de 15 segundos. Varias decisiones salieron de ahí:
+
+- **Si Resend falla**, la API responde 502 con un mensaje genérico y solo registra el código de estado, no el cuerpo, porque podría repetir datos personales del cliente.
+- **Sin clave**, responde 503 y la web lo explica y ofrece descargar el PDF.
+- **El PDF se genera en el navegador** (jsPDF, cargado solo al pedirlo) y, si se adjunta, el servidor comprueba que de verdad empiece por `%PDF` antes de enviarlo.
+- **La copia al cliente** está desactivada por defecto: con el remitente de pruebas de Resend solo se puede enviar al correo de la propia cuenta, así que hace falta un dominio verificado y activar una variable.
+
+## 6. Una barrera anti-spam con límites
+
+El envío tiene tres defensas: una casilla trampa que los bots rellenan, la comprobación de `Origin` y un límite de 5 envíos cada 10 minutos. Pero el límite tiene una pega que conviene decir: la caché es `array`, es decir, en memoria de cada instancia de la función. Eso significa que el contador solo es fiable dentro de una misma instancia, y Vercel puede atender peticiones con varias. No lo he medido, pero lo trato como una barrera floja, no como una garantía. Para algo más serio habría que guardar el contador fuera, en Redis o en una base de datos.
+
+## Lo que haría desde el principio
+
+- **Desplegar una ruta de prueba vacía antes de escribir nada**, y habría visto el 404 el primer día.
+- **Diseñar para solo lectura desde el principio**: nada de escribir en disco, nada de sesiones.
+- **Decidir qué dato confía el servidor del navegador** y ponerlo por escrito: aquí, solo la selección; el precio nunca.

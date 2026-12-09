@@ -29,8 +29,8 @@
       "description": "Eleven example websites for businesses (motor, shop, health, hospitality, beauty...), each with its own design, features and public code."
     },
     "ai": {
-      "title": "AI: assisted development and portfolio assistant",
-      "description": "How Mario Flores uses generative AI in development, plus an assistant to check whether he fits your job offer or ask about his profile."
+      "title": "AI Fit Check",
+      "description": "Check whether Mario Flores fits your job offer, or ask the AI assistant, which only uses what is published in this portfolio and says what is missing."
     }
   },
   "nav": {
@@ -45,7 +45,9 @@
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
     "examples": "Examples",
-    "ai": "AI"
+    "ai": "AI Fit Check",
+    "badge": "Full-Stack & Systems",
+    "available": "Available"
   },
   "language": {
     "label": "Language",
@@ -87,7 +89,7 @@
   },
   "contactForm": {
     "title": "Send me a message",
-    "name": "Name",
+    "name": "Your name or company",
     "email": "Your email",
     "message": "Message",
     "messagePlaceholder": "Tell me what you need…",
@@ -111,6 +113,18 @@
         "fallo": "The message could not be sent. Try again or write to me at {email}.",
         "red": "No connection. Check your network and try again."
       }
+    },
+    "topic": "What shall we talk about?",
+    "topics": {
+      "job": "Job opportunity / Recruiting",
+      "project": "Web project or freelance inquiry",
+      "question": "Technical question or networking"
+    },
+    "emailPlaceholder": "you@email.com",
+    "messagePlaceholders": {
+      "job": "Briefly tell me about the role and your team's tech stack…",
+      "project": "Briefly tell me about the project you have in mind…",
+      "question": "Tell me what you'd like to ask…"
     }
   },
   "palette": {
@@ -177,7 +191,7 @@
     "school": "school"
   },
   "projects": {
-    "intro": "Real projects, from backend to deployment.",
+    "intro": "Seven projects built from start to finish, from the database to deployment.",
     "viewProject": "View project",
     "status": {
       "produccion": "In production",
@@ -206,7 +220,71 @@
     "translationPending": "This project page has not been translated into this language yet.",
     "readInSpanish": "Read in Spanish",
     "back": "All projects",
-    "main": "Main project"
+    "main": "Main project",
+    "heading": "Projects and architecture",
+    "source": "Source code (GitHub)",
+    "liveDemo": "Live demo",
+    "caseStudy": "Read the case study",
+    "groups": {
+      "label": "Quick filters",
+      "python": "Python and Django",
+      "typescript": "TypeScript and frontend",
+      "php": "PHP and Laravel",
+      "ia": "Full-stack with AI"
+    },
+    "blocks": {
+      "architecture": "Architecture and decisions",
+      "challenge": "Technical challenge:"
+    },
+    "lab": {
+      "title": "UI lab: {n} industry websites",
+      "text": "{n} complete websites for fictional businesses (clinic, restaurant, gym and more), with the code on GitHub.",
+      "cta": "Explore the {n} example websites"
+    },
+    "cases": {
+      "pasanaku": {
+        "rol": "Full-stack PWA · REST API · Push notifications",
+        "contexto": "Runs rotating savings groups without touching the money: turns, contributions, late fees and alerts.",
+        "arquitectura": "Django REST Framework API with JWT authentication (SimpleJWT) and CSV and PDF history export (ReportLab). Vue 3 and TypeScript frontend, with Pinia state, Zod validation and a Workbox service worker.",
+        "reto": "Phone notifications with no paid provider."
+      },
+      "mi-jornada": {
+        "rol": "Time tracking · Serverless · Applied AI",
+        "contexto": "Logs your working days and works out hours and pay; AI turns sentences into records.",
+        "arquitectura": "REST API in Python and Django used by a Vue 3, Tailwind CSS and daisyUI interface. PostgreSQL on Supabase and serverless deployment on Vercel.",
+        "reto": "Moving it to serverless without exhausting database connections."
+      },
+      "sudokus": {
+        "rol": "Python algorithm engine · Saved games",
+        "contexto": "Sudoku with accounts, saved games and statistics per level.",
+        "arquitectura": "Monolithic Django app with PostgreSQL (Supabase): every move is validated on the server and the solution never reaches the browser. Lightweight Alpine.js and Tailwind CSS interface.",
+        "reto": "My own engine generates the boards and rates their difficulty."
+      },
+      "recetario": {
+        "rol": "Mobile-first full-stack · External APIs and AI",
+        "contexto": "Tells you what to cook with what you have and lists what is missing.",
+        "arquitectura": "Own Django REST Framework API connected to TheMealDB, which only exists in English, with a translation layer. Vue 3 and TypeScript frontend with Pinia and Vuetify, tested with pytest and Vitest.",
+        "reto": "Searching in Spanish over an English recipe catalogue."
+      },
+      "presupuestador": {
+        "rol": "Laravel and Angular · PDF quotes",
+        "contexto": "Prices a website instantly and downloads the quote as PDF.",
+        "arquitectura": "PHP 8 and Laravel API with no database, email through Resend and PHPUnit tests. Angular and TypeScript web app that builds the PDF in the browser with jsPDF, tested with Vitest.",
+        "reto": "The server decides the price, so it cannot be tampered with."
+      },
+      "agroclima-consultores": {
+        "rol": "Astro and Svelte · Headless CMS · Climate dashboard",
+        "contexto": "Website with a climate dashboard (simulated data) for a farming consultancy, built as a mock commission.",
+        "arquitectura": "Static pages with Astro, interactive components in Svelte and TypeScript, content in Sanity and contact requests stored in Supabase. The dashboard data is simulated.",
+        "reto": "Charts and a map without losing performance."
+      },
+      "nimbo": {
+        "rol": "Reactive frontend · Weather data",
+        "contexto": "Weather anywhere, with colours that follow the sky.",
+        "arquitectura": "SvelteKit and TypeScript on Vite. The server queries Open-Meteo, which needs no key, and the CDN keeps each response for 10 minutes. Vitest tests.",
+        "reto": "Showing the local time of the place searched, not the visitor's."
+      }
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -226,20 +304,8 @@
     "title": "From the cable to the browser.",
     "heroLine1": "From the cable",
     "heroLine2": "to the browser.",
-    "subtitle": "Full Stack developer specialised in Python, Django and JavaScript.",
-    "subtitleDetail": "I build complete web applications, REST APIs and generative AI integrations, from the database to production deployment.",
-    "specTitle": "What I specialise in.",
-    "specBackend": "Backend",
-    "specFrontend": "Frontend",
-    "specData": "Databases",
-    "specInfra": "Infrastructure",
-    "specAI": "Generative AI",
-    "specNetworks": "Networking",
-    "specSystems": "Systems",
-    "expTitle": "Professional experience.",
-    "expLink": "See the full background",
-    "prodTitle": "Applications in production.",
-    "prodText": "Complete web applications, built and published end to end.",
+    "prodTitle": "Production projects",
+    "prodText": "End-to-end architectures designed, built and deployed to production.",
     "panelTitle": "What each project uses",
     "panelHint": "Pick a project, or hover a technology to see who uses it. Click a technology to filter the projects.",
     "panelRegion": "Technologies each project uses",
@@ -250,7 +316,7 @@
     "conTitle": "Console",
     "conOut": "Console output",
     "conPlaceholder": "type help…",
-    "conGreeting": "Hi, I'm Mario. This console answers with the data on this site.",
+    "conGreeting": "Hi, I'm Mario. Type a command or click below to explore my stack, projects or technical fit.",
     "conHelp": "Commands: {lista}",
     "conUnknown": "Unknown command «{cmd}». Type {ayuda}.",
     "conNeedTech": "Name a technology, for example: {ejemplo}",
@@ -263,46 +329,57 @@
       "projects": "projects",
       "stack": "stack",
       "use": "use",
-      "path": "path",
+      "path": "experience",
       "contact": "contact",
       "cv": "cv",
-      "clear": "clear"
+      "clear": "clear",
+      "fit": "fit"
     },
     "ctaProjects": "View projects",
-    "ctaContact": "Get in touch",
-    "allProjects": "All projects",
-    "diagram": {
-      "frontend": "Frontend",
-      "backend": "Backend & APIs",
-      "database": "Database",
-      "deploy": "Deployment",
-      "systems": "Systems & users",
-      "main": "Full-stack development · main profile",
-      "plus": "Systems & support · complement",
-      "label": "From frontend to systems: full-stack development is the main profile and systems the complement."
-    },
-    "techLink": "See all and where I use them",
-    "contactTitle": "Looking for a full stack developer with Django?",
+    "allProjects": "See all {n} projects",
+    "contactTitle": "Shall we talk about your team or project?",
     "contactEmail": "Send a message",
-    "ctaAsk": "Do I fit your job offer? Check with AI",
-    "examplesTitle": "Eleven websites for businesses, each with its own design and a useful feature.",
-    "examplesText": "Dealership, shop, clinic, restaurant, hair salon, gym... Demos with fictional data and public code.",
-    "examplesCta": "See the 11 example sites",
-    "specApis": "REST APIs",
-    "specVue": "Vue 3",
-    "specWinServer": "Windows Server",
-    "specAD": "Active Directory",
-    "specLlm": "LLM APIs",
-    "metricApps": "applications in production",
-    "metricTests": "automated tests",
-    "metricSudokus": "sudokus generated by my engine",
-    "metricLighthouse": "mobile Lighthouse score (AgroClima)",
-    "aiTitle": "Do I fit your offer?",
-    "aiText": "Paste the job ad and an AI compares it with what this portfolio publishes. It also tells you what I don't have.",
-    "aiCta": "Try it with a sample offer",
-    "aiOwn": "Paste my offer",
-    "aiSample": "Sample offer",
-    "contactText": "Tell me about the role or the project through the contact form."
+    "aiTitle": "Do I fit your open role? Check it",
+    "aiText": "Paste your job description or ask my AI assistant directly. It is set up to answer only from what is published about my projects and education, without making up experience. Like any AI, it can be wrong.",
+    "aiCta": "Run the AI fit check",
+    "kicker": "Full-Stack Developer · Systems Background · Barcelona / Remote",
+    "intro": "I design and deploy end-to-end web applications, from API architecture and databases to user interfaces, backed by a solid foundation in systems and networking. Specialised in Python (Django) and TypeScript (Vue / Svelte), I am looking to join an engineering team where I can take ownership from start to finish.",
+    "conFit": "Do I fit your offer? Check it here.",
+    "challenge": "Technical challenge:",
+    "allExamples": "See the {n} example websites",
+    "stack": {
+      "title": "Tech stack and tooling",
+      "text": "No percentage bars: select any technology to see the real projects where I have used it.",
+      "hint": "Pick a technology.",
+      "used": "{tecnologia} is used by:",
+      "none": "No public project yet.",
+      "backend": "Backend and APIs",
+      "frontend": "Frontend",
+      "data": "Data and testing",
+      "infra": "Infrastructure and DevOps"
+    },
+    "why": {
+      "title": "Why “From the wire to the browser”",
+      "text": "Understanding the infrastructure the code runs on makes the difference when debugging and deploying.",
+      "devTitle": "Full-Stack engineering (main profile)",
+      "dev": [
+        "Robust REST API design, secure authentication and relational database modelling.",
+        "Reactive, accessible and typed interfaces with a focus on performance and mobile experience.",
+        "Automated testing (unit and integration) and integration of external services and AI."
+      ],
+      "sysTitle": "Systems, networking and support (ASIR background)",
+      "sys": [
+        "Linux and Windows administration, web server and container setup.",
+        "Troubleshooting network, DNS, SSL certificate, CORS and latency issues in production.",
+        "An end-user mindset and clear documentation, learned in technical support."
+      ],
+      "link": "See education and experience in About"
+    },
+    "blogTitle": "Engineering and deployment notes",
+    "blogText": "Real bugs, migrations and technical decisions documented step by step.",
+    "blogAll": "Read all articles",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied"
   },
   "ui": {
     "screenshotPending": "Screenshot pending · will be taken with demo data",
@@ -315,22 +392,55 @@
     "status": "Status"
   },
   "about": {
-    "intro": "About",
-    "lookingFor": "What I'm looking for",
-    "development": "Full-stack development",
-    "education": "Education",
-    "systems": "Systems, networking & support",
-    "projectsLink": "See the projects that show it",
-    "experience": "Experience",
-    "certifications": "Certifications",
-    "skills": "How I work",
-    "languages": "Languages",
+    "kicker": "Technical profile · Barcelona / Remote",
+    "heading": "Full-stack developer with a systems mindset",
     "bio": [
-      "I am a Full Stack developer specialised in Python, Django and JavaScript.",
-      "My career started in systems, technical support and networking, and later moved towards building complete web applications.",
-      "My ASIR and DAW training lets me understand both the infrastructure and the software, working comfortably from servers and databases to APIs and the frontend.",
-      "I currently focus on modern web application development and on integrating generative AI to improve products and automate processes."
-    ]
+      "I am Mario Flores. I build complete web applications, from the database to the interface, and I ship them.",
+      "I started in systems, networking and support (ASIR), so I know where to look when a deployment fails."
+    ],
+    "howTitle": "How I work",
+    "how": [
+      {
+        "titulo": "End to end",
+        "texto": "I design each API with the screen that will use it and its deployment in mind."
+      },
+      {
+        "titulo": "Tested and documented",
+        "texto": "Automated tests with pytest, Vitest and PHPUnit, and real mistakes written up on the blog."
+      },
+      {
+        "titulo": "Pragmatic",
+        "texto": "My base is Python and Vue; I have used Laravel, Angular, SvelteKit and Astro when they fitted."
+      }
+    ],
+    "pathTitle": "Background and education",
+    "experience": "Experience",
+    "education": "Education",
+    "certifications": "Certifications",
+    "languages": "Languages",
+    "skillsTitle": "Technical capabilities",
+    "capabilities": [
+      {
+        "titulo": "Backend and APIs",
+        "texto": "REST APIs, JWT and session authentication, relational databases and PDF export."
+      },
+      {
+        "titulo": "Frontend",
+        "texto": "Single-page and installable (PWA) apps with TypeScript, responsive and accessible."
+      },
+      {
+        "titulo": "Deployment",
+        "texto": "Vercel and Supabase, Docker for development, GitHub Actions and secrets management."
+      },
+      {
+        "titulo": "Systems and networking",
+        "texto": "Linux and Windows, network services, troubleshooting and user support."
+      }
+    ],
+    "closingTitle": "Want to see how I fit into your team?",
+    "closingText": "I am looking for web development roles; also systems and support, and freelance projects.",
+    "closingFit": "Check the fit with AI",
+    "closingContact": "Get in touch"
   },
   "technologies": {
     "mapTitle": "Map of projects and technologies",
@@ -341,18 +451,24 @@
     "usedIn": "Where I use it"
   },
   "contact": {
-    "intro": "For job offers, freelance projects or any question, write to me with the form or by email.",
+    "intro": "Open to Full-Stack or Backend Developer roles in engineering teams, and to custom web projects and collaborations. I reply myself, with no middlemen.",
     "emailButton": "Send an email",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "cv": "CV",
+    "cv": "Resume",
     "location": "Location",
-    "showEmail": "Show email"
+    "showEmail": "Show email",
+    "kicker": "Availability · Barcelona / Remote",
+    "heading": "Let's talk",
+    "direct": "Direct channels",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "profiles": "Profiles",
+    "locationNote": "Barcelona (CET). I work remotely or hybrid, and on site in Barcelona."
   },
   "blog": {
-    "intro": "Articles on how my projects were built, technical decisions, systems, deployment and what I keep learning.",
-    "featured": "Featured",
+    "intro": "Migrations, deployment errors and architecture decisions from my production projects: what broke, why, and how I fixed it.",
     "recent": "Recent",
     "tags": "Tags",
     "categories": "Categories",
@@ -380,11 +496,28 @@
       "despliegue": "Deployment",
       "ia": "Applied AI"
     },
-    "tagDescription": "Articles by Mario Flores tagged “{etiqueta}”: web development, systems and deployment, drawn from the projects he has published."
+    "tagDescription": "Articles by Mario Flores tagged “{etiqueta}”: web development, systems and deployment, drawn from the projects he has published.",
+    "kicker": "Engineering log · Deployment, architecture and AI",
+    "heading": "Engineering notes and real-world debugging",
+    "all": "All",
+    "groups": {
+      "infra": "Deployment and infrastructure",
+      "backend": "Backend and architecture",
+      "ia": "Applied AI"
+    },
+    "cta": {
+      "title": "Want to see this code running?",
+      "project": "This article comes from the real development of {proyecto}. See the project or write to me if you have questions.",
+      "site": "This article is about the very website you are on. Try the assistant, read the code, or write to me if you have questions.",
+      "viewProject": "View project",
+      "tryAssistant": "Try the assistant",
+      "code": "Code on GitHub",
+      "contact": "Get in touch"
+    }
   },
   "ai": {
-    "intro": "Two quick ways to get to know my profile: compare your job offer with my experience, or ask anything you like. The AI only uses what is published in this portfolio, and it will also tell you what I don't have.",
-    "privacy": "What you type is sent to the Gemini API (Google) to generate the answer and is not stored on this site. Don't include personal data. The AI can make mistakes: if in doubt, email me.",
+    "intro": "Paste your job offer or ask about my stack, projects or experience. The assistant only uses what is published in this portfolio and will tell you what I don't have. Like any AI, it can be wrong.",
+    "privacy": "What you type is sent to the Gemini API (Google) to generate the answer and is not stored on this site. Don't include personal data.",
     "privacyLink": "More details in the privacy policy.",
     "fit": {
       "section": "Do I fit your offer?",
@@ -417,9 +550,9 @@
       "title": "Ask anything.",
       "text": "Experience, education, technologies, projects or what he's looking for: the AI answers with what is published here.",
       "empty": "Try one of these questions or write your own:",
-      "suggestion1": "What experience does he have with Django?",
-      "suggestion2": "Which project best shows his full-stack work?",
-      "suggestion3": "What is he looking for in his next job?",
+      "suggestion1": "What real experience does Mario have with Python, Django and APIs?",
+      "suggestion2": "How does a systems background (ASIR) help a development team?",
+      "suggestion3": "Which technologies are missing from the experience?",
       "conversation": "Conversation with the AI",
       "you": "You",
       "assistant": "AI",
@@ -438,18 +571,22 @@
       "demasiadas": "You've sent a lot of requests in a row. Wait a few minutes and try again.",
       "datos": "The text isn't valid. Check that it isn't too short or too long.",
       "red": "No connection. Check your network and try again."
-    }
+    },
+    "kicker": "Recruiting assistant · Based on real data",
+    "heading": "Check my technical fit in seconds",
+    "built": "How is this assistant built? I explain it on the blog.",
+    "builtLink": "Read how it is built"
   },
   "examples": {
-    "intro": "Eleven websites for different kinds of business, each with its own design and a useful feature (search, booking, calculator, ordering...). They are demos with fictional data, ready to plug into a content management system.",
+    "intro": "Eleven complete websites, designed and built from scratch for different industries. Each has its own visual identity, a mobile-friendly design, a useful client-facing feature (bookings, calculators, catalogues or filters) and public code on GitHub.",
     "note": "The businesses do not exist: these are examples to show what is possible. No cookies and no external services.",
     "sector": "Sector",
     "all": "All",
     "count": "{n} of {total} sites",
     "clear": "Clear filter",
     "noResults": "No site matches that filter.",
-    "visit": "Visit site",
-    "code": "Code",
+    "visit": "View demo",
+    "code": "Code on GitHub",
     "page": "Page {n} of {total}",
     "prev": "Previous",
     "next": "Next",
@@ -468,11 +605,17 @@
       "inmobiliaria": "Real estate",
       "servicios": "Services"
     },
-    "teaser": "Looking for website examples for businesses?",
-    "teaserLink": "See the 11 example sites"
+    "kicker": "Frontend lab · 11 industry demos",
+    "heading": "Interfaces and utilities for real businesses",
+    "cta": {
+      "title": "Looking for a custom website or want to see backend architecture?",
+      "text": "If you need a professional website for your business, get an instant estimate with my quote calculator. If you're a technical recruiter, look at my full-stack applications with APIs and databases.",
+      "budget": "Calculate a web quote",
+      "apps": "See full-stack applications"
+    }
   },
   "devai": {
-    "title": "AI applied to development",
+    "title": "AI in how I work",
     "intro": "I use generative AI tools to speed up development, automate processes and build more useful experiences for users.",
     "toolsTitle": "Tools",
     "tools": [
@@ -493,7 +636,6 @@
     "case1Text": "Natural-language interpretation to generate structured work-hour records.",
     "case1Link": "See the project",
     "case2Title": "Everyday development",
-    "case2Text": "Using Claude Code, Gemini and GitHub Copilot to speed up development, refactoring and solving complex problems.",
-    "assistantTitle": "Portfolio assistant"
+    "case2Text": "Using Claude Code, Gemini and GitHub Copilot to speed up development, refactoring and solving complex problems."
   }
 }

@@ -1,7 +1,7 @@
 ---
 borrador: false
 titulo: Una IA que solo dice la verdad sobre mi perfil
-resumen: Añadí al portfolio una IA que compara ofertas de empleo con mi experiencia y responde preguntas sobre mi perfil, sin inventar nada que no esté publicado.
+resumen: "Una IA en el portfolio que compara ofertas con mi experiencia y responde sobre mi perfil sin inventar nada que no esté publicado."
 fecha: 2026-09-25
 categoria: ia
 etiquetas: [gemini, nextjs, seguridad]
@@ -10,6 +10,8 @@ proyectos: []
 ---
 
 Un reclutador que abre mi portfolio tiene que leer varias fichas de proyecto para saber si encajo en su oferta. Quería ahorrarle ese trabajo sin caer en lo que hacen muchos chatbots de "sobre mí": una IA que exagera lo que sabe y no dice lo que no tengo. Así que añadí dos funciones a [/ask](/es/ask): **¿Encajo en tu oferta?**, que compara un anuncio de empleo con mi perfil, y **Pregúntale a mi portfolio**, un chat corto sobre mi experiencia.
+
+<Figura src="/blog/ia-portfolio/flujo.webp" alt="Diagrama de cinco pasos: la petición pasa por las barreras del servidor, se combina con la fuente única de contenido publicado, se envía a Gemini con modelos de reserva y vuelve como JSON validado." ancho={1600} alto={698} pie="Lo que pasa entre tu petición y la respuesta." />
 
 ## Que no pueda inventar
 
