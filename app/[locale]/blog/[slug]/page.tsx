@@ -6,11 +6,12 @@ import IndiceLateral from "@/components/blog/IndiceLateral";
 import { fechaLocal } from "@/components/blog/TarjetaArticulo";
 import JsonLd, { migas } from "@/components/JsonLd";
 import Pendiente from "@/components/Pendiente";
+import Boton from "@/components/ui/Boton";
 import TarjetaProyecto from "@/components/proyectos/TarjetaProyecto";
 import { Link } from "@/i18n/navigation";
 import { routing, type Idioma } from "@/i18n/routing";
 import type { IdiomaContenido } from "@/lib/contenido/esquemas";
-import { listarArticulos, obtenerProyecto, textoArticulo } from "@/lib/contenido/leer";
+import { listarArticulos, obtenerPerfil, obtenerProyecto, textoArticulo } from "@/lib/contenido/leer";
 import { Mdx, extraerIndice } from "@/lib/contenido/mdx";
 import { NOMBRE, SITE_URL, imagenCompartir, urlAbsoluta } from "@/lib/sitio";
 import { recortar } from "@/lib/sitio";
@@ -72,6 +73,10 @@ export default async function PaginaArticulo({ params }: PageProps<"/[locale]/bl
   const indice = extraerIndice(texto.cuerpo);
   const tArticulo = await getTranslations("article");
   const relacionados = d.proyectos.map((p) => obtenerProyecto(p)!).filter(Boolean);
+  // La caja final remite al primer proyecto del artículo; si no tiene, a esta misma web
+  const proyecto = relacionados[0] ?? null;
+  const tituloProyecto = proyecto ? (proyecto.textos[idioma] ?? proyecto.textos.es)!.datos.titulo : "";
+  const repositorioWeb = `${obtenerPerfil().contacto.github ?? ""}/mfloresr.github.io`;
   const fecha = (iso: string) => formato.dateTime(fechaLocal(iso), { dateStyle: "long" });
 
   const url = urlAbsoluta(idioma, `/blog/${slug}`);
@@ -155,6 +160,39 @@ export default async function PaginaArticulo({ params }: PageProps<"/[locale]/bl
           <Mdx fuente={texto.cuerpo} />
         </div>
       </div>
+
+      <aside aria-labelledby="t-cierre" className="flex max-w-3xl flex-col gap-4 rounded-2xl bg-chip p-6 sm:p-8">
+        <h2 id="t-cierre" className="text-[22px] font-semibold">
+          {t("cta.title")}
+        </h2>
+        <p className="text-left text-[17px] leading-relaxed">{proyecto ? t("cta.project", { proyecto: tituloProyecto }) : t("cta.site")}</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          {proyecto ? (
+            <>
+              <Boton href={`/projects/${proyecto.slug}`} flecha>
+                {t("cta.viewProject")}
+              </Boton>
+              {proyecto.datos.repositorio && (
+                <Boton href={proyecto.datos.repositorio} variante="secundario" externo>
+                  {t("cta.code")}
+                </Boton>
+              )}
+            </>
+          ) : (
+            <>
+              <Boton href="/ai" flecha>
+                {t("cta.tryAssistant")}
+              </Boton>
+              <Boton href={repositorioWeb} variante="secundario" externo>
+                {t("cta.code")}
+              </Boton>
+            </>
+          )}
+          <Boton href="/contact" variante="secundario">
+            {t("cta.contact")}
+          </Boton>
+        </div>
+      </aside>
 
       {relacionados.length > 0 && (
         <section aria-labelledby="t-relacionados" className="flex flex-col gap-4 border-t border-linea pt-10">

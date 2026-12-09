@@ -448,8 +448,7 @@
     "showEmail": "Mostrar email"
   },
   "blog": {
-    "intro": "Artículos sobre el desarrollo de mis proyectos, decisiones técnicas, sistemas, despliegue y lo que voy aprendiendo.",
-    "featured": "Destacados",
+    "intro": "Migraciones, errores de despliegue y decisiones de arquitectura de mis proyectos en producción: lo que falló, por qué y cómo lo arreglé.",
     "recent": "Recientes",
     "tags": "Etiquetas",
     "categories": "Categorías",
@@ -477,7 +476,24 @@
       "despliegue": "Despliegue",
       "ia": "IA aplicada"
     },
-    "tagDescription": "Artículos de Mario Flores con la etiqueta «{etiqueta}»: desarrollo web, sistemas y despliegue contados a partir de sus proyectos publicados."
+    "tagDescription": "Artículos de Mario Flores con la etiqueta «{etiqueta}»: desarrollo web, sistemas y despliegue contados a partir de sus proyectos publicados.",
+    "kicker": "Bitácora técnica · Despliegue, arquitectura e IA",
+    "heading": "Notas de ingeniería y problemas reales",
+    "all": "Todos",
+    "groups": {
+      "infra": "Despliegue e infraestructura",
+      "backend": "Backend y arquitectura",
+      "ia": "IA aplicada"
+    },
+    "cta": {
+      "title": "¿Quieres ver este código en funcionamiento?",
+      "project": "Este artículo sale del desarrollo real de {proyecto}. Prueba el proyecto, revisa el código o escríbeme si tienes dudas.",
+      "site": "Este artículo trata de la propia web que estás viendo. Prueba el asistente, revisa el código o escríbeme si tienes dudas.",
+      "viewProject": "Ver proyecto",
+      "tryAssistant": "Probar el asistente",
+      "code": "Código en GitHub",
+      "contact": "Contactar"
+    }
   },
   "ai": {
     "intro": "Pega tu oferta o pregunta por mi stack, mis proyectos o mi experiencia. El asistente solo usa lo publicado en este portfolio y te dirá lo que no tengo. Como toda IA, puede equivocarse.",

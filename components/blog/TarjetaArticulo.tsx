@@ -20,11 +20,11 @@ export default async function TarjetaArticulo({ entrada, idioma }: { entrada: En
   return (
     <article className="flex h-full flex-col gap-3 rounded-2xl border border-linea bg-superficie p-5 sm:p-6">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-tenue">
+        <span className="font-semibold text-acento">{t(`categoryNames.${d.categoria}`)}</span>
+        <span aria-hidden="true">·</span>
         <time dateTime={d.fecha}>{formato.dateTime(fechaLocal(d.fecha), { dateStyle: "medium" })}</time>
         <span aria-hidden="true">·</span>
         <span>{t("readingTime", { minutos: texto.minutos })}</span>
-        <span aria-hidden="true">·</span>
-        <span className="text-acento">{t(`categoryNames.${d.categoria}`)}</span>
         {!traducido && (
           <span className="rounded bg-chip px-1.5 py-0.5 text-texto">{t("onlyIn", { idioma: t(`languages.${idiomaTexto}`) })}</span>
         )}
@@ -35,7 +35,16 @@ export default async function TarjetaArticulo({ entrada, idioma }: { entrada: En
           {d.titulo}
         </Link>
       </h3>
-      <p className="text-[15px] leading-relaxed text-tenue">{d.resumen}</p>
+      <p className="text-left text-[15px] leading-relaxed text-tenue">{d.resumen}</p>
+      {d.etiquetas.length > 0 && (
+        <ul aria-label={t("tags")} className="flex flex-wrap gap-1.5">
+          {d.etiquetas.slice(0, 4).map((e) => (
+            <li key={e} className="rounded-md bg-chip px-2 py-0.5 font-mono text-xs text-tenue">
+              #{e}
+            </li>
+          ))}
+        </ul>
+      )}
       <Link href={`/blog/${entrada.slug}`} className="mt-auto inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
         {t("readArticle")}
         <span className="sr-only">: {d.titulo}</span>

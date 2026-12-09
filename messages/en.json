@@ -448,8 +448,7 @@
     "showEmail": "Show email"
   },
   "blog": {
-    "intro": "Articles on how my projects were built, technical decisions, systems, deployment and what I keep learning.",
-    "featured": "Featured",
+    "intro": "Migrations, deployment errors and architecture decisions from my production projects: what broke, why, and how I fixed it.",
     "recent": "Recent",
     "tags": "Tags",
     "categories": "Categories",
@@ -477,7 +476,24 @@
       "despliegue": "Deployment",
       "ia": "Applied AI"
     },
-    "tagDescription": "Articles by Mario Flores tagged “{etiqueta}”: web development, systems and deployment, drawn from the projects he has published."
+    "tagDescription": "Articles by Mario Flores tagged “{etiqueta}”: web development, systems and deployment, drawn from the projects he has published.",
+    "kicker": "Engineering log · Deployment, architecture and AI",
+    "heading": "Engineering notes and real-world debugging",
+    "all": "All",
+    "groups": {
+      "infra": "Deployment and infrastructure",
+      "backend": "Backend and architecture",
+      "ia": "Applied AI"
+    },
+    "cta": {
+      "title": "Want to see this code running?",
+      "project": "This article comes from the real development of {proyecto}. Try the project, read the code, or write to me if you have questions.",
+      "site": "This article is about the very website you are on. Try the assistant, read the code, or write to me if you have questions.",
+      "viewProject": "View project",
+      "tryAssistant": "Try the assistant",
+      "code": "Code on GitHub",
+      "contact": "Get in touch"
+    }
   },
   "ai": {
     "intro": "Paste your job offer or ask about my stack, projects or experience. The assistant only uses what is published in this portfolio and will tell you what I don't have. Like any AI, it can be wrong.",
