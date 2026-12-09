@@ -111,7 +111,7 @@ function datosDelCV(): string {
       const proyectos = e.proyectos?.length ? ` Proyectos: ${e.proyectos.map((p) => p.nombre + (p.nota ? ` (${p.nota})` : "")).join(", ")}.` : "";
       lineas.push(`- ${e.puesto} · ${e.empresa}${tipo} · ${e.fechas}${e.lugar ? ` · ${e.lugar}` : ""}.${e.intro ? ` ${e.intro}` : ""}${proyectos}`);
     }
-    lineas.push("Nota: las experiencias marcadas como «Prácticas» fueron prácticas formativas, no contratos laborales.");
+    lineas.push("Nota: las experiencias marcadas como «Prácticas profesionales» fueron prácticas formativas, no contratos laborales.");
     for (const h of cv.habilidades) lineas.push(`- Habilidades de ${h.grupo}: ${h.items.join(", ")}`);
     if (cv.otros?.length) lineas.push(`- Otros: ${cv.otros.join(", ")}`);
     return lineas.join("\n");
