@@ -55,6 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
       description: recortar(texto.datos.resumen),
       url: urlAbsoluta(idioma, ruta),
       publishedTime: texto.datos.fecha,
+      locale: idiomaTexto === "es" ? "es_ES" : "en_GB",
       alternateLocale: idiomasTexto.filter((i) => i !== idioma).map((i) => (i === "es" ? "es_ES" : "en_GB")),
       images: imagen.openGraph,
       ...(texto.datos.actualizado && { modifiedTime: texto.datos.actualizado }),
