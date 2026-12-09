@@ -29,8 +29,8 @@
       "description": "Once webs de ejemplo para negocios (motor, tienda, salud, hostelería, belleza...), cada una con su diseño, funciones propias y código público."
     },
     "ai": {
-      "title": "IA: desarrollo asistido y asistente del portfolio",
-      "description": "Cómo usa Mario Flores la IA generativa al desarrollar, y un asistente para comprobar si encaja en tu oferta o preguntar por su perfil."
+      "title": "Validar con IA",
+      "description": "Comprueba si Mario Flores encaja en tu oferta o pregunta a su asistente de IA, que solo usa lo publicado en este portfolio y dice lo que no tiene."
     }
   },
   "nav": {
@@ -480,8 +480,8 @@
     "tagDescription": "Artículos de Mario Flores con la etiqueta «{etiqueta}»: desarrollo web, sistemas y despliegue contados a partir de sus proyectos publicados."
   },
   "ai": {
-    "intro": "Dos formas rápidas de conocer mi perfil: compara tu oferta de empleo con mi experiencia o pregunta lo que quieras. La IA solo usa lo que está publicado en este portfolio y también te dirá lo que no tengo.",
-    "privacy": "Lo que escribes se envía a la API de Gemini (Google) para generar la respuesta y no se guarda en esta web. No incluyas datos personales. La IA puede equivocarse: ante cualquier duda, escríbeme.",
+    "intro": "Pega tu oferta o pregunta por mi stack, mis proyectos o mi experiencia. El asistente solo usa lo publicado en este portfolio y te dirá lo que no tengo. Como toda IA, puede equivocarse.",
+    "privacy": "Lo que escribes se envía a la API de Gemini (Google) para generar la respuesta y no se guarda en esta web. No incluyas datos personales.",
     "privacyLink": "Más información en la política de privacidad.",
     "fit": {
       "section": "¿Encajo en tu oferta?",
@@ -514,9 +514,9 @@
       "title": "Pregunta lo que quieras.",
       "text": "Experiencia, formación, tecnologías, proyectos o qué busca: la IA responde con lo que hay publicado aquí.",
       "empty": "Prueba con alguna de estas preguntas o escribe la tuya:",
-      "suggestion1": "¿Qué experiencia tiene con Django?",
-      "suggestion2": "¿Qué proyecto demuestra mejor su trabajo full-stack?",
-      "suggestion3": "¿Qué busca en su próximo empleo?",
+      "suggestion1": "¿Qué experiencia real tiene Mario con Python, Django y APIs?",
+      "suggestion2": "¿Cómo aporta su formación en sistemas (ASIR) en un equipo de desarrollo?",
+      "suggestion3": "¿Qué tecnologías no aparecen en su experiencia?",
       "conversation": "Conversación con la IA",
       "you": "Tú",
       "assistant": "IA",
@@ -535,7 +535,11 @@
       "demasiadas": "Has hecho muchas consultas seguidas. Espera unos minutos y vuelve a probar.",
       "datos": "El texto no es válido. Revisa que no sea demasiado corto ni demasiado largo.",
       "red": "No hay conexión. Comprueba tu red y vuelve a probar."
-    }
+    },
+    "kicker": "Asistente de selección · Basado en datos reales",
+    "heading": "Comprueba mi encaje técnico en segundos",
+    "built": "¿Cómo está hecho este asistente? Lo cuento en el blog.",
+    "builtLink": "Leer cómo está construido"
   },
   "examples": {
     "intro": "Once webs para distintos tipos de negocio, cada una con su propio diseño y una función útil (buscador, cita, calculadora, pedido...). Son demostraciones con datos ficticios, listas para conectar a un gestor de contenidos.",
@@ -567,7 +571,7 @@
     }
   },
   "devai": {
-    "title": "IA aplicada al desarrollo",
+    "title": "IA en mi forma de trabajar",
     "intro": "Utilizo herramientas de IA generativa para acelerar el desarrollo, automatizar procesos y crear experiencias más útiles para los usuarios.",
     "toolsTitle": "Herramientas",
     "tools": [
@@ -588,7 +592,6 @@
     "case1Text": "Interpretación de lenguaje natural para generar registros laborales estructurados.",
     "case1Link": "Ver el proyecto",
     "case2Title": "Desarrollo diario",
-    "case2Text": "Uso de Claude Code, Gemini y GitHub Copilot para acelerar el desarrollo, la refactorización y la resolución de problemas complejos.",
-    "assistantTitle": "Asistente del portfolio"
+    "case2Text": "Uso de Claude Code, Gemini y GitHub Copilot para acelerar el desarrollo, la refactorización y la resolución de problemas complejos."
   }
 }
