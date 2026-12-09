@@ -184,7 +184,12 @@ export default function ListaFiltrable({
               )}
               <article className="flex flex-col gap-3.5">
                 <span className="text-[13px] text-tenue">
-                  {p.estado} · {p.anio}
+                  <span className={`inline-flex items-center gap-1.5 ${p.estadoClave === "produccion" ? "font-semibold text-vivo" : ""}`}>
+                    {p.estadoClave === "produccion" && <span aria-hidden="true" className="size-2 rounded-full bg-vivo" />}
+                    {p.estado}
+                  </span>
+                  {" · "}
+                  {p.anio}
                 </span>
                 <h2 className="text-3xl font-semibold tracking-tight sm:text-[34px]">
                   <Link href={href} className="hover:text-acento">

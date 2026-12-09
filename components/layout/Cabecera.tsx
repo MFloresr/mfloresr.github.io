@@ -13,12 +13,12 @@ export default async function Cabecera() {
   const perfil = obtenerPerfil();
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-cable bg-barra text-sobre-barra shadow-[0_6px_28px_-10px_var(--brillo)]">
+    <header className="sticky top-0 z-40 border-b border-cable/40 bg-barra text-sobre-barra shadow-[0_6px_28px_-10px_var(--brillo)]">
       <div className="contenedor flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 md:min-h-19">
         <Link href="/" className="flex min-h-11 flex-col justify-center gap-0.5">
           <span className="font-display text-sm font-bold tracking-wide whitespace-nowrap sm:text-base">{perfil.nombre}</span>
           <span className="hidden items-center gap-1.5 text-xs opacity-80 sm:flex">
-            <span aria-hidden="true" className="size-2 rounded-full bg-cable-relleno" />
+            <span aria-hidden="true" className="size-2 rounded-full bg-[#22c55e]" />
             {t("badge")}
           </span>
         </Link>

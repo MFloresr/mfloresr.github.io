@@ -121,7 +121,12 @@ export default async function Inicio() {
                     <article className="flex h-full flex-col gap-3.5 rounded-2xl border border-linea bg-superficie p-4">
                       <Captura slug={slug} captura={capturasEnIdioma(p.datos, idioma)[0]} className="h-44" sizes="(min-width: 1024px) 33vw, 100vw" />
                       <span className="text-[13px] text-tenue">
-                        {tp(`status.${p.datos.estado}`)} · {p.datos.anio}
+                        <span className={`inline-flex items-center gap-1.5 ${p.datos.estado === "produccion" ? "font-semibold text-vivo" : ""}`}>
+                          {p.datos.estado === "produccion" && <span aria-hidden="true" className="size-2 rounded-full bg-vivo" />}
+                          {tp(`status.${p.datos.estado}`)}
+                        </span>
+                        {" · "}
+                        {p.datos.anio}
                       </span>
                       <h3 className="text-[22px] font-semibold tracking-tight">{titulo(p)}</h3>
                       <p className="text-left text-[15px] leading-relaxed text-tenue">{tp(`cases.${slug}.contexto`)}</p>
