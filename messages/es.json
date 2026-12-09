@@ -487,7 +487,7 @@
     },
     "cta": {
       "title": "¿Quieres ver este código en funcionamiento?",
-      "project": "Este artículo sale del desarrollo real de {proyecto}. Prueba el proyecto, revisa el código o escríbeme si tienes dudas.",
+      "project": "Este artículo sale del desarrollo real de {proyecto}. Mira el proyecto o escríbeme si tienes dudas.",
       "site": "Este artículo trata de la propia web que estás viendo. Prueba el asistente, revisa el código o escríbeme si tienes dudas.",
       "viewProject": "Ver proyecto",
       "tryAssistant": "Probar el asistente",

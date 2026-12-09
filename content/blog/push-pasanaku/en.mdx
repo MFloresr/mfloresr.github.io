@@ -1,0 +1,94 @@
+---
+borrador: false
+titulo: "Free push notifications in a Django PWA: what broke when sending them"
+resumen: "Phone reminders with no paid provider in Pasanaku: VAPID keys, a TTL that Windows requires and a daily job that never duplicates alerts."
+fecha: 2026-12-09
+categoria: desarrollo
+etiquetas: [django, pwa, web-push, github-actions]
+destacado: false
+proyectos: [pasanaku]
+---
+
+[Pasanaku](/en/projects/pasanaku) is an app to run a pasanaku, a rotating savings group where everyone pays in an amount each round and a different person collects each time. The practical problem is that someone forgets to pay. I wanted the app to remind people on their phone without paying for a messaging service and without asking for a phone number.
+
+The answer is **Web Push**: the phone's own browser subscribes to a notification service (Google's, Mozilla's or Apple's, depending on the browser) and my server sends alerts through it. No provider account, no cost. Django backend, Vue frontend turned into a PWA. Here is what I had to solve to make it work for real.
+
+## 1. A server that identifies itself with a key pair
+
+Every subscription is tied to the server's public key, and every send is signed with the private one (the standard is called VAPID). I wrote a Django command that generates the pair, so I don't depend on outside tools:
+
+```python
+key = ec.generate_private_key(ec.SECP256R1())
+private = b64url(key.private_numbers().private_value.to_bytes(32, "big"))
+public = b64url(key.public_key().public_bytes(
+    serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint))
+```
+
+The private key lives only in environment variables, never in Git. If the keys are missing the server notices (`push_enabled()`), the API says reminders are unavailable and the app explains it instead of failing.
+
+## 2. The browser wants bytes and the server sends text
+
+The public key reaches the frontend as base64url text. `pushManager.subscribe()` demands a `Uint8Array`, so it has to be converted, restoring the padding base64url leaves out:
+
+```ts
+export function keyToBytes(key: string): Uint8Array {
+  const padded = key + '='.repeat((4 - (key.length % 4)) % 4)
+  const raw = atob(padded.replace(/-/g, '+').replace(/_/g, '/'))
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0))
+}
+```
+
+It's four lines, but without it the browser's error doesn't say what is wrong. That's why it has its own test.
+
+## 3. Windows rejected the send with a 400
+
+Windows' notification service rejected the send with a **400**. The cause was a parameter I hadn't touched: the **TTL**, how long the notification service keeps the alert if the phone is off or out of coverage. The library (`pywebpush`) leaves it at 0, meaning "deliver now or drop it", and Windows' service answers 400 to an alert that expires instantly.
+
+**Fix:** set it to 12 hours, which also makes sense: a reminder that arrives a couple of hours late is still useful.
+
+```python
+PUSH_TTL_SECONDS = 12 * 3600
+```
+
+## 4. Subscriptions that stop existing
+
+A phone that uninstalls the app or revokes the permission doesn't tell the server. The next alert gets a **404 or 410** from the notification service. Do nothing and every day you keep trying a dead destination. The sender deletes the subscription when it sees those codes, and any other error (network, 5xx) is only logged, without stopping the rest of the reminders:
+
+```python
+except WebPushException as error:
+    status = getattr(error.response, "status_code", None)
+    if status in (404, 410):
+        sub.delete()
+    else:
+        logger.warning("Push rejected (%s) for subscription %s", status, sub.pk)
+```
+
+## 5. A phone that changes hands
+
+Two cases I hadn't planned for:
+
+- **A shared phone.** If someone logs out and another person logs in on the same phone, the first person's reminders would keep arriving. On logout the app unsubscribes that phone (without blocking the logout if it fails) and, on the server, a subscription belongs to whoever turned it on **last**.
+- **Too many devices.** There is a cap of 10 phones per user, so nobody can fill the table.
+
+## 6. A daily job that can run twice
+
+The alerts come from a scheduled **GitHub Actions** workflow that runs every day at 07:00 UTC. It runs three Django commands in order: mark overdue contributions, calculate fines and send the alerts. It can also be launched by hand, and that's the risk: a second run must not repeat the same alerts.
+
+Every alert sent is recorded in a table with a uniqueness constraint (contribution, alert type and day). If two runs overlap, the second one hits the constraint and skips that alert. And it's **only recorded if at least one phone accepted it**: someone who turns reminders on later still gets that day's alert.
+
+Overdue reminders are capped at 7 days, so the app doesn't turn into a nag.
+
+## 7. Two things you only see on a phone
+
+- **Tapping the notification.** The service worker opens the app when it's tapped, but only routes of the site itself: it takes the path and query from the alert's URL and discards any other domain, so a tampered alert can't send anyone to another site.
+- **iPhone.** Notifications only work with the app installed on the home screen. The account screen detects it and explains, instead of leaving a button that does nothing.
+
+## How I tested it
+
+The API tests replace the real service with a function that records what would have been sent, so they check the logic without sending real notifications: subscription, unsubscription, the device cap, deletion on a 410 and not duplicating alerts. What can't be tested that way is real delivery, so the account screen has a "send a test" button.
+
+## What I'd do from the start
+
+- **Set the TTL from the first send** instead of trusting the library's default.
+- **Test sending on more than one operating system from day one**, not only in the browser I develop with.
+- **Treat a subscription as something that expires**, not as a permanent piece of user data.

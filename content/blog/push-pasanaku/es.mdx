@@ -1,0 +1,94 @@
+---
+borrador: false
+titulo: "Notificaciones push gratis en una PWA con Django: lo que falló al enviarlas"
+resumen: "Recordatorios al móvil sin proveedor de pago en Pasanaku: claves VAPID, un TTL que Windows exige y una tarea diaria que no duplica avisos."
+fecha: 2026-12-09
+categoria: desarrollo
+etiquetas: [django, pwa, web-push, github-actions]
+destacado: false
+proyectos: [pasanaku]
+---
+
+[Pasanaku](/es/projects/pasanaku) es una app para organizar pasanakus, los grupos de ahorro rotativo en los que cada persona aporta una cantidad por ronda y en cada ronda cobra una distinta. El problema práctico es que alguien se olvida de aportar. Quería que la app avisara al móvil sin pagar un servicio de mensajería y sin pedir un número de teléfono.
+
+La solución es **Web Push**: el propio navegador del móvil se suscribe a un servicio de notificaciones (el de Google, Mozilla o Apple, según el navegador) y mi servidor le envía los avisos a través de él. No hay cuenta de proveedor ni coste. Backend en Django, frontend en Vue convertido en PWA. Lo que sigue es lo que tuve que resolver para que funcionara de verdad.
+
+## 1. Un servidor que se identifica con un par de claves
+
+Cada suscripción lleva asociada la clave pública del servidor, y cada envío se firma con la privada (el estándar se llama VAPID). Escribí un comando de Django que genera el par, para no depender de herramientas externas:
+
+```python
+key = ec.generate_private_key(ec.SECP256R1())
+private = b64url(key.private_numbers().private_value.to_bytes(32, "big"))
+public = b64url(key.public_key().public_bytes(
+    serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint))
+```
+
+La clave privada va solo en variables de entorno, nunca en Git. Si faltan las claves, el servidor lo detecta (`push_enabled()`), la API responde que los recordatorios no están disponibles y la app lo explica en vez de fallar.
+
+## 2. El navegador quiere bytes y el servidor manda texto
+
+La clave pública llega al frontend como texto en base64url. `pushManager.subscribe()` exige un `Uint8Array`, así que hay que convertirla, rellenando el padding que base64url omite:
+
+```ts
+export function keyToBytes(key: string): Uint8Array {
+  const padded = key + '='.repeat((4 - (key.length % 4)) % 4)
+  const raw = atob(padded.replace(/-/g, '+').replace(/_/g, '/'))
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0))
+}
+```
+
+Es una función de cuatro líneas, pero sin ella el error del navegador no dice qué falla. Por eso tiene su propia prueba.
+
+## 3. Windows rechazaba el envío con un 400
+
+El servicio de notificaciones de Windows rechazaba el envío con un **400**. La causa estaba en un parámetro que no había tocado: el **TTL**, el tiempo que el servicio de notificaciones guarda el aviso si el móvil está apagado o sin cobertura. La librería (`pywebpush`) lo deja en 0, es decir, "entrégalo ahora o descártalo", y el servicio de Windows responde 400 a un aviso que caduca al instante.
+
+**Arreglo:** fijarlo a 12 horas, que además tiene sentido: un recordatorio que llega con un par de horas de retraso sigue sirviendo.
+
+```python
+PUSH_TTL_SECONDS = 12 * 3600
+```
+
+## 4. Suscripciones que dejan de existir
+
+Un móvil que desinstala la app o revoca el permiso no avisa al servidor. El aviso siguiente recibe un **404 o 410** del servicio de notificaciones. Si no se hace nada, cada día se intenta enviar a un destino muerto. El envío borra la suscripción cuando ve esos códigos, y cualquier otro error (red, 5xx) solo se registra, sin tumbar el resto de recordatorios:
+
+```python
+except WebPushException as error:
+    status = getattr(error.response, "status_code", None)
+    if status in (404, 410):
+        sub.delete()
+    else:
+        logger.warning("Push rechazado (%s) para la suscripción %s", status, sub.pk)
+```
+
+## 5. Un móvil que cambia de manos
+
+Dos casos que no había previsto:
+
+- **Un móvil compartido.** Si alguien cierra sesión y entra otra persona en el mismo móvil, los avisos de la primera seguirían llegando. Al cerrar sesión, la app da de baja esa suscripción (sin bloquear el cierre si falla) y, en el servidor, la suscripción pertenece a quien la activó **última**.
+- **Demasiados dispositivos.** Hay un máximo de 10 móviles por usuario, para que nadie llene la tabla.
+
+## 6. Una tarea diaria que se puede ejecutar dos veces
+
+Los avisos salen de un workflow programado de **GitHub Actions** que se ejecuta cada día a las 07:00 UTC. Ejecuta tres comandos de Django en orden: marcar los aportes retrasados, calcular las multas y enviar los avisos. También se puede lanzar a mano, y ahí está el riesgo: una segunda ejecución no debe volver a avisar de lo mismo.
+
+Cada aviso enviado se anota en una tabla con una restricción de unicidad (aporte, tipo de aviso y día). Si dos ejecuciones coinciden, la segunda choca con la restricción y se salta ese aviso. Y **solo se anota si al menos un móvil lo aceptó**: quien activa los recordatorios más tarde todavía recibe el aviso de ese día.
+
+Los retrasos tienen un tope de 7 días de avisos, para que la app no acabe siendo un pesado.
+
+## 7. Dos cosas que solo se ven en el móvil
+
+- **El clic en la notificación.** El service worker abre la app al pulsarla, pero solo rutas del propio sitio: toma la ruta y la búsqueda de la URL del aviso y descarta cualquier otro dominio, así que un aviso manipulado no puede llevar a otra web.
+- **iPhone.** Las notificaciones solo funcionan con la app instalada en la pantalla de inicio. La pantalla de cuenta lo detecta y lo explica en lugar de dejar un botón que no hace nada.
+
+## Cómo lo probé
+
+Las pruebas de la API sustituyen el servicio real por una función que apunta lo que se habría enviado, así que comprueban la lógica sin mandar notificaciones de verdad: suscripción, baja, límite de dispositivos, borrado en 410 y el no duplicar avisos. Lo que no se puede probar así es la entrega real, para eso tiene un botón de "enviar una prueba" en la cuenta.
+
+## Lo que haría desde el principio
+
+- **Fijar el TTL desde el primer envío** en lugar de fiarme del valor por defecto de la librería.
+- **Probar el envío en más de un sistema operativo desde el primer día**, no solo en el navegador con el que desarrollo.
+- **Tratar la suscripción como algo que caduca**, no como un dato permanente del usuario.

@@ -1,0 +1,86 @@
+---
+borrador: false
+titulo: "Laravel on Vercel: the /api 404 and why the server decides the price"
+resumen: "A database-free Laravel API on Vercel: the 404 on every route, caches moved to /tmp and a quote the browser can't tamper with."
+fecha: 2026-12-09
+categoria: despliegue
+etiquetas: [laravel, php, vercel, angular, resend]
+destacado: false
+proyectos: [presupuestador]
+---
+
+[Presupuestador](/en/projects/presupuestador) is a quote calculator for websites: you pick a pack, extra pages, languages and add-ons, and see the total with VAT. It has a Laravel API and an Angular front end, deployed on Vercel as two separate projects.
+
+Laravel isn't Vercel's typical case, which has no official PHP environment. I use a community runtime (`vercel-php`), and that has consequences. Here are the problems in the order they appear.
+
+## 1. Every route returned 404
+
+With the API deployed, every `/api/*` route answered **404**, although it worked locally. The cause is a name clash. Vercel needs a file that acts as the "function" and I had put it in `api/`, the same name as my routes' prefix. Symfony, which Laravel uses underneath, takes the function's directory as the URL base and the routes stop matching.
+
+**Fix:** move the entry point to a directory with a different name (`serverless/index.php`) that just forwards the request to Laravel's normal `index.php`:
+
+```php
+require __DIR__.'/../public/index.php';
+```
+
+A one-line fix that took a while to find, because there's no error: just routes that don't exist.
+
+## 2. The file system is read-only
+
+Laravel writes things at boot: the config cache, the route cache, compiled views. On Vercel the disk is read-only except `/tmp`. With the default configuration it tries to write there.
+
+**Fix:** point all those paths to `/tmp` with environment variables in `vercel.json`, and choose drivers that need no disk:
+
+```json
+"VIEW_COMPILED_PATH": "/tmp",
+"APP_CONFIG_CACHE": "/tmp/config.php",
+"APP_ROUTES_CACHE": "/tmp/routes.php",
+"SESSION_DRIVER": "array",
+"CACHE_STORE": "array",
+"QUEUE_CONNECTION": "sync",
+"LOG_CHANNEL": "stderr"
+```
+
+No sessions, no queues, and logs to `stderr` (where Vercel collects them). It's the simplest possible API, and that's a decision, not a shortcoming: the calculator doesn't need to store anything.
+
+## 3. Two projects, one origin
+
+The Angular app and the API are separate projects. So the browser only talks to one origin, the web app forwards `/api/*` to the API with a rewrite:
+
+```json
+"rewrites": [{ "source": "/api/:path*", "destination": "https://presupuestador-api.vercel.app/api/:path*" }]
+```
+
+That means no cross-domain requests and, in practice, no need for CORS. The API still has it configured and, on the email endpoint, checks the `Origin` header against an allowed list.
+
+## 4. The server decides the price, always
+
+This is the business rule I cared about most. The Angular calculator shows the total as you choose, but **that number is only for display**. When the quote is sent, the browser sends **the selection** (pack, pages, add-ons) along with the contact details, and the server calculates it again. If someone tampers with the request to set a different price it has no effect, because the server accepts no amount.
+
+The catalogue (prices, pages included in each pack, VAT, validity) lives in a single file, `config/presupuesto.php`, and the front end reads it from the API. Changing a price means editing that file.
+
+Two details of the calculation:
+
+- **Everything in whole cents**, to avoid decimal rounding errors. VAT is rounded to the nearest cent with integer arithmetic: `intdiv($subtotal * 21 + 50, 100)`.
+- **The quote number** looks like `P-20261209-A3F2`. Without a database there is no sequence, so it carries a random suffix to avoid repeats.
+
+The email I receive is built from the quote just calculated, never from amounts that come in the request, and a test checks it.
+
+## 5. Sending email with no database and no queues
+
+Sending uses the Resend API. With no queues or background processes, the email goes out inside the request itself, with a 15-second timeout. Several decisions came from that:
+
+- **If Resend fails**, the API answers 502 with a generic message and logs only the status code, not the body, because it could repeat the client's personal data.
+- **Without a key**, it answers 503 and the web app explains it and offers the PDF download.
+- **The PDF is generated in the browser** (jsPDF, loaded only on request) and, if attached, the server checks that it really starts with `%PDF` before sending it.
+- **The copy to the client** is off by default: Resend's test sender can only send to the account's own email, so it needs a verified domain and a variable switched on.
+
+## 6. An anti-spam barrier with limits
+
+Sending has three defences: a honeypot field that bots fill in, the `Origin` check and a limit of 5 sends every 10 minutes. The limit has a catch worth stating: the cache is `array`, that is, in the memory of each function instance. So the counter is only reliable within a single instance, and Vercel may serve requests with several. I haven't measured it, but I treat it as a weak barrier, not a guarantee. Something more serious would need the counter stored elsewhere, in Redis or a database.
+
+## What I'd do from the start
+
+- **Deploy an empty test route before writing anything**, and I'd have seen the 404 on day one.
+- **Design for read-only from the start**: no writing to disk, no sessions.
+- **Decide what the server trusts from the browser** and write it down: here, only the selection; never the price.
