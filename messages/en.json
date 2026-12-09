@@ -2,35 +2,43 @@
   "meta": {
     "home": {
       "title": "Mario Flores | Full Stack Developer Python Django JavaScript",
-      "description": "Full Stack developer in Barcelona: Python, Django, JavaScript and generative AI. Complete web applications and REST APIs deployed to production."
+      "description": "Full Stack developer in Barcelona: Python, Django, JavaScript and generative AI. Complete web applications and REST APIs deployed to production.",
+      "seoTitle": "Mario Flores | Full Stack Developer Python Django JavaScript"
     },
     "projects": {
       "title": "Projects",
-      "description": "Projects by Mario Flores: complete web applications with Django, Vue, Svelte, Laravel and Angular, from backend to deployment, with demo and code."
+      "description": "Projects by Mario Flores: complete web applications with Django, Vue, Svelte, Laravel and Angular, from backend to deployment, with demo and code.",
+      "seoTitle": "Full-stack projects and architecture · Mario Flores"
     },
     "about": {
       "title": "About",
-      "description": "Who Mario Flores is: full-stack development, systems experience, and training in web development (DAW) and network systems administration (ASIR)."
+      "description": "Who Mario Flores is: full-stack development, systems experience, and training in web development (DAW) and network systems administration (ASIR).",
+      "seoTitle": "Full-stack profile and ASIR training · Mario Flores"
     },
     "technologies": {
       "title": "Technologies",
-      "description": "Technologies Mario Flores uses (Python, Django, JavaScript, PostgreSQL, Linux and more) and the published projects where each one is applied."
+      "description": "Technologies Mario Flores uses (Python, Django, JavaScript, PostgreSQL, Linux and more) and the published projects where each one is applied.",
+      "seoTitle": "Stack: Python, Django, Vue, PostgreSQL · Mario Flores"
     },
     "blog": {
       "title": "Blog",
-      "description": "Technical articles by Mario Flores on web development, systems and deployment: real decisions and problems from his published projects."
+      "description": "Technical articles by Mario Flores on web development, systems and deployment: real decisions and problems from his published projects.",
+      "seoTitle": "Engineering blog: deployments, Django, AI · Mario Flores"
     },
     "contact": {
       "title": "Contact",
-      "description": "Contact Mario Flores, Full Stack developer in Barcelona, about job offers or projects: contact form, email, GitHub, LinkedIn and CV."
+      "description": "Contact Mario Flores, Full Stack developer in Barcelona, about job offers or projects: contact form, email, GitHub, LinkedIn and CV.",
+      "seoTitle": "Contact and availability · Mario Flores"
     },
     "examples": {
       "title": "Example websites",
-      "description": "Eleven example websites for businesses (motor, shop, health, hospitality, beauty...), each with its own design, features and public code."
+      "description": "Eleven example websites for businesses (motor, shop, health, hospitality, beauty...), each with its own design, features and public code.",
+      "seoTitle": "11 example websites for businesses · Mario Flores"
     },
     "ai": {
       "title": "AI Fit Check",
-      "description": "Check whether Mario Flores fits your job offer, or ask the AI assistant, which only uses what is published in this portfolio and says what is missing."
+      "description": "Check whether Mario Flores fits your job offer, or ask the AI assistant, which only uses what is published in this portfolio and says what is missing.",
+      "seoTitle": "AI fit check for your job offer · Mario Flores"
     }
   },
   "nav": {

@@ -23,7 +23,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entradas = articulos.flatMap((a) => {
     const ruta = `/blog/${a.slug}`;
     const idiomas = routing.locales.filter((i) => a.textos[i]);
-    const languages = Object.fromEntries(idiomas.map((i) => [i, urlAbsoluta(i, ruta)]));
+    const languages = {
+      ...Object.fromEntries(idiomas.map((i) => [i, urlAbsoluta(i, ruta)])),
+      "x-default": urlAbsoluta(idiomas.includes("es") ? "es" : idiomas[0], ruta),
+    };
     return idiomas.map((idioma) => ({
       url: urlAbsoluta(idioma, ruta),
       lastModified: a.textos[idioma]!.datos.actualizado ?? a.textos[idioma]!.datos.fecha,

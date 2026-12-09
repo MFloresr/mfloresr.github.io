@@ -176,6 +176,8 @@ export const esquemaArticulo = z
     /** Borradores: se ven en local y en las vistas previas de Vercel, nunca en producción. */
     borrador: z.boolean(),
     titulo: texto,
+    /** Título para la pestaña y los buscadores (máx. 45 caracteres, se le añade el nombre del sitio). */
+    tituloSeo: z.string().trim().min(10).max(45).optional(),
     resumen: texto,
     fecha: z.iso.date(),
     actualizado: z.iso.date().nullable().optional(),
