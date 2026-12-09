@@ -15,7 +15,8 @@ const LOCALE_OG: Record<Idioma, string> = { es: "es_ES", en: "en_GB" };
 export async function metadatosPagina(clave: ClavePagina, ruta: string): Promise<Metadata> {
   const idioma = (await getLocale()) as Idioma;
   const t = await getTranslations("meta");
-  const titulo = clave === "home" ? t("home.title") : `${t(`${clave}.title`)} · ${NOMBRE}`;
+  // Título para buscadores (descriptivo, máx. 60 caracteres); el corto (`title`) queda para los H1 y las imágenes
+  const titulo = t(`${clave}.seoTitle`);
   const descripcion = t(`${clave}.description`);
   const imagen = imagenCompartir(clave === "home" ? `site-${idioma}.jpg` : `seccion-${clave}-${idioma}.jpg`, titulo);
 
@@ -36,6 +37,7 @@ export async function metadatosPagina(clave: ClavePagina, ruta: string): Promise
       description: descripcion,
       url: urlAbsoluta(idioma, ruta),
       locale: LOCALE_OG[idioma],
+      alternateLocale: Object.entries(LOCALE_OG).filter(([i]) => i !== idioma).map(([, codigo]) => codigo),
       images: imagen.openGraph,
     },
     twitter: { card: "summary_large_image", title: titulo, description: descripcion, images: imagen.twitter },

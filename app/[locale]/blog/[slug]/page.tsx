@@ -37,12 +37,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
   // La imagen es la del idioma en el que está escrito el texto que se muestra
   const imagen = imagenCompartir(`blog-${slug}-${idiomaTexto}.jpg`, texto.datos.titulo);
   // hreflang solo para los idiomas en los que existe el artículo
-  const languages = Object.fromEntries(
-    routing.locales.filter((i) => entrada.textos[i]).map((i) => [i, urlAbsoluta(i, ruta)]),
-  );
+  const idiomasTexto = routing.locales.filter((i) => entrada.textos[i]);
+  const languages = {
+    ...Object.fromEntries(idiomasTexto.map((i) => [i, urlAbsoluta(i, ruta)])),
+    "x-default": urlAbsoluta(idiomasTexto.includes("es") ? "es" : idiomasTexto[0], ruta),
+  };
   return {
     metadataBase: new URL(SITE_URL),
-    title: `${texto.datos.titulo} · ${NOMBRE}`,
+    title: `${texto.datos.tituloSeo ?? texto.datos.titulo} · ${NOMBRE}`,
     description: recortar(texto.datos.resumen),
     alternates: { canonical: urlAbsoluta(idioma, ruta), languages },
     // Una página sin traducción no se indexa: remite a la versión original
@@ -53,6 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
       description: recortar(texto.datos.resumen),
       url: urlAbsoluta(idioma, ruta),
       publishedTime: texto.datos.fecha,
+      alternateLocale: idiomasTexto.filter((i) => i !== idioma).map((i) => (i === "es" ? "es_ES" : "en_GB")),
       images: imagen.openGraph,
       ...(texto.datos.actualizado && { modifiedTime: texto.datos.actualizado }),
     },
@@ -84,7 +87,7 @@ export default async function PaginaArticulo({ params }: PageProps<"/[locale]/bl
   const indexable = traducido && !d.borrador;
   const articulo = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": ["BlogPosting", "TechArticle"],
     headline: d.titulo,
     description: d.resumen,
     url,
