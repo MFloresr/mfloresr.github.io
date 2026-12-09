@@ -4,14 +4,14 @@ import createNextIntlPlugin from "next-intl/plugin";
 // next-intl lee la configuración de cada petición desde i18n/request.ts
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
-// Cabeceras de seguridad para todas las respuestas. La web no carga nada de terceros, así que la política
-// solo admite recursos propios. Los scripts en línea se permiten porque Next.js los usa para hidratar las
+// Cabeceras de seguridad para todas las respuestas. La web no carga nada de otros dominios (el contador de
+// visitas se sirve desde el propio), así que la política solo admite recursos propios. Los scripts en línea se permiten porque Next.js los usa para hidratar las
 // páginas estáticas: exigir un nonce obligaría a generarlas en cada visita.
 const enDesarrollo = process.env.NODE_ENV === "development";
 
 const politicaContenido = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${enDesarrollo ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${enDesarrollo ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
