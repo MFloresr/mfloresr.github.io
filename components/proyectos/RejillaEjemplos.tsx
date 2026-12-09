@@ -123,8 +123,8 @@ export default function RejillaEjemplos({ ejemplos, sectores, textos }: { ejempl
               <div className="flex flex-1 flex-col gap-2 p-4">
                 <span className="font-mono text-xs text-tenue">{e.sectorNombre}</span>
                 <h2 className="text-xl font-semibold tracking-tight">{e.nombre}</h2>
-                <p className="text-[15px] leading-relaxed">{e.tagline}</p>
-                <p className="text-[14px] leading-relaxed text-tenue">{e.detalle}</p>
+                <p className="text-left text-[15px] leading-relaxed">{e.tagline}</p>
+                <p className="text-left text-[14px] leading-relaxed text-tenue">{e.detalle}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-1">
                   <a href={e.url} target="_blank" rel="noopener" aria-label={`${textos.visit}: ${e.nombre} (${textos.newTab})`} className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-acento">
                     {textos.visit}

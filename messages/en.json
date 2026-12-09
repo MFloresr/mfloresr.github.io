@@ -88,7 +88,7 @@
   },
   "contactForm": {
     "title": "Send me a message",
-    "name": "Name",
+    "name": "Your name or company",
     "email": "Your email",
     "message": "Message",
     "messagePlaceholder": "Tell me what you need…",
@@ -112,6 +112,18 @@
         "fallo": "The message could not be sent. Try again or write to me at {email}.",
         "red": "No connection. Check your network and try again."
       }
+    },
+    "topic": "What shall we talk about?",
+    "topics": {
+      "job": "Job opportunity / Recruiting",
+      "project": "Web project or freelance inquiry",
+      "question": "Technical question or networking"
+    },
+    "emailPlaceholder": "you@email.com",
+    "messagePlaceholders": {
+      "job": "Briefly tell me about the role and your team's tech stack…",
+      "project": "Briefly tell me about the project you have in mind…",
+      "question": "Tell me what you'd like to ask…"
     }
   },
   "palette": {
@@ -438,14 +450,21 @@
     "usedIn": "Where I use it"
   },
   "contact": {
-    "intro": "For job offers, freelance projects or any question, write to me with the form or by email.",
+    "intro": "Open to Full-Stack or Backend Developer roles in engineering teams, and to custom web projects and collaborations. I reply myself, with no middlemen.",
     "emailButton": "Send an email",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "cv": "CV",
+    "cv": "Resume",
     "location": "Location",
-    "showEmail": "Show email"
+    "showEmail": "Show email",
+    "kicker": "Availability · Barcelona / Remote",
+    "heading": "Let's talk",
+    "direct": "Direct channels",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "profiles": "Profiles",
+    "locationNote": "Barcelona (CET). I work remotely or hybrid, and on site in Barcelona."
   },
   "blog": {
     "intro": "Migrations, deployment errors and architecture decisions from my production projects: what broke, why, and how I fixed it.",
@@ -558,15 +577,15 @@
     "builtLink": "Read how it is built"
   },
   "examples": {
-    "intro": "Eleven websites for different kinds of business, each with its own design and a useful feature (search, booking, calculator, ordering...). They are demos with fictional data, ready to plug into a content management system.",
+    "intro": "Eleven complete websites, designed and built from scratch for different industries. Each has its own visual identity, a mobile-friendly design, a useful client-facing feature (bookings, calculators, catalogues or filters) and public code on GitHub.",
     "note": "The businesses do not exist: these are examples to show what is possible. No cookies and no external services.",
     "sector": "Sector",
     "all": "All",
     "count": "{n} of {total} sites",
     "clear": "Clear filter",
     "noResults": "No site matches that filter.",
-    "visit": "Visit site",
-    "code": "Code",
+    "visit": "View demo",
+    "code": "Code on GitHub",
     "page": "Page {n} of {total}",
     "prev": "Previous",
     "next": "Next",
@@ -584,6 +603,14 @@
       "turismo": "Tourism",
       "inmobiliaria": "Real estate",
       "servicios": "Services"
+    },
+    "kicker": "Frontend lab · 11 industry demos",
+    "heading": "Interfaces and utilities for real businesses",
+    "cta": {
+      "title": "Looking for a custom website or want to see backend architecture?",
+      "text": "If you need a professional website for your business, get an instant estimate with my quote calculator. If you're a technical recruiter, look at my full-stack applications with APIs and databases.",
+      "budget": "Calculate a web quote",
+      "apps": "See full-stack applications"
     }
   },
   "devai": {

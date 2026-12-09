@@ -23,7 +23,13 @@ export class ErrorContacto extends Error {
   }
 }
 
-export type Mensaje = { nombre: string; email: string; mensaje: string; idioma: string };
+const MOTIVOS: Record<string, string> = {
+  job: "Oferta de empleo / proceso de selección",
+  project: "Proyecto web o colaboración freelance",
+  question: "Consulta técnica o networking",
+};
+
+export type Mensaje = { motivo?: string; nombre: string; email: string; mensaje: string; idioma: string };
 
 export function contactoConfigurado(): boolean {
   return Boolean(process.env.RESEND_API_KEY);
@@ -32,7 +38,7 @@ export function contactoConfigurado(): boolean {
 /** Sin saltos de línea: lo que se pone en cabeceras (asunto) no puede llevarlos. */
 const enUnaLinea = (texto: string) => texto.replace(/[\r\n]+/g, " ").trim();
 
-export async function enviarMensaje(destino: string, { nombre, email, mensaje, idioma }: Mensaje): Promise<void> {
+export async function enviarMensaje(destino: string, { motivo, nombre, email, mensaje, idioma }: Mensaje): Promise<void> {
   const clave = process.env.RESEND_API_KEY;
   if (!clave) throw new ErrorContacto("no-configurada");
 
@@ -46,7 +52,7 @@ export async function enviarMensaje(destino: string, { nombre, email, mensaje, i
         to: [process.env.CONTACT_TO || destino],
         reply_to: email,
         subject: `Mensaje desde el portfolio: ${enUnaLinea(nombre).slice(0, 80)}`,
-        text: `Nombre: ${enUnaLinea(nombre)}\nEmail: ${email}\nIdioma de la web: ${idioma}\n\n${mensaje}\n`,
+        text: `Motivo: ${MOTIVOS[motivo ?? ""] ?? "sin indicar"}\nNombre: ${enUnaLinea(nombre)}\nEmail: ${email}\nIdioma de la web: ${idioma}\n\n${mensaje}\n`,
       }),
       signal: AbortSignal.timeout(15_000),
     });

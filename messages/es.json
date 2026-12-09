@@ -88,7 +88,7 @@
   },
   "contactForm": {
     "title": "Envíame un mensaje",
-    "name": "Nombre",
+    "name": "Tu nombre o empresa",
     "email": "Tu email",
     "message": "Mensaje",
     "messagePlaceholder": "Cuéntame qué necesitas…",
@@ -112,6 +112,18 @@
         "fallo": "No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbeme a {email}.",
         "red": "No hay conexión. Comprueba tu red e inténtalo de nuevo."
       }
+    },
+    "topic": "¿Sobre qué hablamos?",
+    "topics": {
+      "job": "Oferta de empleo / Proceso de selección",
+      "project": "Proyecto web o colaboración freelance",
+      "question": "Consulta técnica o networking"
+    },
+    "emailPlaceholder": "tu@email.com",
+    "messagePlaceholders": {
+      "job": "Cuéntame brevemente sobre el puesto y el stack del equipo…",
+      "project": "Cuéntame brevemente el proyecto que tienes en mente…",
+      "question": "Cuéntame qué quieres consultarme…"
     }
   },
   "palette": {
@@ -438,14 +450,21 @@
     "usedIn": "Dónde la uso"
   },
   "contact": {
-    "intro": "Para ofertas de empleo, proyectos freelance o cualquier consulta, escríbeme con el formulario o por email.",
+    "intro": "Abierto a oportunidades como Desarrollador Full-Stack o Backend en equipos técnicos, y a colaboraciones y proyectos web a medida. Respondo yo mismo, sin intermediarios.",
     "emailButton": "Escribir un email",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "cv": "CV",
+    "cv": "Documentación",
     "location": "Ubicación",
-    "showEmail": "Mostrar email"
+    "showEmail": "Mostrar email",
+    "kicker": "Disponibilidad · Barcelona / Remoto",
+    "heading": "Hablemos",
+    "direct": "Canales directos",
+    "copyEmail": "Copiar correo",
+    "copied": "¡Copiado!",
+    "profiles": "Perfiles",
+    "locationNote": "Barcelona (CET). Trabajo en remoto o en modalidad híbrida, y presencial en Barcelona."
   },
   "blog": {
     "intro": "Migraciones, errores de despliegue y decisiones de arquitectura de mis proyectos en producción: lo que falló, por qué y cómo lo arreglé.",
@@ -558,15 +577,15 @@
     "builtLink": "Leer cómo está construido"
   },
   "examples": {
-    "intro": "Once webs para distintos tipos de negocio, cada una con su propio diseño y una función útil (buscador, cita, calculadora, pedido...). Son demostraciones con datos ficticios, listas para conectar a un gestor de contenidos.",
+    "intro": "Once webs completas, diseñadas y desarrolladas desde cero para distintos sectores. Cada una tiene identidad visual propia, diseño adaptado al móvil, una función útil para el cliente (reservas, calculadoras, catálogos o filtros) y código público en GitHub.",
     "note": "Los negocios no existen: son ejemplos para enseñar lo que se puede hacer. Sin cookies ni servicios externos.",
     "sector": "Sector",
     "all": "Todos",
     "count": "{n} de {total} webs",
     "clear": "Quitar filtro",
     "noResults": "Ninguna web coincide con ese filtro.",
-    "visit": "Ver la web",
-    "code": "Código",
+    "visit": "Ver demo",
+    "code": "Código en GitHub",
     "page": "Página {n} de {total}",
     "prev": "Anterior",
     "next": "Siguiente",
@@ -584,6 +603,14 @@
       "turismo": "Turismo",
       "inmobiliaria": "Inmobiliaria",
       "servicios": "Servicios"
+    },
+    "kicker": "Laboratorio frontend · 11 demostraciones sectoriales",
+    "heading": "Interfaces y utilidades para negocios reales",
+    "cta": {
+      "title": "¿Buscas una web a medida o quieres ver arquitectura backend?",
+      "text": "Si necesitas una web profesional para tu negocio, calcula una estimación al momento con mi presupuestador. Si eres reclutador técnico, revisa mis aplicaciones full-stack con APIs y bases de datos.",
+      "budget": "Calcular presupuesto web",
+      "apps": "Ver aplicaciones full-stack"
     }
   },
   "devai": {

@@ -14,6 +14,7 @@ import { mismoOrigen } from "@/lib/ia/peticion";
 export const maxDuration = 30;
 
 const entrada = z.object({
+  motivo: z.enum(["job", "project", "question"]).optional(),
   nombre: z.string().trim().min(2).max(80),
   email: z.email().max(200),
   mensaje: z.string().trim().min(10).max(3000),
@@ -42,8 +43,8 @@ export async function POST(req: Request) {
   if (!destino) return error("no-configurada");
 
   try {
-    const { nombre, email, mensaje, idioma } = datos.data;
-    await enviarMensaje(destino, { nombre, email, mensaje, idioma });
+    const { motivo, nombre, email, mensaje, idioma } = datos.data;
+    await enviarMensaje(destino, { motivo, nombre, email, mensaje, idioma });
     return Response.json({ ok: true }, { headers: { "cache-control": "no-store" } });
   } catch (e) {
     if (e instanceof ErrorContacto) return error(e.motivo);
