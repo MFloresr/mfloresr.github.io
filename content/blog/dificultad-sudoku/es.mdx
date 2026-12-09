@@ -19,6 +19,8 @@ La solución fue escribir un segundo resolvedor, distinto del que comprueba que 
 2. **Nivel 2:** candidatos bloqueados y parejas desnudas, que descartan opciones sin colocar números.
 3. **Nivel 3:** si con esas técnicas no se completa el tablero, hace falta tantear o usar técnicas avanzadas.
 
+<Figura src="/blog/dificultad-sudoku/niveles.webp" alt="Diagrama de tres niveles de técnicas, de la más sencilla a la más difícil, que dan las calificaciones fácil, media y difícil." ancho={1600} alto={667} pie="El motor sube de nivel solo cuando el anterior no basta para resolver el tablero." />
+
 Con ese nivel y el número de huecos, la calificación queda así:
 
 ```python
@@ -37,3 +39,5 @@ def calificar(celdas):
 El mismo motor genera tableros nuevos: parte de un tablero resuelto al azar, quita casillas por parejas simétricas mientras la solución siga siendo única y, al final, comprueba que la calificación coincide con la dificultad pedida. Si no coincide, lo intenta de nuevo.
 
 Así se generaron los 424 sudokus publicados, sin depender de datos de terceros.
+
+<Figura src="/proyectos/sudokus/partida.webp" alt="Una partida de Sudokus de dificultad media, con el tablero, el cronómetro, las vidas y el teclado de números." ancho={1440} alto={900} pie="Un sudoku de dificultad media en la app, con cronómetro, vidas y notas." />

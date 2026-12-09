@@ -19,6 +19,8 @@ The solution was to write a second solver, separate from the one that checks the
 2. **Level 2:** locked candidates and naked pairs, which rule out options without placing numbers.
 3. **Level 3:** if those techniques can't complete the board, guessing or advanced techniques are needed.
 
+<Figura src="/blog/dificultad-sudoku/niveles-en.webp" alt="Diagram of three levels of techniques, from the simplest to the hardest, giving the ratings easy, medium and hard." ancho={1600} alto={667} pie="The engine moves up a level only when the previous one isn't enough to solve the board." />
+
 With that level and the number of gaps, the grading looks like this:
 
 ```python
@@ -37,3 +39,5 @@ def calificar(celdas):
 The same engine generates new boards: it starts from a random solved board, removes cells in symmetric pairs as long as the solution stays unique and, finally, checks that the grade matches the requested difficulty. If it doesn't, it tries again.
 
 That's how the 424 published sudokus were generated, without relying on third-party data.
+
+<Figura src="/proyectos/sudokus/partida.webp" alt="A medium-difficulty game of Sudokus, with the board, timer, lives and number pad." ancho={1440} alto={900} pie="A medium-difficulty sudoku in the app, with timer, lives and notes (the app is in Spanish)." />

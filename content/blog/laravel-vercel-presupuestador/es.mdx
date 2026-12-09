@@ -13,6 +13,8 @@ El [Presupuestador](/es/projects/presupuestador) es una calculadora de presupues
 
 Laravel no es el caso típico de Vercel, que no tiene un entorno PHP oficial. Uso un runtime de la comunidad (`vercel-php`), y eso tiene consecuencias. Te cuento los problemas en el orden en que aparecen.
 
+<Figura src="/blog/laravel-vercel-presupuestador/arquitectura.webp" alt="Diagrama: el navegador habla con la web Angular, que reenvía /api/* a la API Laravel, una función serverless que envía el correo con Resend. Debajo, api/index.php da 404 y serverless/index.php funciona." ancho={1600} alto={699} pie="Dos proyectos de Vercel con un solo origen para el navegador." />
+
 ## 1. Todas las rutas daban 404
 
 Con la API desplegada, cualquier ruta de `/api/*` respondía **404**, aunque en local funcionaba. La causa es una coincidencia de nombres. Vercel necesita un archivo que sea la "función" y yo lo había puesto en `api/`, el mismo nombre que el prefijo de mis rutas. Symfony, que Laravel usa por debajo, toma el directorio de la función como base de la URL y las rutas dejan de coincidir.
@@ -59,12 +61,16 @@ Esta es la regla de negocio que más me importaba. La calculadora de Angular mue
 
 El catálogo (precios, páginas incluidas de cada pack, IVA, validez) vive en un único archivo, `config/presupuesto.php`, y el frontend lo lee de la API. Cambiar un precio es editar ese archivo.
 
+<Figura src="/blog/laravel-vercel-presupuestador/precio.webp" alt="Diagrama: el navegador envía la selección, el servidor recalcula el presupuesto con el catálogo y el correo se construye con ese resultado; un importe manipulado en la petición no tiene efecto." ancho={1600} alto={667} pie="Lo único que viaja es la selección. El importe sale siempre del servidor." />
+
 Dos detalles del cálculo:
 
 - **Todo en céntimos enteros**, para evitar los errores de redondeo de los decimales. El IVA se redondea al céntimo más cercano con aritmética entera: `intdiv($subtotal * 21 + 50, 100)`.
 - **El número de presupuesto** tiene la forma `P-20261209-A3F2`. Sin base de datos no hay correlativo, así que lleva un sufijo aleatorio para que no se repita.
 
 El correo que recibo se arma con ese presupuesto recién calculado, nunca con importes que venga en la petición, y hay una prueba que lo comprueba.
+
+<Figura src="/proyectos/presupuestador/presupuesto-con-iva.webp" alt="Pantalla Tu presupuesto con el número P-20261021-91E1, la Web corporativa a 1.500,00 €, el IVA del 21 % y el total de 1.815,00 €, y los botones para descargar el PDF o pedirlo por correo." ancho={1440} alto={900} pie="El resultado en pantalla: desglose con IVA, número de presupuesto y validez de 30 días." />
 
 ## 5. Enviar el correo sin base de datos ni colas
 

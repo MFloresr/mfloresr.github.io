@@ -13,6 +13,8 @@ proyectos: [pasanaku]
 
 La solución es **Web Push**: el propio navegador del móvil se suscribe a un servicio de notificaciones (el de Google, Mozilla o Apple, según el navegador) y mi servidor le envía los avisos a través de él. No hay cuenta de proveedor ni coste. Backend en Django, frontend en Vue convertido en PWA. Lo que sigue es lo que tuve que resolver para que funcionara de verdad.
 
+<Figura src="/blog/push-pasanaku/recorrido.webp" alt="Diagrama del recorrido de un recordatorio: una tarea diaria de GitHub Actions lanza los comandos de Django, que envía el aviso firmado al servicio push del navegador, que lo entrega al móvil donde el service worker lo muestra." ancho={1600} alto={699} pie="Del cron diario al móvil. Si el servicio push responde 404 o 410, la suscripción se borra." />
+
 ## 1. Un servidor que se identifica con un par de claves
 
 Cada suscripción lleva asociada la clave pública del servidor, y cada envío se firma con la privada (el estándar se llama VAPID). Escribí un comando de Django que genera el par, para no depender de herramientas externas:
@@ -25,6 +27,8 @@ public = b64url(key.public_key().public_bytes(
 ```
 
 La clave privada va solo en variables de entorno, nunca en Git. Si faltan las claves, el servidor lo detecta (`push_enabled()`), la API responde que los recordatorios no están disponibles y la app lo explica en vez de fallar.
+
+<Figura src="/proyectos/pasanaku/inicio-y-avisos.webp" alt="Pantalla de inicio de Pasanaku con el aviso «¿Quieres que te avisemos?» y los botones Activar y Ahora no, sobre el resumen de aportes y multas." ancho={1280} alto={1069} pie="El aviso para activar los recordatorios en el móvil. Si el servidor no tiene claves, la app lo explica en lugar de ofrecer el botón." />
 
 ## 2. El navegador quiere bytes y el servidor manda texto
 

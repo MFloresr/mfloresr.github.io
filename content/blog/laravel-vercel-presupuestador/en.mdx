@@ -13,6 +13,8 @@ proyectos: [presupuestador]
 
 Laravel isn't Vercel's typical case, which has no official PHP environment. I use a community runtime (`vercel-php`), and that has consequences. Here are the problems in the order they appear.
 
+<Figura src="/blog/laravel-vercel-presupuestador/arquitectura-en.webp" alt="Diagram: the browser talks to the Angular web app, which forwards /api/* to the Laravel API, a serverless function that sends the email with Resend. Below, api/index.php gives a 404 and serverless/index.php works." ancho={1600} alto={699} pie="Two Vercel projects with a single origin for the browser." />
+
 ## 1. Every route returned 404
 
 With the API deployed, every `/api/*` route answered **404**, although it worked locally. The cause is a name clash. Vercel needs a file that acts as the "function" and I had put it in `api/`, the same name as my routes' prefix. Symfony, which Laravel uses underneath, takes the function's directory as the URL base and the routes stop matching.
@@ -59,12 +61,16 @@ This is the business rule I cared about most. The Angular calculator shows the t
 
 The catalogue (prices, pages included in each pack, VAT, validity) lives in a single file, `config/presupuesto.php`, and the front end reads it from the API. Changing a price means editing that file.
 
+<Figura src="/blog/laravel-vercel-presupuestador/precio-en.webp" alt="Diagram: the browser sends the selection, the server recalculates the quote from the catalogue and the email is built from that result; a tampered amount in the request has no effect." ancho={1600} alto={667} pie="Only the selection travels. The amount always comes from the server." />
+
 Two details of the calculation:
 
 - **Everything in whole cents**, to avoid decimal rounding errors. VAT is rounded to the nearest cent with integer arithmetic: `intdiv($subtotal * 21 + 50, 100)`.
 - **The quote number** looks like `P-20261209-A3F2`. Without a database there is no sequence, so it carries a random suffix to avoid repeats.
 
 The email I receive is built from the quote just calculated, never from amounts that come in the request, and a test checks it.
+
+<Figura src="/proyectos/presupuestador/presupuesto-con-iva.webp" alt="Your quote screen with number P-20261021-91E1, the corporate web at 1,500.00 €, 21 % VAT and a total of 1,815.00 €, with buttons to download the PDF or request it by email." ancho={1440} alto={900} pie="The result on screen: breakdown with VAT, quote number and 30-day validity (the app is in Spanish)." />
 
 ## 5. Sending email with no database and no queues
 

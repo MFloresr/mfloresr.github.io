@@ -13,6 +13,8 @@ proyectos: [pasanaku]
 
 The answer is **Web Push**: the phone's own browser subscribes to a notification service (Google's, Mozilla's or Apple's, depending on the browser) and my server sends alerts through it. No provider account, no cost. Django backend, Vue frontend turned into a PWA. Here is what I had to solve to make it work for real.
 
+<Figura src="/blog/push-pasanaku/recorrido-en.webp" alt="Diagram of a reminder's journey: a daily GitHub Actions job runs the Django commands, which send the signed alert to the browser's push service, which delivers it to the phone where the service worker shows it." ancho={1600} alto={689} pie="From the daily cron to the phone. If the push service answers 404 or 410, the subscription is deleted." />
+
 ## 1. A server that identifies itself with a key pair
 
 Every subscription is tied to the server's public key, and every send is signed with the private one (the standard is called VAPID). I wrote a Django command that generates the pair, so I don't depend on outside tools:
@@ -25,6 +27,8 @@ public = b64url(key.public_key().public_bytes(
 ```
 
 The private key lives only in environment variables, never in Git. If the keys are missing the server notices (`push_enabled()`), the API says reminders are unavailable and the app explains it instead of failing.
+
+<Figura src="/proyectos/pasanaku/inicio-y-avisos.webp" alt="Pasanaku home screen with the notice «¿Quieres que te avisemos?» (Do you want us to alert you?) and the Activar and Ahora no buttons, above the summary of payments and fines." ancho={1280} alto={1069} pie="The prompt to turn on reminders on the phone (the app is in Spanish). If the server has no keys, the app explains it instead of offering the button." />
 
 ## 2. The browser wants bytes and the server sends text
 
