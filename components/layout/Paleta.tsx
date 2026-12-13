@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { revelar } from "@/lib/correo";
+import { elegirTema } from "@/lib/tema";
 
 /*
  * Paleta de búsqueda y comandos (Ctrl+K o «/»). Busca páginas, proyectos, artículos y tecnologías,
@@ -76,16 +77,9 @@ export default function Paleta({ datos }: { datos: DatosPaleta }) {
       id: "tema",
       grupo: "actions",
       titulo: "",
-      ejecutar: () => {
-        const nuevo = oscuro() ? "light" : "dark";
-        document.documentElement.dataset.theme = nuevo;
-        try {
-          localStorage.setItem("tema", nuevo);
-        } catch {
-          // Sin almacenamiento el tema dura solo esta visita
-        }
-      },
+      ejecutar: () => elegirTema(oscuro() ? "light" : "dark"),
     });
+    acc.push({ id: "tema-auto", grupo: "actions", titulo: textos.themeAuto, ejecutar: () => elegirTema(null) });
     for (const i of idiomas.filter((x) => x.codigo !== idioma)) {
       acc.push({
         id: `idioma-${i.codigo}`,

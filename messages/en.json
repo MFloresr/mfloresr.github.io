@@ -157,7 +157,8 @@
     "emailFailed": "Could not copy. The email is {email}",
     "github": "Open GitHub",
     "linkedin": "Open LinkedIn",
-    "verbs": "go,open,see,show"
+    "verbs": "go,open,see,show",
+    "themeAuto": "Automatic theme (system and time of day)"
   },
   "filters": {
     "search": "Search projects",
@@ -364,7 +365,9 @@
       "backend": "Backend and APIs",
       "frontend": "Frontend",
       "data": "Data and testing",
-      "infra": "Infrastructure and DevOps"
+      "infra": "Infrastructure and DevOps",
+      "main": "Core stack",
+      "others": "Other tools"
     },
     "why": {
       "title": "Why “From the wire to the browser”",

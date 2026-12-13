@@ -2,8 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
-
-type Tema = "light" | "dark";
+import { elegirTema, type Tema } from "@/lib/tema";
 
 function temaActual(): Tema {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -15,19 +14,13 @@ function suscribir(avisar: () => void) {
   return () => observador.disconnect();
 }
 
-/** Alterna entre modo claro y oscuro y lo recuerda en este navegador. */
+/** Alterna entre modo claro y oscuro; la elección se recuerda en este navegador. */
 export default function BotonTema() {
   const t = useTranslations("theme");
   const tema = useSyncExternalStore<Tema | null>(suscribir, temaActual, () => null);
 
   function alternar() {
-    const nuevo: Tema = temaActual() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = nuevo;
-    try {
-      localStorage.setItem("tema", nuevo);
-    } catch {
-      // Sin almacenamiento el tema dura solo esta visita
-    }
+    elegirTema(temaActual() === "dark" ? "light" : "dark");
   }
 
   const etiqueta = tema === "dark" ? t("toLight") : t("toDark");
