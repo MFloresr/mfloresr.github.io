@@ -157,7 +157,8 @@
     "emailFailed": "No se pudo copiar. El email es {email}",
     "github": "Abrir GitHub",
     "linkedin": "Abrir LinkedIn",
-    "verbs": "ir,abrir,ver,ve"
+    "verbs": "ir,abrir,ver,ve",
+    "themeAuto": "Tema automático (sistema y horario)"
   },
   "filters": {
     "search": "Buscar proyecto",
@@ -364,7 +365,9 @@
       "backend": "Backend y APIs",
       "frontend": "Frontend",
       "data": "Datos y testing",
-      "infra": "Infraestructura y DevOps"
+      "infra": "Infraestructura y DevOps",
+      "main": "Stack principal",
+      "others": "Otras herramientas"
     },
     "why": {
       "title": "Por qué «Del cable al navegador»",

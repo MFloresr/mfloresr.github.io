@@ -4,18 +4,17 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Cabecera from "@/components/layout/Cabecera";
 import Paleta from "@/components/layout/Paleta";
 import Pie from "@/components/layout/Pie";
+import TemaAutomatico from "@/components/layout/TemaAutomatico";
 import { routing } from "@/i18n/routing";
 import { construirDatosPaleta } from "@/lib/datosPaleta";
+import { COLOR_BARRA, SCRIPT_TEMA } from "@/lib/tema";
 import { exo2, jetbrainsMono, orbitron } from "../fuentes";
 import "../globals.css";
 
-// Aplica el tema guardado (o el del sistema) antes de pintar, para evitar parpadeos
-const scriptTema = `try{var t=localStorage.getItem("tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
-
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f17" },
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: COLOR_BARRA.dark },
+    { media: "(prefers-color-scheme: light)", color: COLOR_BARRA.light },
   ],
 };
 
@@ -30,7 +29,7 @@ export default async function LayoutIdioma({ children }: LayoutProps<"/[locale]"
   return (
     <html lang={idioma} suppressHydrationWarning className={`${orbitron.variable} ${exo2.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
@@ -46,6 +45,7 @@ export default async function LayoutIdioma({ children }: LayoutProps<"/[locale]"
           </main>
           <Pie />
           <Paleta datos={await construirDatosPaleta()} />
+          <TemaAutomatico />
         </NextIntlClientProvider>
         {/* Visitas por página, sin cookies (se consultan en el panel de Vercel) */}
         <Analytics />

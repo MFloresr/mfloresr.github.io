@@ -28,12 +28,15 @@ const DESTACADOS = [
   { slug: "sudokus", etiquetas: ["python", "django", "postgresql", "alpine", "tailwind", "vercel"] },
 ] as const;
 
-/** Las cuatro filas del stack. */
+/** El stack principal, destacado en la portada. */
+const PRINCIPAL = ["python", "django", "drf", "vue", "typescript", "tailwind", "postgresql", "docker"] as const;
+
+/** El resto de herramientas, en cuatro filas. */
 const STACK = [
-  { clave: "backend", ids: ["python", "django", "drf", "simplejwt", "php", "laravel", "apis-rest"] },
-  { clave: "frontend", ids: ["typescript", "javascript", "vue", "sveltekit", "angular", "astro", "tailwind", "pwa"] },
-  { clave: "data", ids: ["postgresql", "sqlite", "supabase", "sanity", "pytest", "vitest", "phpunit"] },
-  { clave: "infra", ids: ["linux", "docker", "git", "github-actions", "vercel", "redes"] },
+  { clave: "backend", ids: ["simplejwt", "php", "laravel", "apis-rest"] },
+  { clave: "frontend", ids: ["javascript", "sveltekit", "angular", "astro", "pwa"] },
+  { clave: "data", ids: ["sqlite", "supabase", "sanity", "pytest", "vitest", "phpunit"] },
+  { clave: "infra", ids: ["linux", "git", "github-actions", "vercel", "redes"] },
 ] as const;
 
 export default async function Inicio() {
@@ -49,15 +52,14 @@ export default async function Inicio() {
   const nombre = (id: string) => nombreTecnologia(tecnologias.get(id)!, idioma);
   const titulo = (p: (typeof proyectos)[number]) => (p.textos[idioma] ?? p.textos.es!).datos.titulo;
 
-  const grupos = STACK.map((g) => ({
-    titulo: t(`stack.${g.clave}`),
-    tecnologias: g.ids.map((id) => ({
-      id,
-      nombre: nombre(id),
-      proyectos: proyectosQueUsan(id).map((p) => ({ slug: p.slug, titulo: titulo(p) })),
-      contexto: enIdioma(tecnologias.get(id)!.contexto ?? {}, idioma),
-    })),
-  }));
+  const enStack = (id: string) => ({
+    id,
+    nombre: nombre(id),
+    proyectos: proyectosQueUsan(id).map((p) => ({ slug: p.slug, titulo: titulo(p) })),
+    contexto: enIdioma(tecnologias.get(id)!.contexto ?? {}, idioma),
+  });
+  const principal = { titulo: t("stack.main"), tecnologias: PRINCIPAL.map(enStack) };
+  const grupos = STACK.map((g) => ({ titulo: t(`stack.${g.clave}`), tecnologias: g.ids.map(enStack) }));
 
   const seccion = "border-t border-linea";
   const envoltura = "contenedor flex flex-col gap-8 py-20 md:py-24";
@@ -164,7 +166,7 @@ export default async function Inicio() {
               </h2>
               <p className={textoSeccion}>{t("stack.text")}</p>
             </div>
-            <StackInicio grupos={grupos} textos={{ pista: t("stack.hint"), usan: t.raw("stack.used") as string, sinProyecto: t("stack.none") }} />
+            <StackInicio principal={principal} grupos={grupos} textos={{ otras: t("stack.others"), pista: t("stack.hint"), usan: t.raw("stack.used") as string, sinProyecto: t("stack.none") }} />
           </div>
         </section>
       </ProveedorExplorar>

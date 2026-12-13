@@ -29,10 +29,10 @@
   destacada: true
   contexto: { es: En todos mis proyectos web, en: In all my web projects}
 - { id: javascript, nombre: JavaScript, grupo: frontend, destacada: true }
-- { id: typescript, nombre: TypeScript, grupo: frontend, destacada: false }
+- { id: typescript, nombre: TypeScript, grupo: frontend, destacada: true }
 - { id: vite, nombre: Vite, grupo: frontend, destacada: false }
 - { id: axios, nombre: Axios, grupo: frontend, destacada: false }
-- { id: tailwind, nombre: Tailwind CSS, grupo: frontend, destacada: false }
+- { id: tailwind, nombre: Tailwind CSS, grupo: frontend, destacada: true }
 - { id: daisyui, nombre: daisyUI, grupo: frontend, destacada: false }
 - { id: alpine, nombre: Alpine.js, grupo: frontend, destacada: false }
 - { id: astro, nombre: Astro, grupo: frontend, destacada: false }
@@ -48,7 +48,7 @@
 - { id: jspdf, nombre: jsPDF, grupo: frontend, destacada: false }
 
 - { id: bases-de-datos, nombre: { es: Bases de datos, en: Databases}, grupo: datos, destacada: true, incluye: [postgresql, mysql, sqlite, supabase] }
-- { id: postgresql, nombre: PostgreSQL, grupo: datos, destacada: false }
+- { id: postgresql, nombre: PostgreSQL, grupo: datos, destacada: true }
 - { id: mysql, nombre: MySQL, grupo: datos, destacada: true }
 - { id: sqlite, nombre: SQLite, grupo: datos, destacada: false }
 - { id: supabase, nombre: Supabase, grupo: datos, destacada: false }
@@ -58,7 +58,7 @@
 
 - { id: resend, nombre: Resend, grupo: infraestructura, destacada: false }
 - { id: vercel, nombre: Vercel, grupo: infraestructura, destacada: false }
-- { id: docker, nombre: Docker, grupo: infraestructura, destacada: false }
+- { id: docker, nombre: Docker, grupo: infraestructura, destacada: true }
 - { id: github-actions, nombre: GitHub Actions, grupo: infraestructura, destacada: false }
 - id: pythonanywhere
   nombre: PythonAnywhere

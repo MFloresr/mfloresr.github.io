@@ -9,7 +9,7 @@ window.CV = {
     rolExtra: "Sistemas y redes",
     ubicacion: "Barcelona",
     contacto: [
-      { etiqueta: "Email", valor: "mrsitofull@gmail.com", href: "mailto:mrsitofull@gmail.com" },
+      { etiqueta: "Email", valor: "mario@mfloresr.com", href: "mailto:mario@mfloresr.com" },
       { etiqueta: "Teléfono", valor: "699 490 441", href: "tel:+34699490441" },
       { etiqueta: "Portfolio", valor: "mfloresr.com", href: "https://mfloresr.com/es" },
       { etiqueta: "GitHub", valor: "github.com/MFloresr", href: "https://github.com/MFloresr" },
@@ -123,7 +123,7 @@ window.CV = {
     rolExtra: "Systems & networking",
     ubicacion: "Barcelona, Spain",
     contacto: [
-      { etiqueta: "Email", valor: "mrsitofull@gmail.com", href: "mailto:mrsitofull@gmail.com" },
+      { etiqueta: "Email", valor: "mario@mfloresr.com", href: "mailto:mario@mfloresr.com" },
       { etiqueta: "Phone", valor: "+34 699 490 441", href: "tel:+34699490441" },
       { etiqueta: "Portfolio", valor: "mfloresr.com", href: "https://mfloresr.com/en" },
       { etiqueta: "GitHub", valor: "github.com/MFloresr", href: "https://github.com/MFloresr" },

@@ -40,7 +40,7 @@ test("la página 404 tiene título", async () => {
 
 test("el correo no aparece en claro fuera de las páginas legales", async () => {
   for (const ruta of ["/es", "/es/about", "/es/contact", "/es/ai", "/es/technologies"]) {
-    assert.doesNotMatch(await html(ruta), /[\w.+-]+@gmail\.com/, ruta);
+    assert.doesNotMatch(await html(ruta), /[\w.+-]+@(gmail|mfloresr)\.com/, ruta);
   }
 });
 
