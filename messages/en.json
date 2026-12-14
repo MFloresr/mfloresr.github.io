@@ -353,6 +353,8 @@
     "aiCta": "Run the AI fit check",
     "kicker": "Full-Stack Developer · Systems Background · Barcelona / Remote",
     "intro": "I design and deploy end-to-end web applications, from API architecture and databases to user interfaces, backed by a solid foundation in systems and networking. Specialised in Python (Django) and TypeScript (Vue / Svelte), I am looking to join an engineering team where I can take ownership from start to finish.",
+    "negocios": "Self-employed or running a small business? I also build custom websites.",
+    "negociosEnlace": "See the examples",
     "conFit": "Do I fit your offer? Check it here.",
     "challenge": "Technical challenge:",
     "allExamples": "See the {n} example websites",
