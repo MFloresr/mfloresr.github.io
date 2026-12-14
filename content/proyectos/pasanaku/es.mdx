@@ -8,9 +8,11 @@ problema: En un pasanaku varias personas aportan una cantidad fija cada cierto t
 solucion: "Una API en Django y una aplicación Vue instalable organizan turnos, aportes, multas por retraso y recordatorios al móvil, sin manejar dinero."
 resultado: "Cada grupo sabe de un vistazo quién ha aportado, qué multa está pendiente y a quién le toca, sin que la aplicación toque el dinero."
 usuario: Grupos de amigos, familia o compañeros que hacen un pasanaku, y la persona que lo administra.
-estadoTexto: En producción desde octubre de 2026, con 312 pruebas automáticas (245 del backend y 67 del frontend).
+estadoTexto: En producción desde octubre de 2026, con 371 pruebas automáticas (282 del backend y 89 del frontend).
 funcionalidades:
   - Cuentas con registro, acceso, recuperación de contraseña por correo y borrado de la cuenta.
+  - Verificación en dos pasos opcional con una app de autenticación, y límite de intentos al entrar.
+  - Demo de 15 minutos sin crear cuenta, con datos ficticios que solo existen en el navegador.
   - Grupos con importe, moneda, frecuencia, fecha de inicio y máximo de participantes, con invitación por enlace o por código.
   - Orden de cobro a mano o por sorteo; al iniciar se crea una ronda por participante.
   - Aportes pendientes, pagados o retrasados en cada ronda, y cierre de la ronda solo cuando todos están pagados.
