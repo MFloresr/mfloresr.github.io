@@ -353,6 +353,8 @@
     "aiCta": "Analizar compatibilidad con IA",
     "kicker": "Desarrollador Full-Stack · Base ASIR · Barcelona / Remoto",
     "intro": "Diseño y despliego aplicaciones web completas, desde la arquitectura de la API y la base de datos hasta la interfaz de usuario, con base sólida en administración de sistemas y redes. Especializado en Python (Django) y TypeScript (Vue / Svelte), busco incorporarme a un equipo técnico donde aportar autonomía de punta a punta.",
+    "negocios": "¿Eres autónomo o tienes un negocio? También hago webs a medida.",
+    "negociosEnlace": "Mira los ejemplos",
     "conFit": "¿Encajo en tu oferta? Compruébalo aquí.",
     "challenge": "Reto técnico:",
     "allExamples": "Ver las {n} webs de ejemplo",

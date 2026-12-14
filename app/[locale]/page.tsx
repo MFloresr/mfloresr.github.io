@@ -80,6 +80,12 @@ export default async function Inicio() {
               <p className="text-left text-[15px] font-semibold text-acento sm:text-lg">{t("kicker")}</p>
               <Entrada linea1={t("heroLine1")} linea2={t("heroLine2")} />
               <p className="max-w-2xl text-lg leading-relaxed sm:text-xl">{t("intro")}</p>
+              <p className="max-w-2xl text-base leading-relaxed sm:text-lg">
+                {t("negocios")}{" "}
+                <Link href="/examples" className="font-semibold text-acento underline underline-offset-4">
+                  {t("negociosEnlace")}
+                </Link>
+              </p>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Boton href="/projects" flecha>
                   {t("ctaProjects")}
