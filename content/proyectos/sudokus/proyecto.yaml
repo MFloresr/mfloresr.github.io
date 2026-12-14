@@ -1,13 +1,13 @@
 orden: 2
 destacado: false
 estado: produccion
-pruebas: 27
+pruebas: 37
 anio: 2026
 tecnologias: [python, django, postgresql, supabase, sqlite, tailwind, daisyui, alpine, javascript, vercel]
 repositorio: https://github.com/MFloresr/sudoku
 demo:
-  url: https://sudoku-mflores.vercel.app
-  requiereCuenta: true # tiene registro abierto
+  url: https://sudoku-mflores.vercel.app/?demo=1 # entra en una demo de 15 minutos con datos ficticios
+  requiereCuenta: false
 capturas: # con una cuenta y datos de demostración
   - archivo: partida.webp
     alt:
