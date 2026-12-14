@@ -7,6 +7,7 @@ import Pendiente from "@/components/Pendiente";
 import Arquitectura from "@/components/proyectos/Arquitectura";
 import Boton from "@/components/ui/Boton";
 import GaleriaCapturas from "@/components/proyectos/GaleriaCapturas";
+import Plegable from "@/components/proyectos/Plegable";
 import { Captura, Chips, ListaGuion } from "@/components/ui/Basicos";
 import EstadoProyecto from "@/components/ui/EstadoProyecto";
 import { Link } from "@/i18n/navigation";
@@ -48,21 +49,6 @@ function Seccion({ titulo, children }: { titulo: string; children: React.ReactNo
       <h2 className="text-[22px] font-semibold tracking-tight sm:text-[26px]">{titulo}</h2>
       {children}
     </section>
-  );
-}
-
-/** Sección larga que se abre al pulsar su título. */
-function Plegable({ titulo, children }: { titulo: string; children: React.ReactNode }) {
-  return (
-    <details className="group border-b border-linea">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden">
-        <h2 className="text-[22px] font-semibold tracking-tight sm:text-[26px]">{titulo}</h2>
-        <span aria-hidden="true" className="grid size-8 flex-none place-items-center rounded-full border-2 border-borde-control transition-transform group-open:rotate-45 group-open:border-cable">
-          +
-        </span>
-      </summary>
-      <div className="pt-2 pb-6">{children}</div>
-    </details>
   );
 }
 

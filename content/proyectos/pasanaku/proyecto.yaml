@@ -1,13 +1,13 @@
 orden: 7
 destacado: false
 estado: produccion
-pruebas: 312
+pruebas: 371
 anio: 2026
 tecnologias: [python, django, drf, simplejwt, apis-rest, reportlab, vue, typescript, vite, tailwind, daisyui, pinia, zod, pwa, web-push, postgresql, supabase, docker, pytest, vitest, github-actions, resend, vercel]
-repositorio: null # el repositorio es privado por ahora
+repositorio: https://github.com/MFloresr/pasanaku
 demo:
-  url: https://pasanaku-web.vercel.app
-  requiereCuenta: true # el registro es público, con aviso de privacidad
+  url: https://pasanaku-web.vercel.app/?demo=1 # entra en una demo de 15 minutos con datos ficticios
+  requiereCuenta: false
 video: https://www.tiktok.com/@s_mario_flores/video/7701323069717040406
 capturas: # copia local con datos de demostración (grupo ficticio de cuatro personas), 27 de octubre de 2026
   - archivo: rueda-de-turnos.webp

@@ -8,9 +8,11 @@ problema: In a pasanaku several people pay in a fixed amount at regular interval
 solucion: "A Django API and an installable Vue app organise turns, contributions, late fines and phone reminders, without handling any money."
 resultado: "Each group sees at a glance who has paid, which fine is pending and whose turn it is, without the app ever touching the money."
 usuario: Groups of friends, family or colleagues who run a pasanaku, and the person who administers it.
-estadoTexto: In production since October 2026, with 312 automated tests (245 backend and 67 frontend).
+estadoTexto: In production since October 2026, with 371 automated tests (282 backend and 89 frontend).
 funcionalidades:
   - Accounts with sign-up, sign-in, password recovery by email and account deletion.
+  - Optional two-step verification with an authenticator app, and a limit on sign-in attempts.
+  - 15-minute demo with no account needed, using made-up data that only exists in the browser.
   - Groups with amount, currency, frequency, start date and maximum number of participants, with an invitation by link or code.
   - Payout order set by hand or drawn at random; starting the group creates one round per participant.
   - Contributions that are pending, paid or late in each round, and a round can only be closed when all of them are paid.
