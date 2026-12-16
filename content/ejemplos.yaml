@@ -55,17 +55,6 @@
   detalle:
     es: Cuestionario «¿Qué corte me va?» con ilustraciones propias.
     en: A "which cut suits me?" quiz with original illustrations.
-- id: peluqueria-nuca-clasica
-  sector: belleza
-  nombre: Nuca (versión clásica)
-  url: https://peluqueria-nuca-clasica.vercel.app
-  repositorio: https://github.com/MFloresr/peluqueria-nuca-clasica
-  tagline:
-    es: La misma peluquería con un diseño sobrio y más tradicional
-    en: The same salon with a sober, more traditional design
-  detalle:
-    es: Sirve para comparar dos estilos sobre el mismo contenido.
-    en: Useful to compare two styles over the same content.
 - id: veterinaria-zarpa
   sector: salud
   nombre: Zarpa
