@@ -23,6 +23,7 @@ export default async function PaginaEjemplos() {
     detalle: e.detalle[idioma] ?? e.detalle.es ?? "",
     url: e.url,
     repositorio: e.repositorio,
+    renovado: e.renovado === true,
   }));
   const sectores = [...new Set(lista.map((e) => e.sector))].map((clave) => ({ clave, nombre: nombreSector(clave) }));
 

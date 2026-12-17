@@ -13,6 +13,7 @@ export type EjemploVista = {
   detalle: string;
   url: string;
   repositorio: string;
+  renovado: boolean;
 };
 type Textos = {
   sector: string;
@@ -116,7 +117,7 @@ export default function RejillaEjemplos({ ejemplos, sectores, textos }: { ejempl
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visibles.map((e, i) => (
           <li key={e.id} className="flex">
-            <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-linea bg-superficie">
+            <article data-renovado={e.renovado ? "" : undefined} className="flex w-full flex-col overflow-hidden rounded-2xl border border-linea bg-superficie">
               <div className="relative aspect-[8/5] overflow-hidden bg-chip">
                 <Image src={`/ejemplos/${e.id}.webp`} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" priority={i < 3 && actual === 1} className="object-cover object-top" />
               </div>

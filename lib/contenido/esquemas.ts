@@ -205,6 +205,8 @@ export const esquemaEjemplos = z
         repositorio: z.url({ protocol: /^https$/ }),
         tagline: traducible(texto),
         detalle: traducible(texto),
+        /** Marca la tarjeta con borde verde: web renovada recientemente. */
+        renovado: z.boolean().optional(),
       })
       .strict(),
   )

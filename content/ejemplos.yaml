@@ -44,6 +44,7 @@
   detalle:
     es: Ticket en vivo, tabla de los 14 alérgenos y menú del día.
     en: Live receipt, table of the 14 allergens and a daily menu.
+  renovado: true
 - id: peluqueria-nuca
   sector: belleza
   nombre: Nuca
@@ -55,6 +56,7 @@
   detalle:
     es: Cuestionario «¿Qué corte me va?» con una foto de cada corte.
     en: A "which cut suits me?" quiz with a photo of every cut.
+  renovado: true
 - id: veterinaria-zarpa
   sector: salud
   nombre: Zarpa
