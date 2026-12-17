@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { obtenerPerfil } from "@/lib/contenido/leer";
@@ -15,7 +16,9 @@ export default async function Cabecera() {
   return (
     <header className="sticky top-0 z-40 border-b border-cable/40 bg-barra text-sobre-barra shadow-[0_6px_28px_-10px_var(--brillo)]">
       <div className="contenedor flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 md:min-h-19">
-        <Link href="/" className="flex min-h-11 flex-col justify-center gap-0.5">
+        <Link href="/" className="flex min-h-11 items-center gap-3">
+          <Image src="/marca-m.png" alt="" width={40} height={40} priority className="size-10 shrink-0 rounded-lg" />
+          <span className="flex flex-col justify-center gap-0.5">
           <span className="font-display text-sm font-bold tracking-wide whitespace-nowrap sm:text-base">{perfil.nombre}</span>
           <span className="hidden items-center gap-2 text-xs sm:flex">
             <span className="opacity-80">{t("badge")}</span>
@@ -26,6 +29,7 @@ export default async function Cabecera() {
               </span>
               {t("available")}
             </span>
+          </span>
           </span>
         </Link>
 

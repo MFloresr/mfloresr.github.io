@@ -1,15 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .fondo { fill: #16181d; }
-    .letra { stroke: #f7f6f3; }
-    .cursor { fill: #4ade80; }
-    @media (prefers-color-scheme: dark) {
-      .fondo { fill: #ecedee; }
-      .letra { stroke: #16181d; }
-      .cursor { fill: #11713f; }
-    }
-  </style>
-  <rect class="fondo" width="32" height="32" rx="7"/>
-  <path class="letra" d="M6.5 22.5V9.5l6.5 7 6.5-7v13" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect class="cursor" x="22.5" y="19" width="4" height="4" rx="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07131A"/>
+      <stop offset="100%" stop-color="#050C12"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="12" y1="14" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F56B"/>
+      <stop offset="50%" stop-color="#00E5B4"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <g filter="url(#glow)" stroke="url(#neon)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 48V16L32 38L49 16V30" stroke-width="4"/>
+    <path d="M44 33V30M48 33V30" stroke-width="2"/>
+    <path d="M41 37C41 34.8 42.8 33 45 33H47C49.2 33 51 34.8 51 37V43H41V37Z" stroke-width="2.2"/>
+    <rect x="40" y="43" width="12" height="7" rx="1.5" stroke-width="2.2"/>
+    <path d="M43 46V49.5M45 46V49.5M47 46V49.5M49 46V49.5" stroke-width="1.4"/>
+  </g>
+  <g stroke="#E6FFF8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 48V16L32 38L49 16V30" stroke-width="1.5"/>
+    <path d="M41 37C41 34.8 42.8 33 45 33H47C49.2 33 51 34.8 51 37V43H41V37Z" stroke-width="0.9"/>
+    <rect x="40" y="43" width="12" height="7" rx="1.5" stroke-width="0.9"/>
+  </g>
 </svg>
