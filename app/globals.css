@@ -182,6 +182,28 @@
   }
 }
 
+/* ---------- Tarjetas de ejemplos renovadas: borde verde suave que brilla al pasar por encima ---------- */
+article[data-renovado] {
+  border-color: color-mix(in srgb, var(--cable-relleno) 50%, transparent);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+article[data-renovado]:hover,
+article[data-renovado]:focus-within {
+  border-color: var(--cable-relleno);
+  box-shadow: 0 0 14px -2px color-mix(in srgb, var(--cable-relleno) 50%, transparent);
+  animation: brilla-borde 1.8s ease-in-out infinite alternate;
+}
+@keyframes brilla-borde {
+  from {
+    box-shadow: 0 0 10px -3px color-mix(in srgb, var(--cable-relleno) 35%, transparent);
+  }
+  to {
+    box-shadow: 0 0 22px -1px color-mix(in srgb, var(--cable-relleno) 65%, transparent);
+  }
+}
+
 /* ---------- Texto de artículos (MDX) ---------- */
 .prosa {
   font-size: 1.0625rem;
