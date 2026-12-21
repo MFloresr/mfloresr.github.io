@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { lanzarInstalacion, useEstadoInstalacion } from "@/lib/instalacion";
 
-/** Botón «Instalar como app» (solo si el dispositivo lo permite) y, en iPhone/iPad, el cuadro con los pasos. */
+/** Botón «Instalar como app»: siempre a la vista salvo con la web ya instalada. Sin aviso del navegador, enseña los pasos del dispositivo. */
 export default function BotonInstalar() {
   const t = useTranslations("install");
   const estado = useEstadoInstalacion();
@@ -18,12 +18,14 @@ export default function BotonInstalar() {
   }, []);
 
   if (estado === "no") return null;
+  // Qué pasos enseñar: iPhone, Android u ordenador
+  const paso = estado === "ios" ? "ios" : estado === "android" ? "android" : "other";
 
   return (
     <>
       <button
         type="button"
-        onClick={() => (estado === "ios" ? dialogo.current?.showModal() : void lanzarInstalacion())}
+        onClick={() => (estado === "navegador" ? void lanzarInstalacion() : dialogo.current?.showModal())}
         aria-label={t("button")}
         title={t("button")}
         className="flex size-11 items-center justify-center rounded-lg hover:bg-cable-relleno/15"
@@ -33,11 +35,11 @@ export default function BotonInstalar() {
         </svg>
       </button>
       <dialog ref={dialogo} aria-labelledby="t-instalar-ios" className="m-auto w-[min(24rem,calc(100vw-2rem))] rounded-2xl border border-cable/40 bg-superficie p-6 text-texto backdrop:bg-black/60">
-        <h2 id="t-instalar-ios" className="font-display text-lg font-bold">{t("iosTitle")}</h2>
+        <h2 id="t-instalar-ios" className="font-display text-lg font-bold">{t("title")}</h2>
         <ol className="mt-3 list-decimal space-y-1.5 pl-5">
-          <li>{t("iosStep1")}</li>
-          <li>{t("iosStep2")}</li>
-          <li>{t("iosStep3")}</li>
+          <li>{t(`${paso}1`)}</li>
+          <li>{t(`${paso}2`)}</li>
+          {paso !== "other" && <li>{t(`${paso}3`)}</li>}
         </ol>
         <p className="mt-3 text-sm opacity-80">{t("iosNote")}</p>
         <form method="dialog" className="mt-4">

@@ -3,7 +3,8 @@ import { useSyncExternalStore } from "react";
 /**
  * Instalación de la web como aplicación. Chrome, Edge y Android avisan con «beforeinstallprompt»: un script
  * mínimo del <head> (lib/scriptInstalacion.ts) guarda el aviso porque llega antes de que React se active.
- * iPhone y iPad no lo tienen: allí se enseñan los pasos de «Añadir a pantalla de inicio».
+ * Si el navegador no avisa (iPhone, iPad, Chrome a veces, o dentro de otra app) el botón sigue a la vista y enseña los pasos
+ * según el dispositivo.
  */
 interface EventoInstalacion extends Event {
   prompt: () => Promise<void>;
@@ -12,7 +13,7 @@ interface EventoInstalacion extends Event {
 type Ventana = Window & { __instalacion?: EventoInstalacion | null };
 
 
-export type EstadoInstalacion = "no" | "navegador" | "ios";
+export type EstadoInstalacion = "no" | "navegador" | "ios" | "android" | "otro";
 
 function estadoActual(): EstadoInstalacion {
   const w = window as Ventana;
@@ -20,7 +21,8 @@ function estadoActual(): EstadoInstalacion {
   if (instalada) return "no";
   if (w.__instalacion) return "navegador";
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  return ios ? "ios" : "no";
+  if (ios) return "ios";
+  return /android/i.test(navigator.userAgent) ? "android" : "otro";
 }
 
 function suscribir(avisar: () => void) {
@@ -28,7 +30,7 @@ function suscribir(avisar: () => void) {
   return () => window.removeEventListener("instalacion-cambio", avisar);
 }
 
-/** Qué se puede ofrecer: nada, el cuadro del navegador o los pasos para iPhone. */
+/** Qué se puede ofrecer: nada (ya instalada), el cuadro del navegador o los pasos según el dispositivo. */
 export function useEstadoInstalacion(): EstadoInstalacion {
   return useSyncExternalStore(suscribir, estadoActual, () => "no" as EstadoInstalacion);
 }

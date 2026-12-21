@@ -657,11 +657,16 @@
   },
   "install": {
     "button": "Install as an app",
-    "iosTitle": "Install this site on your iPhone",
-    "iosStep1": "Open this page in Safari.",
-    "iosStep2": "Tap Share (the square with an arrow pointing up).",
-    "iosStep3": "Choose “Add to Home Screen” and confirm.",
     "iosNote": "It will open like an app, full screen.",
-    "close": "Got it"
+    "close": "Got it",
+    "title": "Install this site as an app",
+    "ios1": "Open this page in Safari.",
+    "ios2": "Tap Share (the square with an arrow pointing up).",
+    "ios3": "Choose “Add to Home Screen” and confirm.",
+    "android1": "Open this page in Chrome (not from inside WhatsApp, Instagram or another app).",
+    "android2": "Tap the ⋮ menu at the top right.",
+    "android3": "Choose “Install app” or “Add to Home screen”.",
+    "other1": "Use Chrome or Edge.",
+    "other2": "Click the install icon at the right of the address bar, or the ⋮ menu and “Install…”."
   }
 }
