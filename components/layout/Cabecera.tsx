@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { obtenerPerfil } from "@/lib/contenido/leer";
+import BotonInstalar from "./BotonInstalar";
 import BotonTema from "./BotonTema";
 import { BotonPaleta } from "./Paleta";
 import EnlacesNav from "./EnlacesNav";
@@ -38,6 +39,7 @@ export default async function Cabecera() {
         </nav>
 
         <div className="flex items-center gap-0.5">
+          <BotonInstalar />
           <BotonPaleta etiqueta={tPaleta("open")} />
           <div className="hidden sm:block">
             <SelectorIdioma />

@@ -7,6 +7,7 @@ import Pie from "@/components/layout/Pie";
 import TemaAutomatico from "@/components/layout/TemaAutomatico";
 import { routing } from "@/i18n/routing";
 import { construirDatosPaleta } from "@/lib/datosPaleta";
+import { SCRIPT_INSTALACION } from "@/lib/scriptInstalacion";
 import { COLOR_BARRA, SCRIPT_TEMA } from "@/lib/tema";
 import { exo2, jetbrainsMono, orbitron } from "../fuentes";
 import "../globals.css";
@@ -30,6 +31,11 @@ export default async function LayoutIdioma({ children }: LayoutProps<"/[locale]"
     <html lang={idioma} suppressHydrationWarning className={`${orbitron.variable} ${exo2.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_INSTALACION }} />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Mario Flores" />
       </head>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>

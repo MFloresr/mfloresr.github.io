@@ -654,5 +654,14 @@
     "case1Link": "See the project",
     "case2Title": "Everyday development",
     "case2Text": "Using Claude Code, Gemini and GitHub Copilot to speed up development, refactoring and solving complex problems."
+  },
+  "install": {
+    "button": "Install as an app",
+    "iosTitle": "Install this site on your iPhone",
+    "iosStep1": "Open this page in Safari.",
+    "iosStep2": "Tap Share (the square with an arrow pointing up).",
+    "iosStep3": "Choose “Add to Home Screen” and confirm.",
+    "iosNote": "It will open like an app, full screen.",
+    "close": "Got it"
   }
 }

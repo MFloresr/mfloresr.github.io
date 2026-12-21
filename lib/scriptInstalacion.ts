@@ -1,0 +1,2 @@
+/** Script del <head> que guarda el aviso de instalación del navegador (llega antes de que React se active). */
+export const SCRIPT_INSTALACION = `window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__instalacion=e;window.dispatchEvent(new Event('instalacion-cambio'))});window.addEventListener('appinstalled',function(){window.__instalacion=null;window.dispatchEvent(new Event('instalacion-cambio'))});`;
