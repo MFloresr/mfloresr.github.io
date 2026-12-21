@@ -4,6 +4,7 @@ import Pendiente from "@/components/Pendiente";
 import CopiarCorreo from "@/components/contacto/CopiarCorreo";
 import CorreoOculto from "@/components/contacto/CorreoOculto";
 import FormularioContacto from "@/components/contacto/FormularioContacto";
+import WhatsApp from "@/components/contacto/WhatsApp";
 import { obtenerPerfil } from "@/lib/contenido/leer";
 import { ocultar } from "@/lib/correo";
 import { metadatosPagina } from "@/lib/metadatos";
@@ -14,7 +15,7 @@ export default async function Contacto() {
   const t = await getTranslations("contact");
   const tp = await getTranslations("pending");
   const perfil = obtenerPerfil();
-  const { email, github, linkedin } = perfil.contacto;
+  const { email, github, linkedin, whatsapp } = perfil.contacto;
   const enlace = "inline-flex min-h-11 items-center text-base underline-offset-4 hover:text-acento hover:underline";
 
   const externo = (url: string | null | undefined, nombre: string) =>
@@ -57,6 +58,19 @@ export default async function Contacto() {
                 )}
               </dd>
             </div>
+            {whatsapp && (
+              <div className="flex flex-col gap-1.5 border-b border-linea py-4">
+                <dt className="font-mono text-xs text-tenue">{t("whatsapp")}</dt>
+                <dd>
+                  <WhatsApp
+                    codigo={ocultar(whatsapp)}
+                    mensaje={t("whatsappMessage")}
+                    textos={{ boton: t("whatsappButton"), nuevaPestana: t("whatsappNewTab") }}
+                    className="inline-flex min-h-11 items-center rounded-[10px] border border-borde-control px-4 text-[15px] font-medium hover:border-texto"
+                  />
+                </dd>
+              </div>
+            )}
             <div className="flex flex-col gap-1.5 border-b border-linea py-4">
               <dt className="font-mono text-xs text-tenue">{t("profiles")}</dt>
               <dd className="flex flex-wrap items-center gap-x-6">

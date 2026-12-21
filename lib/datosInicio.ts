@@ -44,7 +44,12 @@ export async function construirDatosInicio(idioma: IdiomaContenido): Promise<Dat
       ...perfil.formacion.map((f) => `${f.fechas ?? ""} ${enIdioma(f.titulo, idioma) ?? ""}${f.centro ? `, ${f.centro}` : ""}`.trim()),
       ...perfil.experiencia.map((x) => `${enIdioma(x.fechas, idioma) ?? ""} ${enIdioma(x.puesto, idioma) ?? ""}, ${empresaEnIdioma(x, idioma)}`.trim()),
     ],
-    contacto: { ...perfil.contacto, email: perfil.contacto.email && ocultar(perfil.contacto.email) },
+    // Solo lo que usa la home: el WhatsApp tiene su propio botón en /contact y no debe viajar en claro aquí
+    contacto: {
+      email: perfil.contacto.email && ocultar(perfil.contacto.email),
+      linkedin: perfil.contacto.linkedin,
+      github: perfil.contacto.github,
+    },
     cv: CV_PDF[idioma as Idioma],
     encaje: `/${idioma}/ai#t-encaje`,
   };

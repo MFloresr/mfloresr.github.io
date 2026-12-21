@@ -55,6 +55,8 @@ export const esquemaPerfil = z
     contacto: z
       .object({
         email: z.email().nullable(),
+        // Número internacional con +, sin espacios (formato de wa.me). Se publica ofuscado, como el correo.
+        whatsapp: z.string().regex(/^\+[1-9]\d{7,14}$/).nullable(),
         linkedin: z.url({ protocol: /^https$/ }).nullable(),
         github: z.url({ protocol: /^https$/ }).nullable(),
       })
