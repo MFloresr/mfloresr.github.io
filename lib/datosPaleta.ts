@@ -54,7 +54,12 @@ export async function construirDatosPaleta(): Promise<DatosPaleta> {
   return {
     elementos,
     idiomas: routing.locales.map((codigo) => ({ codigo, nombre: tl(codigo) })),
-    contacto: { ...perfil.contacto, email: perfil.contacto.email && ocultar(perfil.contacto.email) },
+    // Solo lo que usa la paleta: el WhatsApp tiene su propio botón en /contact y no debe viajar en claro aquí
+    contacto: {
+      email: perfil.contacto.email && ocultar(perfil.contacto.email),
+      github: perfil.contacto.github,
+      linkedin: perfil.contacto.linkedin,
+    },
     cv: CV_PDF[idioma],
     textos: Object.fromEntries(claves.map((k) => [k, (t.raw as (clave: string) => string)(k)])),
   };

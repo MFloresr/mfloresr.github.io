@@ -44,6 +44,16 @@ test("el correo no aparece en claro fuera de las páginas legales", async () => 
   }
 });
 
+test("el teléfono del WhatsApp no aparece en claro y el botón existe en contacto", async () => {
+  // Número sin espacios o con ellos (699 490 441), con o sin prefijo
+  const telefono = /\+?34[\s.-]?6\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|\b6\d{2}[\s.-]\d{3}[\s.-]\d{3}\b/;
+  for (const ruta of ["/es", "/en", "/es/about", "/es/contact", "/en/contact", "/es/ai", "/es/technologies", "/es/projects"]) {
+    assert.doesNotMatch(await html(ruta), telefono, ruta);
+  }
+  assert.match(await html("/es/contact"), /Escribir por WhatsApp/);
+  assert.match(await html("/en/contact"), /Message on WhatsApp/);
+});
+
 test("el RSS, el sitemap y security.txt están publicados", async () => {
   for (const ruta of ["/es/blog/rss.xml", "/en/blog/rss.xml", "/sitemap.xml", "/.well-known/security.txt"]) {
     assert.equal((await pedir(ruta)).status, 200, ruta);
